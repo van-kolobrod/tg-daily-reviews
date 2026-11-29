@@ -3,7 +3,7 @@ name: Publish review to Telegram
 on:
   push:
     branches: [main]
-    paths: ['reviews/*.txt']
+    paths: ['reviews/*.txt', '.github/workflows/publish-review.yml']
   workflow_dispatch:
 
 permissions:
@@ -68,21 +68,16 @@ jobs:
               if text:
                   yield text
 
-          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
-              bot = telegram("getMe")
-              member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
-              if not member.get("can_post_messages"):
-                  raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
-              print(f"@{bot['username']} can publish messages in {channel}.")
-              raise SystemExit(0)
+          added_paths = []
+          if os.environ["GITHUB_EVENT_NAME"] == "push":
+              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+              if event["before"] == "0" * 40:
+                  raise SystemExit("The main branch has no previous commit to compare.")
+              added_paths = subprocess.check_output([
+                  "git", "diff", "--name-only", "--diff-filter=A", "--find-renames", "-z",
+                  event["before"], event["after"], "--", ":(glob)reviews/*.txt",
+              ]).split(b"\0")
 
-          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-          if event["before"] == "0" * 40:
-              raise SystemExit("The main branch has no previous commit to compare.")
-          added_paths = subprocess.check_output([
-              "git", "diff", "--name-only", "--diff-filter=A", "--find-renames", "-z",
-              event["before"], event["after"], "--", ":(glob)reviews/*.txt",
-          ]).split(b"\0")
           reviews = []
           for name in filter(None, added_paths):
               path = Path(os.fsdecode(name))
@@ -92,6 +87,13 @@ jobs:
               if not text:
                   raise SystemExit(f"Review file is empty: {path}")
               reviews.append((path, text))
+
+          if not reviews:
+              bot = telegram("getMe")
+              member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
+              if not member.get("can_post_messages"):
+                  raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
+              print(f"@{bot['username']} can publish messages in {channel}.")
 
           for path, text in reviews:
               for part in messages(text):
