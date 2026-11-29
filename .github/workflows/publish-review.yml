@@ -3,7 +3,7 @@ name: Publish review to Telegram
 on:
   push:
     branches: [main]
-    paths: ['reviews/*.txt', '.github/workflows/publish-review.yml']
+    paths: ['reviews/*.txt', 'editorial-reviews/*.txt', '.github/workflows/publish-review.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,6 @@ jobs:
       - name: Check bot permissions or publish new reviews
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL: '@zvezdolet_zemlya'
         run: |
           python3 - <<'PY'
           import json
@@ -32,7 +31,10 @@ jobs:
           from urllib.error import HTTPError, URLError
           from urllib.request import Request, urlopen
 
-          channel = os.environ["TELEGRAM_CHANNEL"]
+          channels = {
+              "reviews": "@zvezdolet_zemlya",
+              "editorial-reviews": "@commonwealth_rus",
+          }
 
           def telegram(method, **params):
               token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
@@ -75,7 +77,8 @@ jobs:
                   raise SystemExit("The main branch has no previous commit to compare.")
               added_paths = subprocess.check_output([
                   "git", "diff", "--name-only", "--diff-filter=A", "--find-renames", "-z",
-                  event["before"], event["after"], "--", ":(glob)reviews/*.txt",
+                  event["before"], event["after"], "--",
+                  *(f":(glob){directory}/*.txt" for directory in channels),
               ]).split(b"\0")
 
           reviews = []
@@ -90,12 +93,14 @@ jobs:
 
           if not reviews:
               bot = telegram("getMe")
-              member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
-              if not member.get("can_post_messages"):
-                  raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
-              print(f"@{bot['username']} can publish messages in {channel}.")
+              for channel in channels.values():
+                  member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
+                  if not member.get("can_post_messages"):
+                      raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
+                  print(f"@{bot['username']} can publish messages in {channel}.")
 
           for path, text in reviews:
+              channel = channels[path.parent.as_posix()]
               for part in messages(text):
                   telegram("sendMessage", chat_id=channel, text=part)
               print(f"Published {path} to {channel}.")
