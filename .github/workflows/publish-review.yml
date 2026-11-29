@@ -1,0 +1,100 @@
+name: Publish review to Telegram
+
+on:
+  push:
+    branches: [main]
+    paths: ['reviews/*.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check bot permissions or publish new reviews
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: '@zvezdolet_zemlya'
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          channel = os.environ["TELEGRAM_CHANNEL"]
+
+          def telegram(method, **params):
+              token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+              if not token:
+                  raise SystemExit("Add the TELEGRAM_BOT_TOKEN repository secret.")
+              request = Request(
+                  f"https://api.telegram.org/bot{token}/{method}",
+                  data=json.dumps(params).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+              )
+              try:
+                  with urlopen(request, timeout=20) as response:
+                      result = json.load(response)
+              except HTTPError as error:
+                  result = json.load(error)
+              except (URLError, TimeoutError):
+                  raise SystemExit(f"Telegram {method} did not return a response.") from None
+              if not result.get("ok"):
+                  description = str(result.get("description", "Telegram returned an error."))
+                  raise SystemExit(f"{method}: {description.replace(token, '[redacted]')}")
+              return result["result"]
+
+          def messages(text):
+              while len(text.encode("utf-16-le")) > 4096:
+                  end = 2000
+                  for separator in ("\n", " "):
+                      boundary = text.rfind(separator, 1000, 2000)
+                      if boundary >= 0:
+                          end = boundary + 1
+                          break
+                  yield text[:end].rstrip()
+                  text = text[end:].lstrip()
+              if text:
+                  yield text
+
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              bot = telegram("getMe")
+              member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
+              if not member.get("can_post_messages"):
+                  raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
+              print(f"@{bot['username']} can publish messages in {channel}.")
+              raise SystemExit(0)
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          if event["before"] == "0" * 40:
+              raise SystemExit("The main branch has no previous commit to compare.")
+          added_paths = subprocess.check_output([
+              "git", "diff", "--name-only", "--diff-filter=A", "--find-renames", "-z",
+              event["before"], event["after"], "--", ":(glob)reviews/*.txt",
+          ]).split(b"\0")
+          reviews = []
+          for name in filter(None, added_paths):
+              path = Path(os.fsdecode(name))
+              if path.is_symlink():
+                  raise SystemExit(f"Review must be a regular text file: {path}")
+              text = path.read_text(encoding="utf-8-sig").strip()
+              if not text:
+                  raise SystemExit(f"Review file is empty: {path}")
+              reviews.append((path, text))
+
+          for path, text in reviews:
+              for part in messages(text):
+                  telegram("sendMessage", chat_id=channel, text=part)
+              print(f"Published {path} to {channel}.")
+          PY
