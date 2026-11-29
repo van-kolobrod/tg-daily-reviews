@@ -56,7 +56,7 @@ jobs:
               return result["result"]
 
           def messages(text):
-              while len(text.encode("utf-16-le")) > 4096:
+              while len(text.encode("utf-16-le")) // 2 > 4096:
                   end = 2000
                   for separator in ("\n", " "):
                       boundary = text.rfind(separator, 1000, 2000)
