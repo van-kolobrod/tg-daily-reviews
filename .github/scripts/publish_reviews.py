@@ -1,0 +1,195 @@
+import base64
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+
+PLANET_CHANNEL = "@zvezdolet_zemlya"
+EDITORIAL_CHANNEL = "@commonwealth_rus"
+EDITORIAL_INPUT = Path("editorial-outbox.json")
+
+
+def telegram(method, **params):
+    token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+    if not token:
+        raise SystemExit("Add the TELEGRAM_BOT_TOKEN repository secret.")
+    request = Request(
+        f"https://api.telegram.org/bot{token}/{method}",
+        data=json.dumps(params).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        result = json.load(error)
+    except (URLError, TimeoutError):
+        raise SystemExit(f"Telegram {method} did not return a response.") from None
+    if not result.get("ok"):
+        description = str(result.get("description", "Telegram returned an error."))
+        raise SystemExit(f"{method}: {description.replace(token, '[redacted]')}")
+    return result["result"]
+
+def messages(text):
+    while len(text.encode("utf-16-le")) // 2 > 4096:
+        end = 2000
+        for separator in ("\n", " "):
+            boundary = text.rfind(separator, 1000, 2000)
+            if boundary >= 0:
+                end = boundary + 1
+                break
+        yield text[:end].rstrip()
+        text = text[end:].lstrip()
+    if text:
+        yield text
+
+
+def check_permissions(*channels):
+    bot = telegram("getMe")
+    for channel in channels:
+        member = telegram("getChatMember", chat_id=channel, user_id=bot["id"])
+        if not member.get("can_post_messages"):
+            raise SystemExit(f"Allow @{bot['username']} to publish messages in {channel}.")
+        print(f"@{bot['username']} can publish messages in {channel}.")
+
+
+def publish_planet():
+    added_paths = []
+    if os.environ["GITHUB_EVENT_NAME"] == "push":
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        if event["before"] == "0" * 40:
+            raise SystemExit("The main branch has no previous commit to compare.")
+        added_paths = subprocess.check_output([
+            "git", "diff", "--name-only", "--diff-filter=A", "--find-renames", "-z",
+            event["before"], event["after"], "--", ":(glob)reviews/*.txt",
+        ]).split(b"\0")
+
+    reviews = []
+    for name in filter(None, added_paths):
+        path = Path(os.fsdecode(name))
+        if path.is_symlink():
+            raise SystemExit(f"Review must be a regular text file: {path}")
+        text = path.read_text(encoding="utf-8-sig").strip()
+        if not text:
+            raise SystemExit(f"Review file is empty: {path}")
+        reviews.append((path, text))
+
+    if not reviews:
+        check_permissions(PLANET_CHANNEL, EDITORIAL_CHANNEL)
+
+    for path, text in reviews:
+        for part in messages(text):
+            telegram("sendMessage", chat_id=PLANET_CHANNEL, text=part)
+        print(f"Published {path} to {PLANET_CHANNEL}.")
+
+
+def github(method, path, payload=None, *, allow_missing=False):
+    api_url = os.environ["GITHUB_API_URL"]
+    repo = os.environ["GITHUB_REPOSITORY"]
+    token = os.environ["GITHUB_TOKEN"]
+    request = Request(
+        f"{api_url}/repos/{repo}/{path}",
+        data=None if payload is None else json.dumps(payload).encode("utf-8"),
+        method=method,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            if response.status == 204:
+                return None
+            return json.load(response)
+    except HTTPError as error:
+        if allow_missing and error.code == 404:
+            return None
+        raise SystemExit(f"GitHub {method} {path}: HTTP {error.code}.") from None
+    except (URLError, TimeoutError):
+        raise SystemExit(f"GitHub {method} {path} did not return a response.") from None
+
+
+def delete_outbox(branch, expected_commit):
+    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+    if head is None:
+        print(f"Temporary branch {branch} is already gone.")
+        return
+    if head["object"]["sha"] != expected_commit:
+        raise SystemExit(f"Temporary branch {branch} changed during delivery.")
+    github("DELETE", f"git/refs/heads/{branch}", allow_missing=True)
+    print(f"Deleted temporary branch {branch}.")
+
+
+def save_receipt(path, state, sha=None):
+    encoded = base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii")
+    payload = {"branch": "main", "message": "Record editorial delivery status", "content": encoded}
+    if sha is not None:
+        payload["sha"] = sha
+    return github("PUT", path, payload)["content"]["sha"]
+
+
+def publish_editorial():
+    branch = os.environ["GITHUB_REF_NAME"]
+    match = re.fullmatch(r"editorial-outbox-(\d{4}-\d{2}-\d{2})", branch)
+    if match is None:
+        raise SystemExit("Unexpected editorial branch name.")
+    if not EDITORIAL_INPUT.exists():
+        print("The temporary branch has no editorial input.")
+        return
+    if EDITORIAL_INPUT.is_symlink():
+        raise SystemExit("The editorial input must be a regular file.")
+
+    posts = json.loads(EDITORIAL_INPUT.read_text(encoding="utf-8"))
+    if not isinstance(posts, list) or any(
+        not isinstance(post, str) or not post.strip() or len(post.encode("utf-16-le")) // 2 > 4096
+        for post in posts
+    ):
+        raise SystemExit("Expected a JSON array of non-empty posts up to 4096 UTF-16 units.")
+    posts = [post.strip() for post in posts]
+    if len(posts) != len(set(posts)):
+        raise SystemExit("The editorial input contains duplicate posts.")
+
+    commit = os.environ["GITHUB_SHA"]
+    if not posts:
+        check_permissions(EDITORIAL_CHANNEL)
+        delete_outbox(branch, commit)
+        return
+
+    path = f"contents/.github/editorial-receipts/{match.group(1)}.json"
+    existing = github("GET", f"{path}?ref=main", allow_missing=True)
+    if existing is not None:
+        state = json.loads(base64.b64decode(existing["content"]))
+        if state.get("status") == "published":
+            delete_outbox(branch, commit)
+            return
+        raise SystemExit("A previous delivery was started. Check its log before sending again.")
+
+    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+    if head is None or head["object"]["sha"] != commit:
+        raise SystemExit("The temporary branch no longer points at this input.")
+
+    state = {
+        "status": "sending",
+        "count": len(posts),
+        "message_ids": [],
+        "run_id": os.environ["GITHUB_RUN_ID"],
+    }
+    receipt_sha = save_receipt(path, state)
+    for post in posts:
+        result = telegram("sendMessage", chat_id=EDITORIAL_CHANNEL, text=post)
+        state["message_ids"].append(result["message_id"])
+        print(f"Published Telegram message {result['message_id']} to {EDITORIAL_CHANNEL}.", flush=True)
+
+    state["status"] = "published"
+    save_receipt(path, state, receipt_sha)
+    delete_outbox(branch, commit)
+
+
+if __name__ == "__main__":
+    {"planet": publish_planet, "editorial": publish_editorial}[sys.argv[1]]()
