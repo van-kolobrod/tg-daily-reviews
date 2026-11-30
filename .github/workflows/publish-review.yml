@@ -2,8 +2,8 @@ name: Publish review to Telegram
 
 on:
   push:
-    branches: [main, 'editorial-outbox-*']
-    paths: ['reviews/*.txt', 'editorial-outbox.json', '.github/workflows/publish-review.yml']
+    branches: [main, 'editorial-outbox-*', 'planet-outbox-*']
+    paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,3 +41,21 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/publish_reviews.py editorial
+
+  planet-outbox:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish planet review and remove temporary branch
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_reviews.py planet-outbox

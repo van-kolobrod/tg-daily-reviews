@@ -191,5 +191,64 @@ def publish_editorial():
     delete_outbox(branch, commit)
 
 
+def publish_planet_outbox():
+    planet_input = Path("planet-outbox.json")
+    branch = os.environ["GITHUB_REF_NAME"]
+    match = re.fullmatch(r"planet-outbox-([a-z][a-z0-9-]*)-(\d{4}-\d{2}-\d{2})", branch)
+    if match is None:
+        raise SystemExit("Unexpected planet branch name.")
+    if not planet_input.exists():
+        print("The temporary branch has no planet input.")
+        return
+    if planet_input.is_symlink():
+        raise SystemExit("The planet input must be a regular file.")
+
+    posts = json.loads(planet_input.read_text(encoding="utf-8"))
+    if not isinstance(posts, list) or any(
+        not isinstance(post, str) or not post.strip() or len(post.encode("utf-16-le")) // 2 > 4096
+        for post in posts
+    ):
+        raise SystemExit("Expected a JSON array of non-empty posts up to 4096 UTF-16 units.")
+    posts = [post.strip() for post in posts]
+    if len(posts) != len(set(posts)):
+        raise SystemExit("The planet input contains duplicate posts.")
+
+    commit = os.environ["GITHUB_SHA"]
+    if not posts:
+        check_permissions(PLANET_CHANNEL)
+        delete_outbox(branch, commit)
+        return
+
+    path = f"contents/.github/planet-receipts/{match.group(1)}-{match.group(2)}.json"
+    existing = github("GET", f"{path}?ref=main", allow_missing=True)
+    if existing is not None:
+        state = json.loads(base64.b64decode(existing["content"]))
+        if state.get("status") == "published":
+            delete_outbox(branch, commit)
+            return
+        raise SystemExit("A previous delivery was started. Check its log before sending again.")
+
+    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+    if head is None or head["object"]["sha"] != commit:
+        raise SystemExit("The temporary branch no longer points at this input.")
+
+    state = {
+        "status": "sending",
+        "count": len(posts),
+        "message_ids": [],
+        "run_id": os.environ["GITHUB_RUN_ID"],
+    }
+    receipt_sha = save_receipt(path, state)
+    for post in posts:
+        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post)
+        state["message_ids"].append(result["message_id"])
+        print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
+        receipt_sha = save_receipt(path, state, receipt_sha)
+
+    state["status"] = "published"
+    save_receipt(path, state, receipt_sha)
+    delete_outbox(branch, commit)
+
+
 if __name__ == "__main__":
-    {"planet": publish_planet, "editorial": publish_editorial}[sys.argv[1]]()
+    {"planet": publish_planet, "editorial": publish_editorial, "planet-outbox": publish_planet_outbox}[sys.argv[1]]()
