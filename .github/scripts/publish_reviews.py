@@ -1,5 +1,6 @@
 import base64
 import json
+from html import escape
 import os
 from pathlib import Path
 import re
@@ -191,6 +192,21 @@ def publish_editorial():
     delete_outbox(branch, commit)
 
 
+def planet_post_html(post):
+    """Escape body text and convert standalone source links to Telegram HTML."""
+    lines = []
+    for line in post.split("\n"):
+        match = re.fullmatch(r"🔗 \[([^\]\n]+)\]\((https?://[^\s<>]+)\)", line)
+        if match:
+            title, url = match.groups()
+            lines.append(f'🔗 <a href="{escape(url, quote=True)}">{escape(title)}</a>')
+        elif line.startswith("🔗 ["):
+            raise SystemExit("Invalid source link; expected 🔗 [Title](https://...)")
+        else:
+            lines.append(escape(line))
+    return "\n".join(lines)
+
+
 def publish_planet_outbox():
     planet_input = Path("planet-outbox.json")
     branch = os.environ["GITHUB_REF_NAME"]
@@ -219,6 +235,7 @@ def publish_planet_outbox():
         delete_outbox(branch, commit)
         return
 
+    formatted_posts = [planet_post_html(post) for post in posts]
     path = f"contents/.github/planet-receipts/{match.group(1)}-{match.group(2)}.json"
     existing = github("GET", f"{path}?ref=main", allow_missing=True)
     if existing is not None:
@@ -239,8 +256,8 @@ def publish_planet_outbox():
         "run_id": os.environ["GITHUB_RUN_ID"],
     }
     receipt_sha = save_receipt(path, state)
-    for post in posts:
-        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post)
+    for post in formatted_posts:
+        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post, parse_mode="HTML")
         state["message_ids"].append(result["message_id"])
         print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
         receipt_sha = save_receipt(path, state, receipt_sha)
