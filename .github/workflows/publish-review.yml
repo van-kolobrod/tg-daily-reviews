@@ -5,7 +5,8 @@ on:
     branches: [main, 'editorial-outbox-*', 'planet-outbox-*']
     paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml']
   schedule:
-    - cron: '4,14,24,34,44,54 * * * *'
+    - cron: '0 5 * * *' # 08:00 in Moscow
+    - cron: '5,15,25,35,45,55 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,5 @@
 import base64
+from datetime import datetime
 import json
 from html import escape
 import os
@@ -9,6 +10,7 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 
 PLANET_CHANNEL = "@zvezdolet_zemlya"
@@ -290,10 +292,11 @@ def publish_ainews():
 
     for ref in refs:
         commit, branch = ref.split(" ", 1)
-        match = re.fullmatch(r"planet-outbox-(ainews-\d{4}-\d{2}-\d{2})", branch)
+        match = re.fullmatch(r"planet-outbox-ainews-(\d{4}-\d{2}-\d{2})", branch)
         if match is None:
             continue
-        path = f"contents/{PLANET_RECEIPTS}/{match.group(1)}.json"
+        issue_date = match.group(1)
+        path = f"contents/{PLANET_RECEIPTS}/ainews-{issue_date}.json"
         existing = github("GET", f"{path}?ref=main", allow_missing=True)
         state = {}
         receipt_sha = None
@@ -309,6 +312,12 @@ def publish_ainews():
             if state["outbox_commit"] != commit:
                 raise SystemExit(f"Temporary branch {branch} changed during delivery.")
             if time.time() < state["next_post_at"]:
+                return
+        else:
+            first_post_at = datetime.fromisoformat(f"{issue_date}T08:00").replace(
+                tzinfo=ZoneInfo("Europe/Moscow")
+            )
+            if time.time() < first_post_at.timestamp():
                 return
 
         entry = subprocess.check_output(["git", "ls-tree", commit, "--", str(PLANET_INPUT)], text=True)
