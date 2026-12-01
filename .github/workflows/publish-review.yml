@@ -4,6 +4,8 @@ on:
   push:
     branches: [main, 'editorial-outbox-*', 'planet-outbox-*']
     paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml']
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ permissions:
 
 jobs:
   telegram:
-    if: github.ref_name == 'main'
+    if: github.ref_name == 'main' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -43,7 +45,7 @@ jobs:
         run: python3 .github/scripts/publish_reviews.py editorial
 
   planet-outbox:
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-')
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-') && !startsWith(github.ref_name, 'planet-outbox-ainews-')
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -59,3 +61,25 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/publish_reviews.py planet-outbox
+
+  planet-ainews:
+    if: github.event_name == 'schedule' || (github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-ainews-'))
+    concurrency:
+      group: planet-ainews
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish the next AI news post when due
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_reviews.py planet-ainews

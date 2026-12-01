@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -13,6 +14,9 @@ from urllib.request import Request, urlopen
 PLANET_CHANNEL = "@zvezdolet_zemlya"
 EDITORIAL_CHANNEL = "@commonwealth_rus"
 EDITORIAL_INPUT = Path("editorial-outbox.json")
+PLANET_INPUT = Path("planet-outbox.json")
+PLANET_RECEIPTS = Path(".github/planet-receipts")
+AINEWS_INTERVAL_SECONDS = 3600
 
 
 def telegram(method, **params):
@@ -207,19 +211,8 @@ def planet_post_html(post):
     return "\n".join(lines)
 
 
-def publish_planet_outbox():
-    planet_input = Path("planet-outbox.json")
-    branch = os.environ["GITHUB_REF_NAME"]
-    match = re.fullmatch(r"planet-outbox-([a-z][a-z0-9-]*)-(\d{4}-\d{2}-\d{2})", branch)
-    if match is None:
-        raise SystemExit("Unexpected planet branch name.")
-    if not planet_input.exists():
-        print("The temporary branch has no planet input.")
-        return
-    if planet_input.is_symlink():
-        raise SystemExit("The planet input must be a regular file.")
-
-    posts = json.loads(planet_input.read_text(encoding="utf-8"))
+def read_planet_posts(raw_posts):
+    posts = json.loads(raw_posts)
     if not isinstance(posts, list) or any(
         not isinstance(post, str) or not post.strip() or len(post.encode("utf-16-le")) // 2 > 4096
         for post in posts
@@ -228,14 +221,27 @@ def publish_planet_outbox():
     posts = [post.strip() for post in posts]
     if len(posts) != len(set(posts)):
         raise SystemExit("The planet input contains duplicate posts.")
+    return [planet_post_html(post) for post in posts]
 
+
+def publish_planet_outbox():
+    branch = os.environ["GITHUB_REF_NAME"]
+    match = re.fullmatch(r"planet-outbox-([a-z][a-z0-9-]*)-(\d{4}-\d{2}-\d{2})", branch)
+    if match is None:
+        raise SystemExit("Unexpected planet branch name.")
+    if not PLANET_INPUT.exists():
+        print("The temporary branch has no planet input.")
+        return
+    if PLANET_INPUT.is_symlink():
+        raise SystemExit("The planet input must be a regular file.")
+
+    posts = read_planet_posts(PLANET_INPUT.read_text(encoding="utf-8"))
     commit = os.environ["GITHUB_SHA"]
     if not posts:
         check_permissions(PLANET_CHANNEL)
         delete_outbox(branch, commit)
         return
 
-    formatted_posts = [planet_post_html(post) for post in posts]
     path = f"contents/.github/planet-receipts/{match.group(1)}-{match.group(2)}.json"
     existing = github("GET", f"{path}?ref=main", allow_missing=True)
     if existing is not None:
@@ -256,7 +262,7 @@ def publish_planet_outbox():
         "run_id": os.environ["GITHUB_RUN_ID"],
     }
     receipt_sha = save_receipt(path, state)
-    for post in formatted_posts:
+    for post in posts:
         result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post, parse_mode="HTML")
         state["message_ids"].append(result["message_id"])
         print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
@@ -267,5 +273,87 @@ def publish_planet_outbox():
     delete_outbox(branch, commit)
 
 
+def publish_ainews():
+    refs = subprocess.check_output([
+        "git", "for-each-ref", "--sort=refname", "--format=%(objectname) %(refname:strip=3)",
+        "refs/remotes/origin/planet-outbox-ainews-*",
+    ], text=True).splitlines()
+    if not refs:
+        return
+
+    next_post_at = max((
+        json.loads(receipt.read_text(encoding="utf-8")).get("next_post_at", 0)
+        for receipt in PLANET_RECEIPTS.glob("ainews-*.json")
+    ), default=0)
+    if time.time() < next_post_at:
+        return
+
+    for ref in refs:
+        commit, branch = ref.split(" ", 1)
+        match = re.fullmatch(r"planet-outbox-(ainews-\d{4}-\d{2}-\d{2})", branch)
+        if match is None:
+            continue
+        path = f"contents/{PLANET_RECEIPTS}/{match.group(1)}.json"
+        existing = github("GET", f"{path}?ref=main", allow_missing=True)
+        state = {}
+        receipt_sha = None
+        if existing is not None:
+            state = json.loads(base64.b64decode(existing["content"]))
+            receipt_sha = existing["sha"]
+            if state["status"] == "published":
+                delete_outbox(branch, state.get("outbox_commit", commit))
+                continue
+            if state["status"] != "queued":
+                print(f"Previous delivery of {branch} needs review. Skipping it.", flush=True)
+                continue
+            if state["outbox_commit"] != commit:
+                raise SystemExit(f"Temporary branch {branch} changed during delivery.")
+            if time.time() < state["next_post_at"]:
+                return
+
+        entry = subprocess.check_output(["git", "ls-tree", commit, "--", str(PLANET_INPUT)], text=True)
+        if not entry:
+            continue
+        if not entry.startswith(("100644 blob ", "100755 blob ")):
+            raise SystemExit("The planet input must be a regular file.")
+        raw_posts = subprocess.check_output(["git", "show", f"{commit}:{PLANET_INPUT}"], encoding="utf-8")
+        posts = read_planet_posts(raw_posts)
+
+        head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+        if head is None or head["object"]["sha"] != commit:
+            continue
+        if not posts:
+            delete_outbox(branch, commit)
+            continue
+
+        message_ids = state.get("message_ids", [])
+        state = {
+            "status": "sending",
+            "count": len(posts),
+            "message_ids": message_ids,
+            "outbox_commit": commit,
+            "run_id": os.environ["GITHUB_RUN_ID"],
+            "next_post_at": time.time() + AINEWS_INTERVAL_SECONDS,
+        }
+        receipt_sha = save_receipt(path, state, receipt_sha)
+        post = posts[len(message_ids)]
+        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post, parse_mode="HTML")
+        message_ids.append(result["message_id"])
+        print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
+
+        finished = len(message_ids) == len(posts)
+        state["status"] = "published" if finished else "queued"
+        state["next_post_at"] = time.time() + AINEWS_INTERVAL_SECONDS
+        save_receipt(path, state, receipt_sha)
+        if finished:
+            delete_outbox(branch, commit)
+        return
+
+
 if __name__ == "__main__":
-    {"planet": publish_planet, "editorial": publish_editorial, "planet-outbox": publish_planet_outbox}[sys.argv[1]]()
+    {
+        "planet": publish_planet,
+        "editorial": publish_editorial,
+        "planet-outbox": publish_planet_outbox,
+        "planet-ainews": publish_ainews,
+    }[sys.argv[1]]()
