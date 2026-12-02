@@ -8,6 +8,12 @@ on:
     - cron: '0 5 * * *' # 08:00 in Moscow
     - cron: '5,15,25,35,45,55 * * * *'
   workflow_dispatch:
+    inputs:
+      queue:
+        description: Resume a publication queue
+        type: choice
+        options: [permissions, ainews, neurointerface]
+        default: permissions
 
 permissions:
   contents: read
@@ -64,14 +70,18 @@ jobs:
         run: python3 .github/scripts/publish_reviews.py planet-outbox
 
   planet-ainews:
-    if: github.event_name == 'schedule' || (github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-ainews-'))
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'planet-outbox-ainews-'))) ||
+      (github.event_name == 'workflow_dispatch' && inputs.queue == 'ainews')
     concurrency:
       group: planet-ainews
       cancel-in-progress: false
     permissions:
       contents: write
+      actions: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -86,14 +96,18 @@ jobs:
         run: python3 .github/scripts/publish_reviews.py planet-ainews
 
   planet-neurointerface:
-    if: github.event_name == 'schedule' || (github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-neurointerface-'))
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'planet-outbox-neurointerface-'))) ||
+      (github.event_name == 'workflow_dispatch' && inputs.queue == 'neurointerface')
     concurrency:
       group: planet-neurointerface
       cancel-in-progress: false
     permissions:
       contents: write
+      actions: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:

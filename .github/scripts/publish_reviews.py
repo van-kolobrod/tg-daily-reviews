@@ -20,6 +20,7 @@ PLANET_INPUT = Path("planet-outbox.json")
 PLANET_RECEIPTS = Path(".github/planet-receipts")
 PLANET_QUEUE_INTERVALS = {"ainews": 3600, "neurointerface": 1800}
 NEUROINTERFACE_LAUNCH_DATE = "2026-12-02"
+PLANET_WORKER_SECONDS = 340 * 60
 
 
 def telegram(method, **params):
@@ -285,12 +286,18 @@ def publish_planet_queue(rubric):
     if not refs:
         return
 
+    receipt_paths = subprocess.check_output([
+        "git", "ls-tree", "-r", "--name-only", "origin/main", "--", str(PLANET_RECEIPTS),
+    ], text=True).splitlines()
     next_post_at = max((
-        json.loads(receipt.read_text(encoding="utf-8")).get("next_post_at", 0)
-        for receipt in PLANET_RECEIPTS.glob(f"{rubric}-*.json")
+        json.loads(subprocess.check_output(
+            ["git", "show", f"origin/main:{path}"], encoding="utf-8"
+        )).get("next_post_at", 0)
+        for path in receipt_paths
+        if Path(path).match(f"{rubric}-*.json")
     ), default=0)
     if time.time() < next_post_at:
-        return
+        return next_post_at
 
     for ref in refs:
         commit, branch = ref.split(" ", 1)
@@ -314,7 +321,7 @@ def publish_planet_queue(rubric):
             if state["outbox_commit"] != commit:
                 raise SystemExit(f"Temporary branch {branch} changed during delivery.")
             if time.time() < state["next_post_at"]:
-                return
+                return state["next_post_at"]
         else:
             first_post_time = "08:00"
             if rubric == "neurointerface" and issue_date == NEUROINTERFACE_LAUNCH_DATE:
@@ -323,7 +330,7 @@ def publish_planet_queue(rubric):
                 tzinfo=ZoneInfo("Europe/Moscow")
             )
             if time.time() < first_post_at.timestamp():
-                return
+                return first_post_at.timestamp()
 
         entry = subprocess.check_output(["git", "ls-tree", commit, "--", str(PLANET_INPUT)], text=True)
         if not entry:
@@ -361,7 +368,37 @@ def publish_planet_queue(rubric):
         save_receipt(path, state, receipt_sha)
         if finished:
             delete_outbox(branch, commit)
-        return
+            if len(refs) == 1:
+                return
+        return state["next_post_at"]
+
+
+def run_planet_queue(rubric):
+    deadline = time.time() + PLANET_WORKER_SECONDS
+    branch_refspec = (
+        f"+refs/heads/planet-outbox-{rubric}-*:refs/remotes/origin/planet-outbox-{rubric}-*"
+    )
+    while True:
+        subprocess.run(
+            ["git", "fetch", "--quiet", "--prune", "origin",
+             "+refs/heads/main:refs/remotes/origin/main", branch_refspec],
+            check=True,
+        )
+        next_post_at = publish_planet_queue(rubric)
+        if next_post_at is None:
+            return
+
+        if next_post_at > deadline:
+            if next_post_at - time.time() <= PLANET_QUEUE_INTERVALS[rubric]:
+                github("POST", "actions/workflows/publish-review.yml/dispatches", {
+                    "ref": "main", "inputs": {"queue": rubric},
+                })
+            return
+
+        wait_seconds = max(0, next_post_at - time.time())
+        if wait_seconds > 0:
+            print(f"Waiting {int(wait_seconds)} seconds for the next {rubric} post.", flush=True)
+            time.sleep(wait_seconds)
 
 
 if __name__ == "__main__":
@@ -369,6 +406,6 @@ if __name__ == "__main__":
         "planet": publish_planet,
         "editorial": publish_editorial,
         "planet-outbox": publish_planet_outbox,
-        "planet-ainews": lambda: publish_planet_queue("ainews"),
-        "planet-neurointerface": lambda: publish_planet_queue("neurointerface"),
+        "planet-ainews": lambda: run_planet_queue("ainews"),
+        "planet-neurointerface": lambda: run_planet_queue("neurointerface"),
     }[sys.argv[1]]()
