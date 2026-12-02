@@ -18,7 +18,8 @@ EDITORIAL_CHANNEL = "@commonwealth_rus"
 EDITORIAL_INPUT = Path("editorial-outbox.json")
 PLANET_INPUT = Path("planet-outbox.json")
 PLANET_RECEIPTS = Path(".github/planet-receipts")
-AINEWS_INTERVAL_SECONDS = 3600
+PLANET_QUEUE_INTERVALS = {"ainews": 3600, "neurointerface": 1800}
+NEUROINTERFACE_LAUNCH_DATE = "2026-12-02"
 
 
 def telegram(method, **params):
@@ -275,28 +276,29 @@ def publish_planet_outbox():
     delete_outbox(branch, commit)
 
 
-def publish_ainews():
+def publish_planet_queue(rubric):
+    interval = PLANET_QUEUE_INTERVALS[rubric]
     refs = subprocess.check_output([
         "git", "for-each-ref", "--sort=refname", "--format=%(objectname) %(refname:strip=3)",
-        "refs/remotes/origin/planet-outbox-ainews-*",
+        f"refs/remotes/origin/planet-outbox-{rubric}-*",
     ], text=True).splitlines()
     if not refs:
         return
 
     next_post_at = max((
         json.loads(receipt.read_text(encoding="utf-8")).get("next_post_at", 0)
-        for receipt in PLANET_RECEIPTS.glob("ainews-*.json")
+        for receipt in PLANET_RECEIPTS.glob(f"{rubric}-*.json")
     ), default=0)
     if time.time() < next_post_at:
         return
 
     for ref in refs:
         commit, branch = ref.split(" ", 1)
-        match = re.fullmatch(r"planet-outbox-ainews-(\d{4}-\d{2}-\d{2})", branch)
+        match = re.fullmatch(rf"planet-outbox-{rubric}-(\d{{4}}-\d{{2}}-\d{{2}})", branch)
         if match is None:
             continue
         issue_date = match.group(1)
-        path = f"contents/{PLANET_RECEIPTS}/ainews-{issue_date}.json"
+        path = f"contents/{PLANET_RECEIPTS}/{rubric}-{issue_date}.json"
         existing = github("GET", f"{path}?ref=main", allow_missing=True)
         state = {}
         receipt_sha = None
@@ -314,7 +316,10 @@ def publish_ainews():
             if time.time() < state["next_post_at"]:
                 return
         else:
-            first_post_at = datetime.fromisoformat(f"{issue_date}T08:00").replace(
+            first_post_time = "08:00"
+            if rubric == "neurointerface" and issue_date == NEUROINTERFACE_LAUNCH_DATE:
+                first_post_time = "09:05"
+            first_post_at = datetime.fromisoformat(f"{issue_date}T{first_post_time}").replace(
                 tzinfo=ZoneInfo("Europe/Moscow")
             )
             if time.time() < first_post_at.timestamp():
@@ -342,7 +347,7 @@ def publish_ainews():
             "message_ids": message_ids,
             "outbox_commit": commit,
             "run_id": os.environ["GITHUB_RUN_ID"],
-            "next_post_at": time.time() + AINEWS_INTERVAL_SECONDS,
+            "next_post_at": time.time() + interval,
         }
         receipt_sha = save_receipt(path, state, receipt_sha)
         post = posts[len(message_ids)]
@@ -352,7 +357,7 @@ def publish_ainews():
 
         finished = len(message_ids) == len(posts)
         state["status"] = "published" if finished else "queued"
-        state["next_post_at"] = time.time() + AINEWS_INTERVAL_SECONDS
+        state["next_post_at"] = time.time() + interval
         save_receipt(path, state, receipt_sha)
         if finished:
             delete_outbox(branch, commit)
@@ -364,5 +369,6 @@ if __name__ == "__main__":
         "planet": publish_planet,
         "editorial": publish_editorial,
         "planet-outbox": publish_planet_outbox,
-        "planet-ainews": publish_ainews,
+        "planet-ainews": lambda: publish_planet_queue("ainews"),
+        "planet-neurointerface": lambda: publish_planet_queue("neurointerface"),
     }[sys.argv[1]]()
