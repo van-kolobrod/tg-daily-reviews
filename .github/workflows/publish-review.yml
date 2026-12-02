@@ -12,7 +12,7 @@ on:
       queue:
         description: Resume a publication queue
         type: choice
-        options: [permissions, ainews, neurointerface]
+        options: [permissions, planet]
         default: permissions
 
 permissions:
@@ -52,7 +52,12 @@ jobs:
         run: python3 .github/scripts/publish_reviews.py editorial
 
   planet-outbox:
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-') && !startsWith(github.ref_name, 'planet-outbox-ainews-') && !startsWith(github.ref_name, 'planet-outbox-neurointerface-')
+    if: >-
+      github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-') &&
+      !startsWith(github.ref_name, 'planet-outbox-ainews-') &&
+      !startsWith(github.ref_name, 'planet-outbox-neurointerface-') &&
+      !startsWith(github.ref_name, 'planet-outbox-physics-') &&
+      !startsWith(github.ref_name, 'planet-outbox-housing-')
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -69,13 +74,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/publish_reviews.py planet-outbox
 
-  planet-ainews:
+  planet-queue:
     if: >-
       github.event_name == 'schedule' ||
-      (github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'planet-outbox-ainews-'))) ||
-      (github.event_name == 'workflow_dispatch' && inputs.queue == 'ainews')
+      (github.event_name == 'push' && (
+        github.ref_name == 'main' ||
+        startsWith(github.ref_name, 'planet-outbox-ainews-') ||
+        startsWith(github.ref_name, 'planet-outbox-neurointerface-') ||
+        startsWith(github.ref_name, 'planet-outbox-physics-') ||
+        startsWith(github.ref_name, 'planet-outbox-housing-')
+      )) ||
+      (github.event_name == 'workflow_dispatch' && inputs.queue == 'planet')
     concurrency:
-      group: planet-ainews
+      group: planet-queue
       cancel-in-progress: false
     permissions:
       contents: write
@@ -89,34 +100,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Publish the next AI news post when due
+      - name: Publish due Zvezdolet Zemlya posts with a shared interval
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/publish_reviews.py planet-ainews
-
-  planet-neurointerface:
-    if: >-
-      github.event_name == 'schedule' ||
-      (github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'planet-outbox-neurointerface-'))) ||
-      (github.event_name == 'workflow_dispatch' && inputs.queue == 'neurointerface')
-    concurrency:
-      group: planet-neurointerface
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Publish the next neurointerface news post when due
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/publish_reviews.py planet-neurointerface
+        run: python3 .github/scripts/publish_reviews.py planet-queue

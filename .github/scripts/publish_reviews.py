@@ -18,9 +18,14 @@ EDITORIAL_CHANNEL = "@commonwealth_rus"
 EDITORIAL_INPUT = Path("editorial-outbox.json")
 PLANET_INPUT = Path("planet-outbox.json")
 PLANET_RECEIPTS = Path(".github/planet-receipts")
-PLANET_QUEUE_INTERVALS = {"ainews": 3600, "neurointerface": 1800}
-NEUROINTERFACE_LAUNCH_DATE = "2026-12-02"
+PLANET_MIN_GAP_SECONDS = 30 * 60
+PLANET_PUBLICATION_TIMES = {"ainews": "08:00", "neurointerface": "12:00", "physics": "17:00", "housing": "19:00"}
+PLANET_QUEUE_INTERVALS = dict.fromkeys(PLANET_PUBLICATION_TIMES, PLANET_MIN_GAP_SECONDS)
+PLANET_QUEUE_INTERVALS["ainews"] = 60 * 60
+PLANET_CUTOVER = "2026-12-03"
 PLANET_WORKER_SECONDS = 340 * 60
+TELEGRAM_TIMEOUT_SECONDS = 20
+PLANET_ISSUE = re.compile(r"(?P<rubric>[a-z]+)-(?P<date>\d{4}-\d{2}-\d{2})")
 
 
 def telegram(method, **params):
@@ -33,7 +38,7 @@ def telegram(method, **params):
         headers={"Content-Type": "application/json"},
     )
     try:
-        with urlopen(request, timeout=20) as response:
+        with urlopen(request, timeout=TELEGRAM_TIMEOUT_SECONDS) as response:
             result = json.load(response)
     except HTTPError as error:
         result = json.load(error)
@@ -277,127 +282,199 @@ def publish_planet_outbox():
     delete_outbox(branch, commit)
 
 
-def publish_planet_queue(rubric):
-    interval = PLANET_QUEUE_INTERVALS[rubric]
-    refs = subprocess.check_output([
-        "git", "for-each-ref", "--sort=refname", "--format=%(objectname) %(refname:strip=3)",
-        f"refs/remotes/origin/planet-outbox-{rubric}-*",
-    ], text=True).splitlines()
-    if not refs:
-        return
-
-    receipt_paths = subprocess.check_output([
+def planet_queue_receipts():
+    paths = subprocess.check_output([
         "git", "ls-tree", "-r", "--name-only", "origin/main", "--", str(PLANET_RECEIPTS),
     ], text=True).splitlines()
-    next_post_at = max((
-        json.loads(subprocess.check_output(
-            ["git", "show", f"origin/main:{path}"], encoding="utf-8"
-        )).get("next_post_at", 0)
-        for path in receipt_paths
-        if Path(path).match(f"{rubric}-*.json")
-    ), default=0)
-    if time.time() < next_post_at:
-        return next_post_at
+    receipts = {}
+    for path in paths:
+        issue = Path(path).stem
+        match = PLANET_ISSUE.fullmatch(issue)
+        if match and match["rubric"] in PLANET_PUBLICATION_TIMES:
+            receipts[issue] = json.loads(subprocess.check_output(
+                ["git", "show", f"origin/main:{path}"], encoding="utf-8"
+            ))
+    return receipts
 
+
+def planet_post_time(receipt, rubric):
+    confirmed = receipt.get("last_post_at", 0)
+    if receipt["status"] == "sending" and "attempted_at" in receipt:
+        return max(confirmed, receipt["attempted_at"] + TELEGRAM_TIMEOUT_SECONDS)
+    if confirmed:
+        return confirmed
+    if receipt.get("message_ids") or receipt["status"] == "sending":
+        next_post_at = receipt.get("next_post_at", 0)
+        if next_post_at:
+            return next_post_at - PLANET_QUEUE_INTERVALS[rubric]
+    return 0
+
+
+def planet_issue_posts(commit, branch, rubric):
+    entry = subprocess.check_output(["git", "ls-tree", commit, "--", str(PLANET_INPUT)], text=True)
+    if not entry:
+        return None
+    if not entry.startswith(("100644 blob ", "100755 blob ")):
+        print(f"The planet input on {branch} must be a regular file.", flush=True)
+        return None
+    try:
+        raw = subprocess.check_output(["git", "show", f"{commit}:{PLANET_INPUT}"], encoding="utf-8")
+        posts = read_planet_posts(raw)
+        if rubric in {"physics", "housing"} and len(posts) > 1:
+            raise ValueError("This rubric expects a single digest post.")
+        return posts
+    except (ValueError, SystemExit) as error:
+        print(f"Invalid planet input on {branch}: {error}", flush=True)
+        return None
+
+
+def next_planet_post():
+    refs = subprocess.check_output([
+        "git", "for-each-ref", "--sort=refname", "--format=%(objectname) %(refname:strip=3)",
+        "refs/remotes/origin/planet-outbox-*",
+    ], text=True).splitlines()
+    if not refs:
+        return None
+
+    receipts = planet_queue_receipts()
+    latest_by_rubric = {rubric: 0 for rubric in PLANET_PUBLICATION_TIMES}
+    for issue, receipt in receipts.items():
+        rubric = PLANET_ISSUE.fullmatch(issue)["rubric"]
+        latest_by_rubric[rubric] = max(latest_by_rubric[rubric], planet_post_time(receipt, rubric))
+
+    candidates = []
+    moscow = ZoneInfo("Europe/Moscow")
+    today = datetime.fromtimestamp(time.time(), moscow).date().isoformat()
     for ref in refs:
         commit, branch = ref.split(" ", 1)
-        match = re.fullmatch(rf"planet-outbox-{rubric}-(\d{{4}}-\d{{2}}-\d{{2}})", branch)
+        issue = branch.removeprefix("planet-outbox-")
+        match = PLANET_ISSUE.fullmatch(issue)
         if match is None:
             continue
-        issue_date = match.group(1)
-        path = f"contents/{PLANET_RECEIPTS}/{rubric}-{issue_date}.json"
-        existing = github("GET", f"{path}?ref=main", allow_missing=True)
-        state = {}
-        receipt_sha = None
-        if existing is not None:
-            state = json.loads(base64.b64decode(existing["content"]))
-            receipt_sha = existing["sha"]
-            if state["status"] == "published":
-                delete_outbox(branch, state.get("outbox_commit", commit))
-                continue
-            if state["status"] != "queued":
-                print(f"Previous delivery of {branch} needs review. Skipping it.", flush=True)
-                continue
-            if state["outbox_commit"] != commit:
-                raise SystemExit(f"Temporary branch {branch} changed during delivery.")
-            if time.time() < state["next_post_at"]:
-                return state["next_post_at"]
-        else:
-            first_post_time = "08:00"
-            if rubric == "neurointerface" and issue_date == NEUROINTERFACE_LAUNCH_DATE:
-                first_post_time = "09:05"
-            first_post_at = datetime.fromisoformat(f"{issue_date}T{first_post_time}").replace(
-                tzinfo=ZoneInfo("Europe/Moscow")
-            )
-            if time.time() < first_post_at.timestamp():
-                return first_post_at.timestamp()
-
-        entry = subprocess.check_output(["git", "ls-tree", commit, "--", str(PLANET_INPUT)], text=True)
-        if not entry:
+        rubric, issue_date = match["rubric"], match["date"]
+        if rubric not in PLANET_PUBLICATION_TIMES:
             continue
-        if not entry.startswith(("100644 blob ", "100755 blob ")):
-            raise SystemExit("The planet input must be a regular file.")
-        raw_posts = subprocess.check_output(["git", "show", f"{commit}:{PLANET_INPUT}"], encoding="utf-8")
-        posts = read_planet_posts(raw_posts)
+        # The original workers finish the launch issues before the shared queue takes over.
+        if rubric in {"ainews", "neurointerface"} and issue_date < PLANET_CUTOVER and today < PLANET_CUTOVER:
+            continue
 
-        head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
-        if head is None or head["object"]["sha"] != commit:
+        state = receipts.get(issue, {})
+        if state.get("status") == "published":
+            delete_outbox(branch, state.get("outbox_commit", commit))
+            continue
+        if state and state.get("status") != "queued":
+            continue
+        if state and state.get("outbox_commit") != commit:
+            print(f"Temporary branch {branch} changed during delivery.", flush=True)
+            continue
+
+        posts = planet_issue_posts(commit, branch, rubric)
+        if posts is None:
             continue
         if not posts:
             delete_outbox(branch, commit)
             continue
+        if len(state.get("message_ids", [])) >= len(posts):
+            print(f"Unexpected delivery receipt for {branch}.", flush=True)
+            continue
 
-        message_ids = state.get("message_ids", [])
-        state = {
-            "status": "sending",
-            "count": len(posts),
-            "message_ids": message_ids,
-            "outbox_commit": commit,
-            "run_id": os.environ["GITHUB_RUN_ID"],
-            "next_post_at": time.time() + interval,
-        }
-        receipt_sha = save_receipt(path, state, receipt_sha)
-        post = posts[len(message_ids)]
-        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post, parse_mode="HTML")
-        message_ids.append(result["message_id"])
-        print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
+        first_time = PLANET_PUBLICATION_TIMES[rubric]
+        if rubric == "neurointerface" and issue_date == "2026-12-02":
+            first_time = "09:05"
+        try:
+            first_at = datetime.fromisoformat(f"{issue_date}T{first_time}").replace(tzinfo=moscow)
+        except ValueError:
+            print(f"Invalid date on temporary branch {branch}.", flush=True)
+            continue
+        due = max(
+            first_at.timestamp(),
+            state.get("next_post_at", 0),
+            latest_by_rubric[rubric] + PLANET_QUEUE_INTERVALS[rubric],
+        )
+        candidates.append((due, issue_date, branch, rubric, commit, issue, state, posts))
 
-        finished = len(message_ids) == len(posts)
-        state["status"] = "published" if finished else "queued"
-        state["next_post_at"] = time.time() + interval
-        save_receipt(path, state, receipt_sha)
-        if finished:
-            delete_outbox(branch, commit)
-            if len(refs) == 1:
-                return
-        return state["next_post_at"]
+    if not candidates:
+        return None
 
-
-def run_planet_queue(rubric):
-    deadline = time.time() + PLANET_WORKER_SECONDS
-    branch_refspec = (
-        f"+refs/heads/planet-outbox-{rubric}-*:refs/remotes/origin/planet-outbox-{rubric}-*"
+    due, _, branch, rubric, commit, issue, state, posts = min(
+        candidates, key=lambda item: (item[0], bool(item[6].get("message_ids")), item[1], item[2])
     )
+    due = max(due, max(latest_by_rubric.values()) + PLANET_MIN_GAP_SECONDS)
+    if time.time() < due:
+        return due
+
+    send_queued_planet_post(branch, rubric, commit, issue, state, posts)
+    return time.time()
+
+
+def send_queued_planet_post(branch, rubric, commit, issue, state, posts):
+    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+    if head is None or head["object"]["sha"] != commit:
+        return
+
+    path = f"contents/{PLANET_RECEIPTS}/{issue}.json"
+    existing = github("GET", f"{path}?ref=main", allow_missing=True)
+    receipt_sha = existing["sha"] if existing is not None else None
+    live_state = json.loads(base64.b64decode(existing["content"])) if existing is not None else {}
+    if live_state != state:
+        return
+
+    message_ids = state.get("message_ids", [])
+    attempted_at = time.time()
+    interval = PLANET_QUEUE_INTERVALS[rubric]
+    state = {
+        "status": "sending",
+        "count": len(posts),
+        "message_ids": message_ids,
+        "outbox_commit": commit,
+        "run_id": os.environ["GITHUB_RUN_ID"],
+        "attempted_at": attempted_at,
+        "last_post_at": state.get("last_post_at", 0),
+        "next_post_at": attempted_at + interval,
+    }
+    receipt_sha = save_receipt(path, state, receipt_sha)
+    result = telegram(
+        "sendMessage", chat_id=PLANET_CHANNEL, text=posts[len(message_ids)], parse_mode="HTML"
+    )
+    message_ids.append(result["message_id"])
+    print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
+
+    finished = len(message_ids) == len(posts)
+    sent_at = time.time()
+    state["status"] = "published" if finished else "queued"
+    state["last_post_at"] = sent_at
+    state["next_post_at"] = sent_at + interval
+    save_receipt(path, state, receipt_sha)
+    if finished:
+        delete_outbox(branch, commit)
+
+
+def run_planet_queue():
+    deadline = time.time() + PLANET_WORKER_SECONDS
+    last_due = None
     while True:
         subprocess.run(
             ["git", "fetch", "--quiet", "--prune", "origin",
-             "+refs/heads/main:refs/remotes/origin/main", branch_refspec],
+             "+refs/heads/main:refs/remotes/origin/main",
+             "+refs/heads/planet-outbox-*:refs/remotes/origin/planet-outbox-*"],
             check=True,
         )
-        next_post_at = publish_planet_queue(rubric)
+        next_post_at = next_planet_post()
         if next_post_at is None:
             return
 
-        if next_post_at > deadline:
-            if next_post_at - time.time() <= PLANET_QUEUE_INTERVALS[rubric]:
-                github("POST", "actions/workflows/publish-review.yml/dispatches", {
-                    "ref": "main", "inputs": {"queue": rubric},
-                })
+        now = time.time()
+        if now >= deadline:
+            github("POST", "actions/workflows/publish-review.yml/dispatches", {
+                "ref": "main", "inputs": {"queue": "planet"},
+            })
             return
 
-        wait_seconds = max(0, next_post_at - time.time())
+        wait_seconds = min(next_post_at - now, deadline - now, 60)
         if wait_seconds > 0:
-            print(f"Waiting {int(wait_seconds)} seconds for the next {rubric} post.", flush=True)
+            if next_post_at != last_due:
+                print(f"Next post is due at {datetime.fromtimestamp(next_post_at, ZoneInfo('Europe/Moscow'))}.", flush=True)
+                last_due = next_post_at
             time.sleep(wait_seconds)
 
 
@@ -406,6 +483,5 @@ if __name__ == "__main__":
         "planet": publish_planet,
         "editorial": publish_editorial,
         "planet-outbox": publish_planet_outbox,
-        "planet-ainews": lambda: run_planet_queue("ainews"),
-        "planet-neurointerface": lambda: run_planet_queue("neurointerface"),
+        "planet-queue": run_planet_queue,
     }[sys.argv[1]]()
