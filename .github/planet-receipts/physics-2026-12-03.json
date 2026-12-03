@@ -1,1 +1,1 @@
-{"status": "sending", "count": 1, "message_ids": [], "outbox_commit": "caedff4da8bc454a60805a9a59b4d2eb461a00fa", "run_id": "47120413814", "attempted_at": 1796306400.828649, "last_post_at": 0, "next_post_at": 1796308200.828649}
+{"status": "published", "count": 1, "message_ids": [705], "outbox_commit": "caedff4da8bc454a60805a9a59b4d2eb461a00fa", "run_id": "47120413814", "attempted_at": 1796306400.828649, "last_post_at": 1796306402.4455602, "next_post_at": 1796308202.4455602}
