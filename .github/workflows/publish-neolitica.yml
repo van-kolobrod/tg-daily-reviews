@@ -1,0 +1,45 @@
+name: Neolitica Telegram delivery
+
+on:
+  push:
+    branches: [main, 'neolitica-outbox-*']
+    paths: ['neolitica-outbox.json', '.github/workflows/publish-neolitica.yml', '.github/scripts/publish_neolitica.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/publish_neolitica.py selftest
+      - name: Check Neolitica bot permissions without posting
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 .github/scripts/publish_neolitica.py permissions
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'neolitica-outbox-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: neolitica-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/publish_neolitica.py selftest
+      - name: Publish approved Neolitica post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_neolitica.py publish
