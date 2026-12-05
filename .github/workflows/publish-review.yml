@@ -3,7 +3,7 @@ name: Publish review to Telegram
 on:
   push:
     branches: [main, 'editorial-outbox-*', 'planet-outbox-*']
-    paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml']
+    paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml', '.github/scripts/publish_reviews.py']
   schedule:
     - cron: '0 5 * * *' # 08:00 in Moscow
     - cron: '5,15,25,35,45,55 * * * *'
@@ -29,6 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - run: python3 .github/scripts/publish_reviews.py selftest
       - name: Check bot permissions or publish new reviews
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -68,6 +69,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - run: python3 .github/scripts/publish_reviews.py selftest
       - name: Publish planet review and remove temporary branch
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -100,6 +102,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - run: python3 .github/scripts/publish_reviews.py selftest
       - name: Publish due Zvezdolet Zemlya posts with a shared interval
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
