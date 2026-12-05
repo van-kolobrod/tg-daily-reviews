@@ -10,6 +10,7 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
@@ -220,17 +221,66 @@ def planet_post_html(post):
     return "\n".join(lines)
 
 
+def units(value):
+    return len(value.encode("utf-16-le")) // 2
+
+
+def visible_units(text):
+    """Count the text Telegram displays, not the source URLs in HTML links."""
+    plain = re.sub(r"(?m)^🔗 \[([^\]\n]+)\]\((https?://[^\s<>]+)\)$", r"🔗 \1", text)
+    return units(plain)
+
+
+def plan_post(data, *, allow_split=False):
+    """Shared Telegram message planner; no network calls."""
+    if isinstance(data, str):
+        data = {"text": data}
+    if not isinstance(data, dict) or set(data) - {"text", "photo_url", "photo_caption"}:
+        raise ValueError("Expected text and optional photo_url and photo_caption.")
+    text = data.get("text")
+    photo = data.get("photo_url")
+    credit = data.get("photo_caption", "")
+    if not isinstance(text, str) or not text.strip() or units(text) > 4096:
+        raise ValueError("Text must contain 1–4096 UTF-16 units.")
+    if not isinstance(credit, str) or units(credit) > 1024:
+        raise ValueError("Photo caption must be at most 1024 UTF-16 units.")
+    text, credit = text.strip(), credit.strip()
+    message = ("sendMessage", {"text": planet_post_html(text), "parse_mode": "HTML"})
+    if photo is None:
+        if credit:
+            raise ValueError("Photo caption requires photo_url.")
+        return [message]
+    if not isinstance(photo, str) or any(c.isspace() for c in photo):
+        raise ValueError("Photo must be a direct HTTPS image URL.")
+    parsed = urlsplit(photo)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError("Photo must be a direct HTTPS image URL without credentials.")
+    combined = text + ("\n\n" + credit if credit else "")
+    caption = planet_post_html(combined)
+    if visible_units(combined) <= 1024:
+        return [("sendPhoto", {"photo": photo, "caption": caption, "parse_mode": "HTML"})]
+    if not allow_split:
+        raise ValueError("An illustrated post must fit in one Telegram photo caption (1024 UTF-16 units).")
+    params = {"photo": photo}
+    if credit:
+        params.update(caption=planet_post_html(credit), parse_mode="HTML")
+    return [("sendPhoto", params), message]
+
+
 def read_planet_posts(raw_posts):
     posts = json.loads(raw_posts)
-    if not isinstance(posts, list) or any(
-        not isinstance(post, str) or not post.strip() or len(post.encode("utf-16-le")) // 2 > 4096
-        for post in posts
-    ):
-        raise SystemExit("Expected a JSON array of non-empty posts up to 4096 UTF-16 units.")
-    posts = [post.strip() for post in posts]
-    if len(posts) != len(set(posts)):
-        raise SystemExit("The planet input contains duplicate posts.")
-    return [planet_post_html(post) for post in posts]
+    if not isinstance(posts, list):
+        raise ValueError("Expected a JSON array of text or photo posts.")
+    operations = []
+    texts = set()
+    for post in posts:
+        operation, = plan_post(post)
+        text = (post if isinstance(post, str) else post["text"]).strip()
+        if text in texts:
+            raise ValueError("The planet input contains duplicate posts.")
+        texts.add(text)
+        operations.append(operation)
+    return operations
 
 
 def publish_planet_outbox():
@@ -271,8 +321,8 @@ def publish_planet_outbox():
         "run_id": os.environ["GITHUB_RUN_ID"],
     }
     receipt_sha = save_receipt(path, state)
-    for post in posts:
-        result = telegram("sendMessage", chat_id=PLANET_CHANNEL, text=post, parse_mode="HTML")
+    for method, params in posts:
+        result = telegram(method, chat_id=PLANET_CHANNEL, **params)
         state["message_ids"].append(result["message_id"])
         print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
         receipt_sha = save_receipt(path, state, receipt_sha)
@@ -320,7 +370,7 @@ def planet_issue_posts(commit, branch, rubric):
     try:
         raw = subprocess.check_output(["git", "show", f"{commit}:{PLANET_INPUT}"], encoding="utf-8")
         posts = read_planet_posts(raw)
-        if rubric in {"physics", "housing"} and len(posts) > 1:
+        if rubric == "housing" and len(posts) > 1:
             raise ValueError("This rubric expects a single digest post.")
         return posts
     except (ValueError, SystemExit) as error:
@@ -433,9 +483,8 @@ def send_queued_planet_post(branch, rubric, commit, issue, state, posts):
         "next_post_at": attempted_at + interval,
     }
     receipt_sha = save_receipt(path, state, receipt_sha)
-    result = telegram(
-        "sendMessage", chat_id=PLANET_CHANNEL, text=posts[len(message_ids)], parse_mode="HTML"
-    )
+    method, params = posts[len(message_ids)]
+    result = telegram(method, chat_id=PLANET_CHANNEL, **params)
     message_ids.append(result["message_id"])
     print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
 
@@ -478,8 +527,41 @@ def run_planet_queue():
             time.sleep(wait_seconds)
 
 
+def selftest():
+    photo = "https://example.org/photo.jpg"
+    posts = read_planet_posts(json.dumps(["old & text", {"text": "new", "photo_url": photo}]))
+    assert posts[0] == ("sendMessage", {"text": "old &amp; text", "parse_mode": "HTML"})
+    assert posts[1] == ("sendPhoto", {"photo": photo, "caption": "new", "parse_mode": "HTML"})
+    assert plan_post({"text": "x"*1024, "photo_url": photo})[0][0] == "sendPhoto"
+    assert plan_post({"text": "x"*1025, "photo_url": photo}, allow_split=True)[1][0] == "sendMessage"
+    linked = "x"*1000 + "\n🔗 [Source](https://example.org/" + "a"*100 + ")"
+    assert plan_post({"text": linked, "photo_url": photo})[0][0] == "sendPhoto"
+    assert '<a href=' in plan_post({"text": linked, "photo_url": photo})[0][1]["caption"]
+    for bad in [
+        {"text": "x"*1025, "photo_url": photo},
+        {"text": "𐀀"*513, "photo_url": photo},
+        {"text": "x", "photo_url": "http://example.org/a"},
+        {"text": "x", "photo_caption": "credit"},
+        {"text": "x", "photo_url": "https://user:pass@example.org/a"},
+        {"text": "x", "unknown": "y"},
+    ]:
+        try:
+            plan_post(bad)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid input accepted.")
+    try:
+        read_planet_posts(json.dumps(["same", {"text": "same", "photo_url": photo}]))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate accepted.")
+    print("Shared Telegram format tests passed.")
+
+
 if __name__ == "__main__":
     {
+        "selftest": selftest,
         "planet": publish_planet,
         "editorial": publish_editorial,
         "planet-outbox": publish_planet_outbox,

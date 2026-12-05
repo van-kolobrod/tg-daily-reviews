@@ -5,49 +5,18 @@ import os
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
 
-from publish_reviews import telegram, check_permissions, github, delete_outbox, planet_post_html
+from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post
 
 CHANNEL = "@neolitica"
 INPUT = Path("neolitica-outbox.json")
 BRANCH = re.compile(r"neolitica-outbox-(\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,80})")
 
 
-def units(value):
-    return len(value.encode("utf-16-le")) // 2
-
-
 def plan(data):
-    if not isinstance(data, dict) or set(data) - {"text", "photo_url", "photo_caption"}:
-        raise ValueError("Expected text and optional photo_url and photo_caption.")
-    text = data.get("text")
-    photo = data.get("photo_url")
-    credit = data.get("photo_caption", "")
-    if not isinstance(text, str) or not text.strip() or units(text) > 4096:
-        raise ValueError("Text must contain 1–4096 UTF-16 units.")
-    if not isinstance(credit, str) or units(credit) > 1024:
-        raise ValueError("Photo caption must be at most 1024 UTF-16 units.")
-    text = text.strip()
-    credit = credit.strip()
-    body = planet_post_html(text)
-    message = ("sendMessage", {"text": body, "parse_mode": "HTML"})
-    if photo is None:
-        if credit:
-            raise ValueError("Photo caption requires photo_url.")
-        return [message]
-    if not isinstance(photo, str) or any(c.isspace() for c in photo):
-        raise ValueError("Photo must be a direct HTTPS image URL.")
-    parsed = urlsplit(photo)
-    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-        raise ValueError("Photo must be a direct HTTPS image URL without credentials.")
-    combined = text + ("\n\n" + credit if credit else "")
-    if units(combined) <= 1024:
-        return [("sendPhoto", {"photo": photo, "caption": planet_post_html(combined), "parse_mode": "HTML"})]
-    params = {"photo": photo}
-    if credit:
-        params.update(caption=planet_post_html(credit), parse_mode="HTML")
-    return [("sendPhoto", params), message]
+    if not isinstance(data, dict):
+        raise ValueError("Expected a Neolitica post object.")
+    return plan_post(data, allow_split=True)
 
 
 def save_receipt(path, state, sha=None):
