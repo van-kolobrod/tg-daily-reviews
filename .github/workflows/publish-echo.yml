@@ -1,0 +1,45 @@
+name: Echo Rus Telegram delivery
+
+on:
+  push:
+    branches: [main, 'echo-outbox-*']
+    paths: ['echo-outbox.json', '.github/workflows/publish-echo.yml', '.github/scripts/publish_echo.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/publish_echo.py selftest
+      - name: Check Echo Rus bot permissions without posting
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 .github/scripts/publish_echo.py permissions
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'echo-outbox-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: echo-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/publish_echo.py selftest
+      - name: Publish approved Echo Rus post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_echo.py publish
