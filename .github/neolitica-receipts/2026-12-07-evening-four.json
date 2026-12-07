@@ -1,1 +1,1 @@
-{"status": "sending", "count": 4, "message_ids": [], "run_id": "47875231914", "items": [{"index": 1, "status": "failed_or_unconfirmed", "error": "sendPhoto: Bad Request: failed to get HTTP URL content"}]}
+{"status": "sending", "count": 4, "message_ids": [2637], "run_id": "47875231914", "items": [{"index": 1, "status": "failed_or_unconfirmed", "error": "sendPhoto: Bad Request: failed to get HTTP URL content"}, {"index": 2, "status": "published", "message_id": 2637}]}
