@@ -1,1 +1,1 @@
-{"status": "sending", "count": 7, "message_ids": [], "run_id": "47776909734", "items": [{"index": 1, "status": "failed_or_unconfirmed", "error": "Telegram sendPhoto did not return a response."}]}
+{"status": "sending", "count": 7, "message_ids": [2630], "run_id": "47776909734", "items": [{"index": 1, "status": "failed_or_unconfirmed", "error": "Telegram sendPhoto did not return a response."}, {"index": 2, "status": "published", "message_id": 2630}]}
