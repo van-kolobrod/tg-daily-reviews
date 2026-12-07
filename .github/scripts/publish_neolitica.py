@@ -37,7 +37,15 @@ def publish():
         raise SystemExit("Unexpected Neolitica outbox branch.")
     if not INPUT.is_file() or INPUT.is_symlink():
         raise SystemExit("Expected a regular neolitica-outbox.json file.")
-    operations = plan(json.loads(INPUT.read_text(encoding="utf-8")))
+    data = json.loads(INPUT.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or len(data) != 4:
+        raise SystemExit("Expected four approved posts.")
+    operations = []
+    for item in data:
+        ops = plan_post(item, allow_split=False)
+        if len(ops) != 1 or ops[0][0] != "sendPhoto":
+            raise SystemExit("Every post must fit into one photo caption.")
+        operations.extend(ops)
     commit = os.environ["GITHUB_SHA"]
     path = f"contents/.github/neolitica-receipts/{match.group(1)}.json"
     existing = github("GET", f"{path}?ref=main", allow_missing=True)
@@ -53,14 +61,24 @@ def publish():
     check_permissions(CHANNEL)
     state = {"status": "sending", "count": len(operations), "message_ids": [], "run_id": os.environ["GITHUB_RUN_ID"]}
     sha = save_receipt(path, state)
-    for method, params in operations:
-        result = telegram(method, chat_id=CHANNEL, **params)
+    state["items"] = []
+    for index, (method, params) in enumerate(operations, 1):
+        try:
+            result = telegram(method, chat_id=CHANNEL, **params)
+        except SystemExit as exc:
+            state["items"].append({"index": index, "status": "failed_or_unconfirmed", "error": str(exc)[:250]})
+            sha = save_receipt(path, state, sha)
+            continue
         state["message_ids"].append(result["message_id"])
+        state["items"].append({"index": index, "status": "published", "message_id": result["message_id"]})
         print(f"Published Telegram message {result['message_id']} to {CHANNEL}.", flush=True)
         sha = save_receipt(path, state, sha)
-    state["status"] = "published"
+    state["status"] = "published" if len(state["message_ids"]) == len(operations) else "partial"
     save_receipt(path, state, sha)
-    delete_outbox(branch, commit)
+    if state["status"] == "published":
+        delete_outbox(branch, commit)
+    else:
+        raise SystemExit("Partial delivery. Check receipt before any retry.")
 
 
 def selftest():
