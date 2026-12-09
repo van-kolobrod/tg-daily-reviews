@@ -1,0 +1,98 @@
+name: Neolitica VK story image upload test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-story-upload.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Upload a diagnostic image without publishing a story
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, sys, struct, zlib, urllib.parse, urllib.request
+          token = os.environ.get("VK_NEOLITICA_TOKEN","")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          def call(method, **params):
+              req=urllib.request.Request("https://api.vk.com/method/"+method,data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+              if "error" in data:
+                  e=data["error"]
+                  print(method+": VK error "+str(e.get("error_code"))+": "+str(e.get("error_msg","")).replace(token,"[redacted]")[:250])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          server=call("stories.getPhotoUploadServer",group_id=-owner,add_to_news=0)
+          if not isinstance(server,dict) or not server.get("upload_url"):
+              sys.exit("No upload server")
+          url=server["upload_url"]
+          if urllib.parse.urlsplit(url).scheme!="https":
+              sys.exit("Unexpected upload scheme")
+          def chunk(t,b):
+              return struct.pack(">I",len(b))+t+b+struct.pack(">I",zlib.crc32(t+b)&0xffffffff)
+          w,h=720,1280
+          raw=bytearray()
+          for y in range(h):
+              raw.append(0)
+              for x in range(w):
+                  color=(230,214,178) if y<400 else (166,132,88)
+                  if ((x-360)/170)**2+((y-680)/220)**2<1:
+                      color=(85,97,96)
+                  raw.extend(color)
+          png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          boundary="RobobzorStoryUploadTest"
+          body=("--"+boundary+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"test.png\"\r\nContent-Type: image/png\r\n\r\n").encode()+png+("\r\n--"+boundary+"--\r\n").encode()
+          req=urllib.request.Request(url,data=body,headers={"Content-Type":"multipart/form-data; boundary="+boundary})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=json.load(r)
+          def describe(obj, prefix=""):
+              if isinstance(obj,dict):
+                  for k,v in obj.items():
+                      p=prefix+"."+k if prefix else k
+                      if isinstance(v,(dict,list)):
+                          print("FIELD "+p+" "+type(v).__name__)
+                          describe(v,p)
+                      else:
+                          safe=str(v) if k in ("id","owner_id","photo_id","error_code","error") and isinstance(v,int) else type(v).__name__
+                          print("FIELD "+p+" "+safe)
+              elif isinstance(obj,list):
+                  for x in obj[:3]:
+                      describe(x,prefix+"[]")
+          describe(data)
+          def photo_candidates(obj):
+              if isinstance(obj,dict):
+                  if isinstance(obj.get("photo"),dict):
+                      p=obj["photo"]
+                      if p.get("owner_id")==owner and isinstance(p.get("id"),int):
+                          yield p["id"]
+                  if obj.get("owner_id")==owner and isinstance(obj.get("photo_id"),int):
+                      yield obj["photo_id"]
+                  for v in obj.values():
+                      yield from photo_candidates(v)
+              elif isinstance(obj,list):
+                  for v in obj:
+                      yield from photo_candidates(v)
+          candidates=list(dict.fromkeys(photo_candidates(data)))
+          if not candidates:
+              print("No explicit registered community photo ID returned; no wall post attempted")
+              print("No stories.save call; no story published")
+              sys.exit(0)
+          photo="photo"+str(owner)+"_"+str(candidates[0])
+          result=call("wall.post",owner_id=owner,from_group=1,message="Технический тест Робобзора: автоматическая загрузка новой иллюстрации через API историй.",attachments=photo,guid="rbz261210storyphoto")
+          if isinstance(result,dict) and result.get("post_id"):
+              print("POST_URL=https://vk.ru/wall"+str(owner)+"_"+str(result["post_id"]))
+          else:
+              print("No confirmed wall post")
+          print("No stories.save call; no story published")
+          PY
