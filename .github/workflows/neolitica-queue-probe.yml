@@ -1,0 +1,25 @@
+name: Neolitica queue probe (no delivery)
+
+on:
+  push:
+    branches: ['fix/neolitica-queue-depth']
+    paths: ['.github/workflows/neolitica-queue-probe.yml']
+
+permissions: {}
+
+jobs:
+  queued:
+    name: Queue probe (${{ matrix.job }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [1, 2, 3, 4]
+    concurrency:
+      group: neolitica-queue-probe-${{ github.run_id }}
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - name: Hold the queue briefly
+        run: sleep 15
