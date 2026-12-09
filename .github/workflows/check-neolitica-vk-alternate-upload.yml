@@ -1,0 +1,73 @@
+name: Neolitica VK alternate image upload preflight
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-neolitica-vk-alternate-upload.yml']
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Probe official upload endpoints without posting or creating ads
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request, struct, zlib
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          group_id = 59409883
+          def call(method, **params):
+              req=urllib.request.Request("https://api.vk.com/method/"+method,data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              try:
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      data=json.load(r)
+              except Exception as e:
+                  print(method+": transport "+type(e).__name__)
+                  return None
+              if "error" in data:
+                  e=data["error"]
+                  print(method+": VK error "+str(e.get("error_code"))+": "+str(e.get("error_msg","")).replace(token,"[redacted]")[:250])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          def chunk(t,b):
+              return struct.pack(">I",len(b))+t+b+struct.pack(">I",zlib.crc32(t+b)&0xffffffff)
+          w,h=145,85
+          raw=b"".join(b"\x00"+bytes((140,120,90))*w for _ in range(h))
+          png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          ads=call("ads.getUploadURL",ad_format=1)
+          url=ads if isinstance(ads,str) else ads.get("upload_url","") if isinstance(ads,dict) else ""
+          if url and urllib.parse.urlsplit(url).scheme=="https":
+              boundary="RobobzorAdUploadTest"
+              body=("--"+boundary+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"test.png\"\r\nContent-Type: image/png\r\n\r\n").encode()+png+("\r\n--"+boundary+"--\r\n").encode()
+              req=urllib.request.Request(url,data=body,headers={"Content-Type":"multipart/form-data; boundary="+boundary})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      data=json.load(r)
+                  print("ADS_UPLOAD_RESULT_TYPE="+type(data).__name__)
+                  if isinstance(data,dict):
+                      print("ADS_UPLOAD_KEYS="+",".join(sorted(data)))
+                      if "error" in data and isinstance(data["error"],int):
+                          print("ADS_UPLOAD_ERROR="+str(data["error"]))
+              except Exception as e:
+                  print("ADS_UPLOAD_TRANSPORT="+type(e).__name__)
+          else:
+              print("ADS_UPLOAD_NOT_ATTEMPTED")
+          for method, params in [
+              ("docs.getWallUploadServer",{"group_id":group_id}),
+              ("stories.getPhotoUploadServer",{"group_id":group_id,"add_to_news":0}),
+              ("appWidgets.getGroupImageUploadServer",{"image_type":"50x50"}),
+              ("photos.getUploadServer",{"group_id":group_id}),
+          ]:
+              result=call(method,**params)
+              if isinstance(result,dict):
+                  print(method+": response keys "+",".join(sorted(result)))
+          print("No wall posts, ads, stories or widgets created")
+          PY
