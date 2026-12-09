@@ -1,0 +1,60 @@
+name: Neolitica VK access check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-neolitica-vk.yml']
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check VK access without uploading or posting
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, sys
+
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN is missing")
+
+          def call(method, **params):
+              body = urllib.parse.urlencode(dict(params, access_token=token, v="5.199")).encode()
+              request = urllib.request.Request("https://api.vk.com/method/" + method, data=body)
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      data = json.load(response)
+              except Exception as exc:
+                  print(method + ": transport failure (" + type(exc).__name__ + ")")
+                  return None
+              if "error" in data:
+                  print(method + ": VK error code " + str(data["error"].get("error_code", "unknown")))
+                  return None
+              print(method + ": OK")
+              return data.get("response")
+
+          permissions = call("groups.getTokenPermissions")
+          if isinstance(permissions, dict):
+              names = [item.get("name") for item in permissions.get("permissions", []) if isinstance(item, dict)]
+              print("Wall scope:", "wall" in names, "| Photos scope:", "photos" in names)
+          group = call("groups.getById", group_ids="neolitica")
+          groups = group.get("groups", []) if isinstance(group, dict) else group
+          if not isinstance(groups, list) or len(groups) != 1 or groups[0].get("screen_name", "").lower() != "neolitica":
+              sys.exit("Could not verify target community; no further calls")
+          group_id = groups[0]["id"]
+          print("Neolitica group ID:", group_id)
+          if "can_post" in groups[0]:
+              print("can_post:", groups[0]["can_post"])
+          upload = call("photos.getWallUploadServer", group_id=group_id)
+          if not isinstance(upload, dict) or not upload.get("upload_url"):
+              sys.exit("Wall photo upload server not available with this token")
+          print("Wall photo upload endpoint available; no upload or wall.post attempted")
+          PY
