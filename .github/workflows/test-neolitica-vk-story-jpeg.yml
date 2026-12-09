@@ -1,0 +1,106 @@
+name: Neolitica VK JPEG story test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vk-jpeg-test-ready.txt']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish one authorized JPEG test story and inspect its photo
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+          VK_NEOLITICA_TEST_JPEG_B64: ${{ secrets.VK_NEOLITICA_TEST_JPEG_B64 }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, sys, struct, zlib, urllib.parse, urllib.request
+          token = os.environ.get("VK_NEOLITICA_TOKEN","")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          def call(method, **params):
+              req=urllib.request.Request("https://api.vk.com/method/"+method,data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+              if "error" in data:
+                  e=data["error"]
+                  print(method+": VK error "+str(e.get("error_code"))+": "+str(e.get("error_msg","")).replace(token,"[redacted]")[:250])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          server=call("stories.getPhotoUploadServer",group_id=-owner,add_to_news=0)
+          if not isinstance(server,dict) or not server.get("upload_url"):
+              sys.exit("No upload server")
+          url=server["upload_url"]
+          if urllib.parse.urlsplit(url).scheme!="https":
+              sys.exit("Unexpected upload scheme")
+          import base64
+          encoded=os.environ.get("VK_NEOLITICA_TEST_JPEG_B64","")
+          if not encoded:
+              sys.exit("VK_NEOLITICA_TEST_JPEG_B64 missing")
+          jpeg=base64.b64decode(encoded.strip(),validate=True)
+          if not jpeg.startswith(b"\xff\xd8") or not jpeg.endswith(b"\xff\xd9"):
+              sys.exit("Invalid JPEG")
+          print("JPEG bytes="+str(len(jpeg)))
+          boundary="RobobzorStoryJPEGTest"
+          body=("--"+boundary+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"test.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n").encode()+jpeg+("\r\n--"+boundary+"--\r\n").encode()
+          req=urllib.request.Request(url,data=body,headers={"Content-Type":"multipart/form-data; boundary="+boundary})
+          import urllib.error
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as r:
+                      data=json.load(r)
+                  break
+              except urllib.error.HTTPError as e:
+                  print("Upload HTTP status="+str(e.code))
+                  if attempt==2 or e.code not in (404,429,500,502,503,504):
+                      sys.exit("Upload failed before stories.save")
+                  server=call("stories.getPhotoUploadServer",group_id=-owner,add_to_news=0)
+                  if not isinstance(server,dict) or not server.get("upload_url"):
+                      sys.exit("No new upload server")
+                  url=server["upload_url"]
+                  if urllib.parse.urlsplit(url).scheme!="https":
+                      sys.exit("Unexpected upload scheme")
+                  req=urllib.request.Request(url,data=body,headers={"Content-Type":"multipart/form-data; boundary="+boundary})
+          def describe(obj, prefix=""):
+              if isinstance(obj,dict):
+                  for k,v in obj.items():
+                      p=prefix+"."+k if prefix else k
+                      if isinstance(v,(dict,list)):
+                          print("FIELD "+p+" "+type(v).__name__)
+                          describe(v,p)
+                      else:
+                          safe=str(v) if k in ("id","owner_id","photo_id","error_code","error") and isinstance(v,int) else type(v).__name__
+                          print("FIELD "+p+" "+safe)
+              elif isinstance(obj,list):
+                  for x in obj[:3]:
+                      describe(x,prefix+"[]")
+          describe(data)
+          upload=data.get("response",{}).get("upload_result")
+          if not isinstance(upload,str) or not upload:
+              sys.exit("No upload_result")
+          saved=call("stories.save",upload_results=upload)
+          if saved is None:
+              sys.exit("No confirmed story publication; no retry")
+          describe(saved)
+          rows=saved.get("items",[]) if isinstance(saved,dict) else saved
+          if not isinstance(rows,list):
+              sys.exit("Unexpected story response; no retry")
+          for story in rows:
+              if story.get("owner_id")!=owner or not isinstance(story.get("id"),int):
+                  continue
+              print("STORY_URL=https://vk.ru/story"+str(owner)+"_"+str(story["id"]))
+              p=story.get("photo",{})
+              if p.get("owner_id")==owner and isinstance(p.get("id"),int) and p["id"]>0:
+                  print("PHOTO_ATTACHMENT=photo"+str(owner)+"_"+str(p["id"]))
+              else:
+                  print("No usable community photo ID in story response")
+          print("No wall publication attempted")
+          PY
