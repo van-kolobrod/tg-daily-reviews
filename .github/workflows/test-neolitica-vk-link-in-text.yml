@@ -1,0 +1,55 @@
+name: Neolitica VK link in text test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-link-in-text.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Post one authorized test with JPG URL in message only
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          image = "https://upload.wikimedia.org/wikipedia/commons/3/3c/Stonehenge2007_07_30.jpg"
+          def call(method, **params):
+              req = urllib.request.Request("https://api.vk.com/method/"+method, data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+              if "error" in data:
+                  e=data["error"]
+                  print(method+": VK error "+str(e.get("error_code"))+": "+str(e.get("error_msg","")).replace(token,"[redacted]")[:300])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          result = call("wall.post",owner_id=owner,from_group=1,
+              message="Технический тест Робобзора: автоматическая загрузка иллюстрации по ссылке.\n\n"+image,
+              guid="rbz261210txt")
+          if not isinstance(result,dict) or not result.get("post_id"):
+              sys.exit("No confirmed post; no retry")
+          pid=result["post_id"]
+          print("POST_URL=https://vk.ru/wall"+str(owner)+"_"+str(pid))
+          checked=call("wall.getById",posts=str(owner)+"_"+str(pid))
+          rows=checked.get("items",[]) if isinstance(checked,dict) else checked
+          if isinstance(rows,list):
+              for p in rows:
+                  if p.get("id")==pid:
+                      a=p.get("attachments",[])
+                      print("ATTACHMENT_TYPES="+",".join(x.get("type","unknown") for x in a))
+                      print("PHOTO_COUNT="+str(sum(x.get("type")=="photo" for x in a)))
+                      print("LINK_PREVIEW_PHOTO="+str(any(x.get("type")=="link" and bool(x.get("link",{}).get("photo")) for x in a)))
+                      sys.exit(0)
+          print("Post created; attachment verification unavailable")
+          PY
