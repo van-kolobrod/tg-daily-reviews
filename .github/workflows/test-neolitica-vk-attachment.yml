@@ -1,0 +1,92 @@
+name: Neolitica VK attachment fallback test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-attachment.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Attempt one test post with existing photo or external preview
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, re, sys, urllib.parse, urllib.request
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          def call(method, **params):
+              req = urllib.request.Request("https://api.vk.com/method/" + method,
+                  data=urllib.parse.urlencode(dict(params, access_token=token, v="5.199")).encode())
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  data = json.load(r)
+              if "error" in data:
+                  print(method + ": VK error code " + str(data["error"].get("error_code")))
+                  return None
+              print(method + ": OK")
+              return data.get("response")
+          def public_html(url):
+              try:
+                  req = urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; Robobzor publication test)"})
+                  with urllib.request.urlopen(req,timeout=12) as r:
+                      return r.read(4000000).decode("utf-8","replace")
+              except Exception as e:
+                  print("Public HTML unavailable: " + type(e).__name__)
+                  return ""
+          group = call("groups.getById",group_ids="neolitica")
+          groups = group.get("groups",[]) if isinstance(group,dict) else group
+          if not isinstance(groups,list) or not any(g.get("id")==-owner and g.get("screen_name","").lower()=="neolitica" for g in groups):
+              sys.exit("Target group not verified")
+          photo = None
+          for url in ("https://vk.ru/neolitica","https://vk.com/neolitica"):
+              html = public_html(url)
+              found = re.search(r"(?<![A-Za-z0-9])photo-59409883_[0-9]+",html)
+              if found:
+                  photo = found.group(0)
+                  break
+          message = "Технический тест Робобзора: автоматическая публикация записи с иллюстрацией."
+          def post(att, route):
+              print("ATTEMPT="+route)
+              result = call("wall.post",owner_id=owner,from_group=1,message=message,
+                  attachments=att,guid="robobzor-neolitica-attachment-"+route+"-20261210")
+              if result is None:
+                  return None
+              if not isinstance(result,dict) or not result.get("post_id"):
+                  sys.exit("Unexpected wall.post response; no retry")
+              post_id = result["post_id"]
+              print("POST_URL=https://vk.ru/wall"+str(owner)+"_"+str(post_id))
+              print("POST_ROUTE="+route)
+              return post_id
+          post_id = None
+          if photo:
+              print("Public community photo ID found: "+photo)
+              post_id = post(photo,"existing-photo")
+          else:
+              print("No confirmed public community photo ID; existing-photo attempt skipped")
+          if post_id is None:
+              link = "https://en.wikipedia.org/wiki/Stonehenge"
+              html = public_html(link)
+              print("Source og:image metadata present:",bool(re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\']',html,re.I)))
+              post_id = post(link,"external-link")
+          if post_id is None:
+              sys.exit("No wall post confirmed")
+          result = call("wall.getById",posts=str(owner)+"_"+str(post_id))
+          entries = result.get("items",[]) if isinstance(result,dict) else result
+          if isinstance(entries,list):
+              for entry in entries:
+                  if entry.get("id")==post_id:
+                      attachments=entry.get("attachments",[])
+                      print("ATTACHMENT_TYPES="+",".join(a.get("type","unknown") for a in attachments))
+                      print("LINK_PREVIEW_PHOTO="+str(any(a.get("type")=="link" and bool(a.get("link",{}).get("photo")) for a in attachments)))
+                      break
+          else:
+              print("Post creation confirmed; independent attachment check unavailable via API")
+          PY
