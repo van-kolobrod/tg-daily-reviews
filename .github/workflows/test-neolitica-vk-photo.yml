@@ -1,0 +1,133 @@
+name: Neolitica VK illustrated test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-photo.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Attempt one illustrated test post to Neolitica
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, struct, zlib, urllib.parse, urllib.request, sys
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          group_id = 59409883
+          owner_id = -group_id
+          def call(method, **params):
+              req = urllib.request.Request("https://api.vk.com/method/" + method,
+                  data=urllib.parse.urlencode(dict(params, access_token=token, v="5.199")).encode())
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  data = json.load(r)
+              if "error" in data:
+                  print(method + ": VK error code " + str(data["error"].get("error_code")), flush=True)
+                  return None
+              print(method + ": OK", flush=True)
+              return data.get("response")
+          def items(result):
+              if isinstance(result, list):
+                  return result
+              if isinstance(result, dict):
+                  return result.get("items", [])
+              return []
+          def attachment(p):
+              if not isinstance(p, dict) or not p.get("id") or not p.get("owner_id"):
+                  return None
+              return "photo" + str(p["owner_id"]) + "_" + str(p["id"]) + ("_" + p["access_key"] if p.get("access_key") else "")
+          def chunk(tag, b):
+              return struct.pack(">I", len(b)) + tag + b + struct.pack(">I", zlib.crc32(tag+b)&0xffffffff)
+          w,h=640,360
+          raw=bytearray()
+          for y in range(h):
+              raw.append(0)
+              for x in range(w):
+                  color=(235,220,186) if y<100 else (170,139,92)
+                  if ((x-320)/140)**2+((y-195)/105)**2 < 1:
+                      color=(81,91,94)
+                  if ((x-300)/80)**2+((y-175)/60)**2 < 1:
+                      color=(109,120,120)
+                  raw.extend(color)
+          png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          def upload(server):
+              url=server.get("upload_url","")
+              if urllib.parse.urlsplit(url).scheme != "https":
+                  raise ValueError("Invalid upload endpoint")
+              boundary="RobobzorVKTest59409883"
+              body=(("--"+boundary+"\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"test.png\"\r\nContent-Type: image/png\r\n\r\n").encode()+png+("\r\n--"+boundary+"--\r\n").encode())
+              req=urllib.request.Request(url,data=body,headers={"Content-Type":"multipart/form-data; boundary="+boundary})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return json.load(r)
+          att=None
+          route=None
+          server=call("photos.getWallUploadServer",group_id=group_id)
+          if isinstance(server,dict) and server.get("upload_url"):
+              data=upload(server)
+              if all(k in data for k in ("server","photo","hash")):
+                  saved=call("photos.saveWallPhoto",group_id=group_id,server=data["server"],photo=data["photo"],hash=data["hash"])
+                  for p in items(saved):
+                      att=attachment(p)
+                      if att:
+                          route="new-wall-photo"
+                          break
+          if not att:
+              server=call("photos.getMessagesUploadServer")
+              if isinstance(server,dict) and server.get("upload_url"):
+                  data=upload(server)
+                  if all(k in data for k in ("server","photo","hash")):
+                      saved=call("photos.saveMessagesPhoto",server=data["server"],photo=data["photo"],hash=data["hash"])
+                      for p in items(saved):
+                          att=attachment(p)
+                          if att:
+                              route="new-messages-photo"
+                              break
+          if not att:
+              for album in ("wall","profile"):
+                  result=call("photos.get",owner_id=owner_id,album_id=album,count=10,rev=1)
+                  for p in items(result):
+                      if p.get("owner_id")==owner_id:
+                          att=attachment(p)
+                          if att:
+                              route="existing-community-photo"
+                              break
+                  if att:
+                      break
+          if not att:
+              result=call("wall.get",owner_id=owner_id,count=20)
+              for post in items(result):
+                  for a in post.get("attachments",[]):
+                      p=a.get("photo",{})
+                      if a.get("type")=="photo" and p.get("owner_id")==owner_id:
+                          att=attachment(p)
+                          if att:
+                              route="existing-community-photo"
+                              break
+                  if att:
+                      break
+          if not att:
+              sys.exit("No usable photo attachment; no text-only post attempted")
+          print("Photo route: "+route,flush=True)
+          posted=call("wall.post",owner_id=owner_id,from_group=1,message="Технический тест Робобзора: проверяем автоматическую публикацию записи с изображением.",attachments=att,guid="robobzor-neolitica-photo-test-20261210")
+          if not isinstance(posted,dict) or not posted.get("post_id"):
+              sys.exit("No confirmed wall post")
+          post_id=posted["post_id"]
+          print("POST_URL=https://vk.ru/wall"+str(owner_id)+"_"+str(post_id),flush=True)
+          result=call("wall.getById",posts=str(owner_id)+"_"+str(post_id))
+          for post in items(result):
+              if post.get("id")==post_id:
+                  photos=[a for a in post.get("attachments",[]) if a.get("type")=="photo"]
+                  print("VERIFIED_PHOTO_COUNT="+str(len(photos)),flush=True)
+                  if not photos:
+                      sys.exit("Post exists but photo absent")
+                  sys.exit(0)
+          sys.exit("Post created; attachment verification unavailable")
+          PY
