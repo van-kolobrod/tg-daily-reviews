@@ -1,0 +1,52 @@
+name: Neolitica VK newly uploaded photo test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-new-photo.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish one test with newly registered story photo
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          token = os.environ.get("VK_NEOLITICA_TOKEN","")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          photo = "photo-59409883_457239586"
+          def call(method, **params):
+              req=urllib.request.Request("https://api.vk.com/method/"+method,data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+              if "error" in data:
+                  e=data["error"]
+                  print(method+": VK error "+str(e.get("error_code"))+": "+str(e.get("error_msg","")).replace(token,"[redacted]")[:300])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          result=call("wall.post",owner_id=owner,from_group=1,message="Технический тест Робобзора: публикация с автоматически загруженной фотографией.",attachments=photo,guid="rbz261210newphoto")
+          if not isinstance(result,dict) or not result.get("post_id"):
+              sys.exit("No confirmed post; no retry")
+          pid=result["post_id"]
+          print("POST_URL=https://vk.ru/wall"+str(owner)+"_"+str(pid))
+          checked=call("wall.getById",posts=str(owner)+"_"+str(pid))
+          rows=checked.get("items",[]) if isinstance(checked,dict) else checked
+          if isinstance(rows,list):
+              for post in rows:
+                  if post.get("id")==pid:
+                      a=post.get("attachments",[])
+                      print("ATTACHMENT_TYPES="+",".join(x.get("type","unknown") for x in a))
+                      print("PHOTO_MATCH="+str(any(x.get("type")=="photo" and x.get("photo",{}).get("id")==457239586 and x.get("photo",{}).get("owner_id")==owner for x in a)))
+                      sys.exit(0)
+          print("Post created; attachment verification unavailable")
+          PY
