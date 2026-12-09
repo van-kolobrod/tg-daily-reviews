@@ -1,0 +1,74 @@
+name: Neolitica VK direct image URL test
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-neolitica-vk-image-url.yml']
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.ref_name == 'main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Attempt one post with direct image URL
+        env:
+          VK_NEOLITICA_TOKEN: ${{ secrets.VK_NEOLITICA_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, re, sys, urllib.parse, urllib.request, html
+          token = os.environ.get("VK_NEOLITICA_TOKEN", "")
+          if not token:
+              sys.exit("VK_NEOLITICA_TOKEN missing")
+          owner = -59409883
+          page = "https://en.wikipedia.org/wiki/Stonehenge"
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"Robobzor/1.0 (publication integration test)"})
+              return urllib.request.urlopen(req,timeout=20)
+          with get(page) as r:
+              source=r.read(4000000).decode("utf-8","replace")
+          match=re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"',source,re.I)
+          if not match:
+              sys.exit("No verified source image")
+          image=urllib.parse.urljoin(page,html.unescape(match.group(1)))
+          if urllib.parse.urlsplit(image).hostname != "upload.wikimedia.org":
+              sys.exit("Unexpected image host")
+          with get(image) as r:
+              mime=r.headers.get_content_type()
+              if not mime.startswith("image/"):
+                  sys.exit("Image URL not an image")
+          print("Verified direct image URL: "+image)
+          def call(method, **params):
+              req=urllib.request.Request("https://api.vk.com/method/"+method,data=urllib.parse.urlencode(dict(params,access_token=token,v="5.199")).encode())
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  data=json.load(r)
+              if "error" in data:
+                  e=data["error"]
+                  msg=str(e.get("error_msg","")).replace(token,"[redacted]")
+                  print(method+": VK error "+str(e.get("error_code"))+": "+msg[:300])
+                  return None
+              print(method+": OK")
+              return data.get("response")
+          for route,attachment,guid in [("direct-image",image,"rbz261210img"),("page-preview",page,"rbz261210og")]:
+              print("ATTEMPT="+route)
+              post=call("wall.post",owner_id=owner,from_group=1,message="Технический тест Робобзора: публикация изображения по внешней ссылке.",attachments=attachment,guid=guid)
+              if post is None:
+                  continue
+              if not isinstance(post,dict) or not post.get("post_id"):
+                  sys.exit("Unexpected post response; no retry")
+              pid=post["post_id"]
+              print("POST_URL=https://vk.ru/wall"+str(owner)+"_"+str(pid))
+              print("POST_ROUTE="+route)
+              result=call("wall.getById",posts=str(owner)+"_"+str(pid))
+              rows=result.get("items",[]) if isinstance(result,dict) else result
+              if isinstance(rows,list):
+                  for p in rows:
+                      if p.get("id")==pid:
+                          a=p.get("attachments",[])
+                          print("ATTACHMENT_TYPES="+",".join(x.get("type","unknown") for x in a))
+                          print("LINK_PREVIEW_PHOTO="+str(any(x.get("type")=="link" and bool(x.get("link",{}).get("photo")) for x in a)))
+              sys.exit(0)
+          sys.exit("No confirmed post")
+          PY
