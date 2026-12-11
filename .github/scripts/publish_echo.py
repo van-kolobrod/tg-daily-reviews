@@ -39,11 +39,14 @@ def download_photo(url):
         data = response.read(MAX_DOWNLOAD + 1)
     if not data or len(data) > MAX_DOWNLOAD:
         raise ValueError("Image is empty or exceeds download limit.")
-    # GitHub Ubuntu runners include ImageMagick; normalize WebP and other
-    # supported raster formats to JPEG with Telegram-compatible dimensions.
+    # Ensure the runtime dependency is available before normalizing photos.
     converter = shutil.which("magick") or shutil.which("convert")
     if not converter:
-        raise RuntimeError("ImageMagick is required for photo upload.")
+        subprocess.run(["sudo", "apt-get", "update", "-qq"], check=True, timeout=90)
+        subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", "imagemagick"], check=True, timeout=120)
+        converter = shutil.which("magick") or shutil.which("convert")
+    if not converter:
+        raise RuntimeError("ImageMagick installation failed.")
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / "source.img"
         source.write_bytes(data)
