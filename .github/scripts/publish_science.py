@@ -8,11 +8,24 @@ from pathlib import Path
 import re
 import sys
 
-from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post
+from publish_reviews import telegram, github, delete_outbox, plan_post
 
 CHANNEL = "@science_frontir_news"
 INPUT = Path("science-outbox.json")
 BRANCH = re.compile(r"science-outbox-(\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,80})")
+
+
+def verify_access():
+    bot = telegram("getMe")
+    if bot.get("username", "").lower() != "neopost_bot":
+        raise SystemExit("Expected @Neopost_bot.")
+    chat = telegram("getChat", chat_id=CHANNEL)
+    if chat["type"] != "channel" or chat.get("username", "").lower() != CHANNEL[1:]:
+        raise SystemExit("Unexpected Telegram destination.")
+    member = telegram("getChatMember", chat_id=CHANNEL, user_id=bot["id"])
+    if not member.get("can_post_messages"):
+        raise SystemExit(f"Allow @Neopost_bot to publish in {CHANNEL}.")
+    print(f"@Neopost_bot can publish in {CHANNEL} ({chat['title']}).")
 
 
 def plan_rich(post):
@@ -82,7 +95,7 @@ def publish():
     head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
     if head is None or head["object"]["sha"] != commit:
         raise SystemExit("Temporary branch changed before delivery.")
-    check_permissions(CHANNEL)
+    verify_access()
     state = {"status": "sending", "count": len(operations), "message_ids": [], "run_id": os.environ["GITHUB_RUN_ID"]}
     sha = save_receipt(path, state)
     for method, params in operations:
@@ -127,4 +140,4 @@ def selftest():
 
 
 if __name__ == "__main__":
-    {"permissions": lambda: check_permissions(CHANNEL), "selftest": selftest, "publish": publish}[sys.argv[1]]()
+    {"permissions": verify_access, "selftest": selftest, "publish": publish}[sys.argv[1]]()
