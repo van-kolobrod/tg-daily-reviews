@@ -210,6 +210,9 @@ def planet_post_html(post):
     """Escape body text and convert standalone source links to Telegram HTML."""
     lines = []
     for line in post.split("\n"):
+        if not lines and re.fullmatch(r"\*\*.+\*\*", line):
+            lines.append("<b>" + escape(line[2:-2]) + "</b>")
+            continue
         match = re.fullmatch(r"🔗 \[([^\]\n]+)\]\((https?://[^\s<>]+)\)", line)
         if match:
             title, url = match.groups()
@@ -228,7 +231,7 @@ def units(value):
 def visible_units(text):
     """Count the text Telegram displays, not the source URLs in HTML links."""
     plain = re.sub(r"(?m)^🔗 \[([^\]\n]+)\]\((https?://[^\s<>]+)\)$", r"🔗 \1", text)
-    return units(plain)
+    return units(re.sub(r"\A\*\*(.+)\*\*(?=\n|\Z)", r"\1", plain))
 
 
 def plan_post(data, *, allow_split=False):
@@ -528,6 +531,8 @@ def run_planet_queue():
 
 
 def selftest():
+    assert planet_post_html("**A & B**\n\n<x>") == "<b>A &amp; B</b>\n\n&lt;x&gt;"
+    assert visible_units("**A**\nB") == 3
     photo = "https://example.org/photo.jpg"
     posts = read_planet_posts(json.dumps(["old & text", {"text": "new", "photo_url": photo}]))
     assert posts[0] == ("sendMessage", {"text": "old &amp; text", "parse_mode": "HTML"})
