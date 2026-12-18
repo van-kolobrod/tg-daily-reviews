@@ -1,0 +1,281 @@
+{
+  "channel": "@neolitica",
+  "date": "2026-12-18",
+  "approved": true,
+  "posts": [
+    {
+      "id": "world-01",
+      "ordinal": 1,
+      "batch": 1,
+      "post": {
+        "text": "**В Польше обнаружили стоянку людей возрастом до 500 тыс. лет**\n\nВ пещере возле деревни Драбы археологи нашли каменные орудия и кости животных. Сохранились даже фрагменты кремня, которые можно вновь соединить в исходный блок. Предварительная датировка по фауне — 400–500 тыс. лет. Это одна из древнейших стоянок человека в Центральной Европе.\n\n🔗 [Вроцлавский университет](https://uwr.edu.pl/przelomowe-odkrycie-w-polsce-to-jedne-z-najstarszych-sladow-ludzi-w-europie-srodkowej/)",
+        "photo_url": "https://uwr.edu.pl/wp-content/uploads/2026/12/Ryc_5-1-edited-1600x1200.jpg",
+        "photo_caption": "Каменные изделия из Драбы. Вроцлавский университет."
+      }
+    },
+    {
+      "id": "world-02",
+      "ordinal": 2,
+      "batch": 1,
+      "post": {
+        "text": "**Археологи проследили неудачную попытку сапиенсов покинуть Африку**\n\nКаменные орудия из Омана датировали 109–95 тыс. лет назад. Технология их изготовления восходит к традициям долины Нила. Вероятно, дальнейшему расселению людей помешало иссушение Аравийского полуострова.\n\n🔗 [Science](https://doi.org/10.1126/science.aeg9511)",
+        "photo_url": "https://media.cdn.adelaide.edu.au/adobe/assets/urn%3Aaaid%3Aaem%3A63cf1445-9f00-41f2-8818-f44237fee9b3/as/Human-migration-mobile.jpeg?auto-format=true&quality=80",
+        "photo_caption": "Раскопки в Омане. Университет Аделаиды."
+      }
+    },
+    {
+      "id": "world-03",
+      "ordinal": 3,
+      "batch": 1,
+      "post": {
+        "text": "**Неандертальцы могли очищать кости умерших от плоти не ради пропитания**\n\nНа останках из французской пещеры Ле-Прадель возрастом около 57 тыс. лет обнаружили существенно иной характер порезов, чем на костях добытых северных оленей. Исследователи допускают существование особой культурной практики обращения с умершими.\n\n🔗 [Science Advances](https://doi.org/10.1126/sciadv.aeh5455)",
+        "photo_url": "https://gizmodo.com/app/uploads/2026/12/neanderthal-bone-remains-les-pradelles-1280x960.jpg",
+        "photo_caption": "Останки неандертальцев из Ле-Прадель. Marie-Cécile Soulier."
+      }
+    },
+    {
+      "id": "world-04",
+      "ordinal": 4,
+      "batch": 1,
+      "post": {
+        "text": "**Охотники ледниковой эпохи добывали кремень в подземных шахтах**\n\nВ местечке Ороньско в Польше исследовали горные выработки возрастом 14–12 тыс. лет. Для разрушения породы древние горняки применяли огонь. Подземная добыча полезных ископаемых существовала задолго до появления земледелия.\n\n🔗 [Antiquity](https://doi.org/10.15184/aqy.2026.10500)",
+        "photo_url": "https://arkeonews.net/wp-content/uploads/2026/12/Mining-tools-Flint-and-antler-746x1024.png",
+        "photo_caption": "Кремнёвые и роговые орудия из Ороньско. K. Kerneder-Gubała / Antiquity, 2026."
+      }
+    },
+    {
+      "id": "world-05",
+      "ordinal": 5,
+      "batch": 1,
+      "post": {
+        "text": "**Археологи восстановили устройство жилища кроманьонцев возрастом 17 тыс. лет**\n\nВ испанской пещере Ла-Гарма обвал законсервировал жилую площадку с очагом и каменными конструкциями. Установлено, что оленей приносили для разделки в жилище, а лошадей преимущественно разделывали на месте охоты, доставляя наиболее ценные части туш.\n\n🔗 [Университет Кантабрии](https://web.unican.es/noticias/Paginas/2026/12/garma.aspx)",
+        "photo_url": "https://web.unican.es/noticias/PublishingImages/Paginas/2026/12/20261216_cabana_800.jpg",
+        "photo_caption": "Ла-Гарма. Университет Кантабрии."
+      }
+    },
+    {
+      "id": "world-06",
+      "ordinal": 6,
+      "batch": 1,
+      "post": {
+        "text": "**В Китае раскопали стоянку древних охотников возрастом до 140 тыс. лет**\n\nНа памятнике Хэйлунтань в провинции Шаньдун с площади всего 20 м² извлекли более 1200 находок, включая скребки, острия, каменные молотки и кости животных. Предварительный возраст культурных слоёв — 40–140 тыс. лет.\n\n🔗 [Управление культуры Линьи](https://wgxj.linyi.gov.cn/info/1003/81807.htm)",
+        "photo_url": "https://img12.iqilu.com/10339/sucaiku/compress/202612/14/f2eabab8308246f39648a3553c262a95.png",
+        "photo_caption": "Каменные изделия из Хэйлунтаня. 齐鲁网."
+      }
+    },
+    {
+      "id": "world-07",
+      "ordinal": 7,
+      "batch": 1,
+      "post": {
+        "text": "**История заселения китайского Цзинаня удлинилась на 13 тыс. лет**\n\nНа стоянке Ванфучжуаннань обнаружили более 70 каменных орудий. Люминесцентное датирование показало, что люди жили здесь 22–17 тыс. лет назад. Ранее древнейшие известные поселения в окрестностях города имели возраст около 9000 лет.\n\n🔗 [Jinan Daily](https://news.e23.cn/jnnews/2026-12-16/2026C1600004.html)",
+        "photo_url": "https://img01.e23.cn/2026/1216/20261216065344426.jpg",
+        "photo_caption": "Каменные орудия из Ванфучжуаннань. Jinan Daily."
+      }
+    },
+    {
+      "id": "world-08",
+      "ordinal": 8,
+      "batch": 1,
+      "post": {
+        "text": "**Археологи пересмотрели представления о технологическом застое палеолитического Китая**\n\nАнализ каменных индустрий Южного Китая за период 300–130 тыс. лет назад выявил существенное развитие способов раскалывания камня, изготовления крупных режущих орудий и региональных технологических традиций.\n\n🔗 [Archaeological and Anthropological Sciences](https://doi.org/10.1007/s12520-026-02596-1)",
+        "photo_url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs12520-026-02596-1/MediaObjects/12520_2026_2596_Fig5_HTML.png",
+        "photo_caption": "Рисунки средних и небольших каменных орудий Южного Китая. N. Bößl и соавторы."
+      }
+    },
+    {
+      "id": "world-09",
+      "ordinal": 9,
+      "batch": 1,
+      "post": {
+        "text": "**В Амазонии обнаружили древнюю мастерскую каменных наконечников**\n\nНа площади около 6 га бразильские археологи нашли многочисленные отходы обработки камня и почти 100 наконечников и их фрагментов. По аналогии с соседними пещерными находками возраст мастерской может достигать 13 тыс. лет, но прямой датировки пока нет.\n\n🔗 [Музей Гёлди](https://www.gov.br/museugoeldi/pt-br/arquivos/noticias/projeto-ama-paranatinga)",
+        "photo_url": "https://www.gov.br/museugoeldi/pt-br/arquivos/noticias/projeto-ama-paranatinga/@@images/image-1090-5e5b3c52aba8c1245e3ba1777e968ec3.png",
+        "photo_caption": "Раскопки Паранатинги. Andréa Batista / MPEG."
+      }
+    },
+    {
+      "id": "world-10",
+      "ordinal": 10,
+      "batch": 1,
+      "post": {
+        "text": "**Турист нашёл наконечник культуры Кловис в национальном парке США**\n\nКаменное орудие возрастом 12–13 тыс. лет стало первой зарегистрированной находкой этой культуры на территории парка Арчес в штате Юта. Оно изготовлено из местного кварцита.\n\n🔗 [Служба национальных парков США](https://www.nps.gov/arch/learn/news/news12102026.htm)",
+        "photo_url": "https://www.nps.gov/arch/learn/news/images/clovis-point.jpg",
+        "photo_caption": "Наконечник Кловис. NPS."
+      }
+    },
+    {
+      "id": "world-11",
+      "ordinal": 11,
+      "batch": 2,
+      "post": {
+        "text": "**Учёные идентифицировали животных по белкам в костях возрастом более 500 тыс. лет**\n\nМетод коллагеновой масс-спектрометрии позволил определить принадлежность плохо сохранившихся костных обломков, найденных на побережье и морском дне у Восточной Англии. Среди них — остатки древних слонов, носорогов и других животных.\n\n🔗 [Journal of Paleolithic Archaeology](https://doi.org/10.1007/s41982-026-00285-y)",
+        "photo_url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs41982-026-00285-y/MediaObjects/41982_2026_285_Fig3_HTML.jpg",
+        "photo_caption": "Костные фрагменты с определённой принадлежностью животных. Journal of Paleolithic Archaeology."
+      }
+    },
+    {
+      "id": "world-12",
+      "ordinal": 12,
+      "batch": 2,
+      "post": {
+        "text": "**Земледельцы эпохи неолита готовили рыбу с зелёным луком**\n\nАнализ пищевых остатков на 41 образце керамики из германского поселения Хунте-1 (3350–2700 гг. до н. э.) выявил сочетание рыбы с зеленью растений рода Allium.\n\n🔗 [Frontiers in Environmental Archaeology](https://doi.org/10.3389/fearc.2026.1853700)",
+        "photo_url": "https://www.frontiersin.org/files/Articles/1853700/xml-images/fearc-05-1853700-g004.webp",
+        "photo_caption": "Фрагменты керамики с пищевыми остатками из Хунте-1. Frontiers in Environmental Archaeology."
+      }
+    },
+    {
+      "id": "world-13",
+      "ordinal": 13,
+      "batch": 2,
+      "post": {
+        "text": "**В Польше нашли неолитическое поселение, защищённое 3 рвами**\n\nГеофизические исследования возле города Сьрем выявили крупное поселение культуры воронковидных кубков IV тысячелетия до н. э. Поблизости обнаружили ещё одно укреплённое поселение, относящееся уже к раннему бронзовому веку.\n\n🔗 [PAP](https://wiadomosci.radiozet.pl/polska/niezwykle-odkrycia-archeologow-w-wielkopolsce-rzucaja-nowe-swiatlo)",
+        "photo_url": "https://s.eurozet.pl/cbz/2026/12/17/7adb4d4a/3357208-860x573-df5b02e443.png",
+        "photo_caption": "Иллюстрация к сообщению о находках около Сьрема. Joanna Borowska / Forum, Muzeum Śremskie."
+      }
+    },
+    {
+      "id": "world-14",
+      "ordinal": 14,
+      "batch": 2,
+      "post": {
+        "text": "**На Северном Кавказе обнаружили крупнейшее исследованное поселение майкопской культуры**\n\nВозле хутора Фроловский в Карачаево-Черкесии раскопали около 100 жилищ, датируемых XXXVIII–XXXIV вв. до н. э. Особенно интересны глиняные фишки, которые могли служить средствами количественного учёта, подобно месопотамским токенам.\n\n🔗 [ИА РАН](https://archaeolog.ru/press/articles/na-meste-stroitelstva-aeroporta-arkhyz-v-karachaevo-cherkesskoy-respublike-obnaruzheno-poselenie)",
+        "photo_url": "https://archaeolog.ru/media/2026/%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8/%D0%9F%D0%BE%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BC%D0%B0%D0%B9%D0%BA%D0%BE%D0%BF%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B/%D0%BC%20%D0%90%D0%B8%D1%81%204.jpg",
+        "photo_caption": "Керамика и бронзовый нож поселения. ИА РАН."
+      }
+    },
+    {
+      "id": "world-15",
+      "ordinal": 15,
+      "batch": 2,
+      "post": {
+        "text": "**В Испании раскопали крепостную стену возрастом 4500 лет**\n\nВ поселении Серро-де-ла-Вирхен археологи расчистили 45 м стены, сохранившейся местами на высоту около 3 м. Спустя примерно 500 лет после её сооружения к внешней стороне стены пристроили жилище бронзового века.\n\n🔗 [Университет Гранады](https://www.ugr.es/universidad/noticias/descubren-orce-una-fortificacion-4500-anos)",
+        "photo_url": "https://www.ugr.es/sites/default/files/styles/noticia_interna_2dpr_896_/public/imagenes/noticias/portada/2026-12/Detalle%20de%20la%20excavacion%202.jpg?itok=lymOVt1_",
+        "photo_caption": "Раскопки Серро-де-ла-Вирхен. Университет Гранады."
+      }
+    },
+    {
+      "id": "world-16",
+      "ordinal": 16,
+      "batch": 2,
+      "post": {
+        "text": "**Одну могилу бронзового века использовали на протяжении нескольких поколений**\n\nПольские археологи исследовали коллективное погребение 23 представителей тшинецкого культурного круга в Волице-Новой. Людей хоронили как минимум в 3 этапа между 1602 и 1391 гг. до н. э.\n\n🔗 [Radiocarbon](https://www.cambridge.org/core/journals/radiocarbon/article/absolute-chronology-of-a-trzciniec-cultural-circle-collective-burial-at-wolica-nowa-central-poland/C4C1C5DDB95DCD31506E61D9C4BC343C)",
+        "photo_url": "https://qr.muzeum-jaroslaw.pl/strapi/uploads/medium_3_I_1_3_2fbaae3b0d.JPG",
+        "photo_caption": "Для сравнения: сосуды из другого погребения тшинецкой культуры (XVII в. до н. э., Ярослав). Музей Ярослава."
+      }
+    },
+    {
+      "id": "world-17",
+      "ordinal": 17,
+      "batch": 2,
+      "post": {
+        "text": "**Во Франции раскопали погребение бронзового века рядом с круговыми монументами**\n\nВозле Коньяка обнаружены 2 круглых сооружения диаметром до 17 м и несколько погребений. Одно из захоронений датируется 1800–1600 гг. до н. э. Возраст самих круговых сооружений ещё уточняется.\n\n🔗 [Éveha](https://www.eveha.fr/index.php/2026/12/16/cognac-16-chemin-des-meuniers/)",
+        "photo_url": "https://www.eveha.fr/wp-content/uploads/2026/11/Fig3_Enclos_1_0125_V-Anne-Zahra-CHEMSSEDDOHA.resized.jpeg",
+        "photo_caption": "Двойной круговой ров. J. Moquel (Pixalt), Éveha, 2026."
+      }
+    },
+    {
+      "id": "world-18",
+      "ordinal": 18,
+      "batch": 2,
+      "post": {
+        "text": "**В Индии обнаружили погребение ребёнка раннехараппской эпохи**\n\nРебёнка примерно 3–4 лет похоронили около 5000 лет назад непосредственно на территории поселения Лакхапар. В могилу положили 3 сосуда, медное кольцо, сердоликовую подвеску и бусину из амазонита.\n\n🔗 [Journal of Archaeological Science: Reports](https://doi.org/10.1016/j.jasrep.2026.106190)",
+        "photo_url": "https://static.toiimg.com/thumb/msid-136714801%2Cimgsize-1545697%2Cwidth-400%2Cheight-225%2Cresizemode-75/untitled-design-2026-12-14t090542.jpg",
+        "photo_caption": "Останки и находки из погребения в Лакхапаре. The Times of India."
+      }
+    },
+    {
+      "id": "world-19",
+      "ordinal": 19,
+      "batch": 2,
+      "post": {
+        "text": "**Древние жители Перу могли строить каменные плотины для защиты от стихийных бедствий**\n\nКомпьютерное моделирование показало, что каменная стена возле церемониального центра Лас-Салинас-де-Чао, существовавшего 4200–3500 лет назад, могла задерживать селевые потоки, вызванные Эль-Ниньо.\n\n🔗 [PLOS ONE](https://doi.org/10.1371/journal.pone.0347454)",
+        "photo_url": "https://scx1.b-cdn.net/csz/news/800a/2026/ancient-peruvians-may.jpg",
+        "photo_caption": "Местоположение памятника и плотины. PLOS ONE."
+      }
+    },
+    {
+      "id": "world-20",
+      "ordinal": 20,
+      "batch": 2,
+      "post": {
+        "text": "**Изотопы свинца раскрыли маршруты поставок металла в древнем Китае**\n\nИсследование бронзовых изделий эпох Шан и Чжоу показало переход от использования разнообразных, в том числе удалённых, месторождений к преимущественной эксплуатации местных рудников гор Циньлин.\n\n🔗 [Archaeological and Anthropological Sciences](https://doi.org/10.1007/s12520-026-02612-4)",
+        "photo_url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs12520-026-02612-4/MediaObjects/12520_2026_2612_Fig1_HTML.png",
+        "photo_caption": "Карта археологических памятников Шан и Чжоу. Li et al."
+      }
+    },
+    {
+      "id": "world-21",
+      "ordinal": 21,
+      "batch": 3,
+      "post": {
+        "text": "**ИИ вычислил вероятное местоположение 10 потерянных городов бронзового века**\n\nИсследователи реконструировали географию торговых связей по ассирийским клинописным табличкам 1950–1750 гг. до н. э. Некоторые предсказанные местоположения оказались вблизи известных археологических памятников Анатолии.\n\n🔗 [npj Heritage Science](https://doi.org/10.1038/s40494-026-03074-6)",
+        "photo_url": "https://arkeonews.net/wp-content/uploads/2026/12/S29-Kanes-1024x712.png",
+        "photo_caption": "Карта вероятных местоположений городов. Alkım Bümen и Alper Şen; OpenTopoMap, © OpenStreetMap contributors."
+      }
+    },
+    {
+      "id": "world-22",
+      "ordinal": 22,
+      "batch": 3,
+      "post": {
+        "text": "**Бронзовый сосуд с птичьими фигурками связал Балтику и Альпы**\n\nИсследование сосуда возрастом около 3000 лет, найденного в польском Дашеве, показало, что его изготовили из меди североитальянских месторождений. Композиция с водоплавающими птицами могла изображать путешествие души в загробный мир.\n\n🔗 [Polskie Radio](https://prk24.pl/100049674/naczynie-sprzed-trzech-tysiecy-lat-niezwykle-odkrycie-kolo-karlina)",
+        "photo_url": "https://s.prk24.pl/images/f/4/d/f4d5120d293579ca06b9a4b27691042e__w1920_h1080.jpeg",
+        "photo_caption": "Бронзовый сосуд из Дашева. Urząd Miejski w Karlinie."
+      }
+    },
+    {
+      "id": "world-23",
+      "ordinal": 23,
+      "batch": 3,
+      "post": {
+        "text": "**В Чехии раскопали могилу воина с 2 железными копьями**\n\nПогребение возрастом более 2500 лет обнаружено при строительстве автомагистрали в Моравии. В ходе тех же раскопок выявлены поселения неолита и раннего бронзового века.\n\n🔗 [Olomoucký Report](https://www.report.cz/praveky-bojovnik-se-dvema-kopimi-jeho-hrob-se-ukryval-na-trase-budouci-d35)",
+        "photo_url": "https://arkeonews.net/wp-content/uploads/2026/12/Detail-of-iron-spears-1024x683.jpg",
+        "photo_caption": "Железное копьё из погребения. Археологический центр Оломоуца."
+      }
+    },
+    {
+      "id": "world-24",
+      "ordinal": 24,
+      "batch": 3,
+      "post": {
+        "text": "**Под древнегреческим святилищем нашли бронзовую фигурку коня**\n\nНа острове Деспотико археологи обнаружили хорошо сохранившуюся статуэтку конца VIII века до н. э., предположительно изготовленную в коринфской мастерской.\n\n🔗 [HeritageDaily](https://www.heritagedaily.com/2026/12/2700-year-old-bronze-horse-found-beneath-ancient-greek-sanctuary/160413)",
+        "photo_url": "https://greekcitytimes.com/wp-content/uploads/2026/12/%CE%95%CE%99%CE%9A.9_%CE%94%CE%95%CE%A3%CE%A0_2026-683x1024.jpg",
+        "photo_caption": "Бронзовая фигурка коня из Деспотико. Министерство культуры Греции."
+      }
+    },
+    {
+      "id": "world-25",
+      "ordinal": 25,
+      "batch": 3,
+      "post": {
+        "text": "**В Иерусалиме обнаружили монументальную систему сбора дождевой воды возрастом 2800 лет**\n\nАрхеологи проследили 156 м подземного канала, по которому вода отводилась к крупному водохранилищу. Сооружение функционировало около 200 лет.\n\n🔗 [City of David](https://cityofdavid.org.il/en/royal-waterworks/)",
+        "photo_url": "https://images.squarespace-cdn.com/content/v1/5ad3a2183c3a532b3b93a2a5/00468b06-7169-4075-a01a-cb038d1bcd88/6.%D7%94%D7%90%D7%A8%D7%9B%D7%99%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%AA%2B%D7%A8%D7%99%D7%A7%D7%99%2B%D7%96%D7%9C%D7%95%D7%98%2B%D7%94%D7%A8-%D7%98%D7%95%D7%91%2B%D7%91%D7%A2%D7%AA%2B%D7%92%D7%99%D7%9C%D7%95%D7%99%2B%D7%94%D7%AA%D7%A2%D7%9C%D7%94.%2B%D7%90%D7%9E%D7%99%D7%9C%2B%D7%90%D7%9C%D7%92%27%D7%9D%2B%D7%A8%D7%A9%D7%95%D7%AA%2B%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%95%D7%AA.jpg",
+        "photo_caption": "Исследование древнего канала. Emil Aladjem / IAA."
+      }
+    },
+    {
+      "id": "world-26",
+      "ordinal": 26,
+      "batch": 3,
+      "post": {
+        "text": "**В Македонии представили уникальную золотую погребальную маску**\n\nМаска из погребения VI века до н. э., обнаруженного в некрополе Коросишта, украшена орнаментом вместо изображения человеческого лица. Вместе с ней в могиле находились бронзовый шлем, меч, щит и копья. Сама находка была анонсирована осенью, новые подробности представлены 17–18 декабря.\n\n🔗 [Arkeonews](https://arkeonews.net/2600-year-old-gold-funerary-mask-unlike-any-previously-found-discovered-in-a-warriors-grave/)",
+        "photo_url": "https://arkeonews.net/wp-content/uploads/2026/12/Gold-Funerary-Mask1-1024x683.jpg",
+        "photo_caption": "Золотая маска из Коросишты. Национальный археологический музей Северной Македонии."
+      }
+    },
+    {
+      "id": "world-27",
+      "ordinal": 27,
+      "batch": 3,
+      "post": {
+        "text": "**В Японии обнаружили следы социальной иерархии в поселении эпохи Яёй**\n\nНа памятнике Минамиохара выявлены остатки поселений возрастом 1900 и 1800 лет. Найдены крупная постройка на массивных столбах, необычные погребения и сооружения предположительно ритуального назначения.\n\n🔗 [Археологический центр Нагано](https://naganomaibun.or.jp/research/27003/)",
+        "photo_url": "https://naganomaibun.or.jp/uploads/R8minamiohara05_2.jpg",
+        "photo_caption": "Раскопки Минамиохара. Археологический центр Нагано."
+      }
+    }
+  ],
+  "notes": {
+    "world-16": "Фото из статьи Radiocarbon недоступно как прямой URL; использована подлинная керамика из другого погребения той же культуры и приблизительно того же времени, что прямо указано в подписи. Если удалось найти оригинальный снимок могилы 5 Волица-Нова, замени иллюстрацию и укажи автора.",
+    "world-18": "Ссылка на точную иллюстрацию The Times of India получена с исходной страницы, но web-инструмент не смог отобразить сам файл; проверь перед отправкой. Альтернативный источник иллюстраций: https://theindianarchaeology.com/5000-year-old-child-burial-discovered-at-lakhapar-kutch-new-evidence-of-early-harappan-life/ (https://theindianarchaeology.com/wp-content/uploads/2026/12/pound-as.jpg; https://theindianarchaeology.com/wp-content/uploads/2026/12/asdadadsa.jpg). Используй только действительно соответствующую изображённому находку, проверь атрибуцию."
+  }
+}
