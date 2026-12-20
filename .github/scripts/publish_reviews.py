@@ -234,10 +234,13 @@ def visible_units(text):
     return units(re.sub(r"\A\*\*(.+)\*\*(?=\n|\Z)", r"\1", plain))
 
 
-def plan_post(data, *, allow_split=False):
+def plan_post(data, *, allow_split=False, allow_rich=False):
     """Shared Telegram message planner; no network calls."""
     if isinstance(data, str):
         data = {"text": data}
+    rich = allow_rich and isinstance(data, dict) and data.get("format") == "rich"
+    if rich:
+        data = {key: value for key, value in data.items() if key != "format"}
     if not isinstance(data, dict) or set(data) - {"text", "photo_url", "photo_caption"}:
         raise ValueError("Expected text and optional photo_url and photo_caption.")
     text = data.get("text")
@@ -248,16 +251,22 @@ def plan_post(data, *, allow_split=False):
     if not isinstance(credit, str) or units(credit) > 1024:
         raise ValueError("Photo caption must be at most 1024 UTF-16 units.")
     text, credit = text.strip(), credit.strip()
-    message = ("sendMessage", {"text": planet_post_html(text), "parse_mode": "HTML"})
     if photo is None:
+        if rich:
+            raise ValueError("Illustrated rich posts require a photo.")
         if credit:
             raise ValueError("Photo caption requires photo_url.")
-        return [message]
+        return [("sendMessage", {"text": planet_post_html(text), "parse_mode": "HTML"})]
     if not isinstance(photo, str) or any(c.isspace() for c in photo):
         raise ValueError("Photo must be a direct HTTPS image URL.")
     parsed = urlsplit(photo)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Photo must be a direct HTTPS image URL without credentials.")
+    if rich:
+        image = '<img src="' + escape(photo, quote=True) + '"/>'
+        if credit:
+            image = '<figure>' + image + '<figcaption>' + escape(credit) + '</figcaption></figure>'
+        return [("sendRichMessage", {"rich_message": {"markdown": image + "\n\n" + text}})]
     combined = text + ("\n\n" + credit if credit else "")
     caption = planet_post_html(combined)
     if visible_units(combined) <= 1024:
@@ -267,6 +276,7 @@ def plan_post(data, *, allow_split=False):
     params = {"photo": photo}
     if credit:
         params.update(caption=planet_post_html(credit), parse_mode="HTML")
+    message = ("sendMessage", {"text": planet_post_html(text), "parse_mode": "HTML"})
     return [("sendPhoto", params), message]
 
 
@@ -277,7 +287,7 @@ def read_planet_posts(raw_posts):
     operations = []
     texts = set()
     for post in posts:
-        operation, = plan_post(post)
+        operation, = plan_post(post, allow_rich=True)
         text = (post if isinstance(post, str) else post["text"]).strip()
         if text in texts:
             raise ValueError("The planet input contains duplicate posts.")
@@ -561,6 +571,16 @@ def selftest():
         pass
     else:
         raise AssertionError("Duplicate accepted.")
+    rich = {"format": "rich", "text": "**Title**\n\n" + "x"*1500, "photo_url": photo}
+    result, = read_planet_posts(json.dumps([rich]))
+    assert result == ("sendRichMessage", {"rich_message": {"markdown": '<img src="' + photo + '"/>\n\n' + rich["text"]}})
+    for bad in [dict(rich, photo_url=None), dict(rich, photo_url="http://example.org/a"),
+                dict(rich, text="x"*4097), dict(rich, format="unknown")]:
+        try:
+            read_planet_posts(json.dumps([bad]))
+        except ValueError:
+            continue
+        raise AssertionError("Invalid rich post accepted.")
     print("Shared Telegram format tests passed.")
 
 
