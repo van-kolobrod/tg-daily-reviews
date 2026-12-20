@@ -1,0 +1,18 @@
+{"type":"run","rubric":"science","date":"2026-12-20","window_from":"2026-12-14","window_to":"2026-12-20","planned_sources":null}
+{"type":"candidate","title":"CGRP — омоложение кроветворных стволовых клеток старых мышей","url":"https://www.nature.com/articles/d41586-026-04074-z","decision":"include"}
+{"type":"candidate","title":"Почвенный антибиотик против микобактерий","url":"https://www.nature.com/news/specials/index.html","decision":"include"}
+{"type":"candidate","title":"BICCN — карта связей мозга мыши","url":"https://www.nature.com/nature/volumes/660/issues/8145","decision":"include"}
+{"type":"candidate","title":"Искусственные клетки — выделение продуктов каплями","url":"https://phys.org/biology-news/","decision":"include"}
+{"type":"candidate","title":"Амстердам — распределенная рабочая память","url":"https://phys.org/","decision":"include"}
+{"type":"candidate","title":"Hebe — свидетельства звезд Population III","url":"https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/","decision":"include"}
+{"type":"candidate","title":"Японский аппарат — возможная порода лунной мантии","url":"https://www.nature.com/subjects/astronomy-and-planetary-science/nature","decision":"include"}
+{"type":"candidate","title":"NASA APEX — обнаружение океанического блика Земли","url":"https://www.nature.com/subjects/astronomy-and-planetary-science/nature","decision":"include"}
+{"type":"candidate","title":"Свободная планета — возможные три экзолуны","url":"https://www.nature.com/subjects/astronomy-and-astrophysics","decision":"include"}
+{"type":"candidate","title":"RIKEN — пластик из атмосферного CO2","url":"https://www.riken.jp/en/news_pubs/research_news/pr/2026/20261218_1/index.html","decision":"include"}
+{"type":"candidate","title":"Empa — светящаяся древесина","url":"https://www.sciencealert.com/scientists-created-a-biohybrid-wood-that-glows-in-the-dark","decision":"include"}
+{"type":"candidate","title":"First Light Fusion — моделирование FLARE","url":"https://light.danielyan.com/2026-12-19/technology","decision":"include"}
+{"type":"candidate","title":"Rice — импульсный синтез графита","url":"https://light.danielyan.com/2026-12-19/technology","decision":"include"}
+{"type":"candidate","title":"Eciton burchellii — уход за ранеными во время рейда","url":"https://www.biozentrum.uni-wuerzburg.de/en/news/news-single/news/army-ants-wound-care-1/","decision":"include"}
+{"type":"candidate","title":"Stegodyphus — снижение скорости мутаций у социальных пауков","url":"https://phys.org/journals/science/","decision":"include"}
+{"type":"candidate","title":"Коста-Рика — 79 видов Lespesia","url":"https://phys.org/biology-news/","decision":"include"}
+{"type":"summary","status":"partial","included":16,"checked_sources":null,"planned_sources":null,"duplicates":null,"unresolved":["No complete source feed or regional sweep; several sources are secondary or category pages; historical backfill incomplete"]}
