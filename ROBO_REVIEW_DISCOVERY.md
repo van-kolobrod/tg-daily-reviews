@@ -85,9 +85,11 @@ E. Независимые испытания и неожиданное пове�
 
 ### СМИ и подборки (B)
 - The Verge AI, TechCrunch AI, MIT Technology Review, N+1, IEEE Spectrum, The Neuron, THE DECODER, AIBriefs.
+- Эталонные Telegram-каналы (добавлены 20 декабря 2026 года по решению пользователя): AI Projects — https://t.me/s/turboproject и Data Secrets — https://t.me/s/data_secrets. Просматривать все посты за интервал; рекламу и мемы пропускать. Пост канала — точка обнаружения, а не источник: каждый сюжет сверять с первичной публикацией и ставить в пост ссылку на неё.
 
 ### Разработчики и исследования (C)
 - OpenAI, Anthropic, Google DeepMind и Google AI, Mistral, Hugging Face, Meta AI, Microsoft AI, DeepSeek, Qwen, NVIDIA, Perplexity, Яндекс, Сбер, Apple, KAIST, University of Tokyo, MIT News, Thinking Machines Lab, Arm Newsroom.
+- GitHub-организации лабораторий (добавлены 20 декабря 2026 года): крупные результаты нередко выходят сразу в репозитории, без пресс-релиза. Проверять новые и обновлённые репозитории и коммиты за интервал: https://github.com/openai (в том числе openai/math), https://github.com/anthropics, https://github.com/google-deepmind, https://github.com/google-research, https://github.com/facebookresearch, https://github.com/deepseek-ai, https://github.com/QwenLM, https://github.com/mistralai, https://github.com/NVIDIA, https://github.com/microsoft, https://github.com/huggingface, https://github.com/thinking-machines-lab. Регрессия: OpenAI, доказательство ранговой части гипотезы Бёрча — Свиннертон-Дайера (openai/math, 19 декабря 2026 года) и Anthropic Rattle (anthropics/rattle, 18 декабря 2026 года) появились на GitHub раньше, чем в СМИ, и отсутствовали в обзоре ИИ 20 декабря.
 
 ### Географический поиск (D)
 - Географические группы по общему протоколу, с отдельными локальными запросами; не ограничиваться англоязычными разработчиками или выборкой ведущих компаний.
