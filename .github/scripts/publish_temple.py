@@ -63,14 +63,14 @@ def save_receipt(path, state, sha=None):
 
 
 def publish():
-    branch = os.environ["GITHUB_REF_NAME"]
+    branch = os.environ["OUTBOX_BRANCH"]
     match = BRANCH.fullmatch(branch)
     if not match:
         raise SystemExit("Unexpected Temple Rus outbox branch.")
     if not INPUT.is_file() or INPUT.is_symlink():
         raise SystemExit("Expected a regular temple-outbox.json file.")
     operations = plan(json.loads(INPUT.read_text(encoding="utf-8")))
-    commit = os.environ["GITHUB_SHA"]
+    commit = os.environ["OUTBOX_SHA"]
     path = f"contents/.github/temple-receipts/{match.group(1)}.json"
     existing = github("GET", f"{path}?ref=main", allow_missing=True)
     if existing is not None:

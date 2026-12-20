@@ -1,19 +1,27 @@
 name: Vremelet Telegram delivery
 
+# Delivery code always runs from main. A vremelet-outbox-* branch only supplies
+# vremelet-outbox.json: its push starts "Outbox intake" (no secrets), and this
+# workflow, defined on main, then publishes the file from that commit.
 on:
   push:
-    branches: [main, 'vremelet-outbox-*']
-    paths: ['vremelet-outbox.json', '.github/workflows/publish-vremelet.yml', '.github/scripts/publish_vremelet.py']
+    branches: [main]
+    paths: ['.github/workflows/publish-vremelet.yml', '.github/scripts/publish_vremelet.py']
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Outbox intake']
+    types: [completed]
+    branches: ['vremelet-outbox-*']
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: github.ref_name == 'main'
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: telegram
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
@@ -25,18 +33,32 @@ jobs:
         run: python3 .github/scripts/publish_vremelet.py permissions
 
   publish:
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'vremelet-outbox-')
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'vremelet-outbox-')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: telegram
     concurrency:
       group: vremelet-publication
       cancel-in-progress: false
     permissions:
       contents: write
+    env:
+      OUTBOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      OUTBOX_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
+          ref: main
           persist-credentials: false
+      - name: Take only vremelet-outbox.json from the temporary branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_reviews.py fetch-outbox vremelet-outbox.json
       - run: python3 .github/scripts/publish_vremelet.py selftest
       - name: Publish approved Vremelet post
         env:

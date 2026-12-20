@@ -1,8 +1,11 @@
 name: Publish review to Telegram
 
+# Delivery code always runs from main. Temporary editorial-outbox-* and
+# planet-outbox-* branches only supply their JSON file: a push starts
+# "Outbox intake" (no secrets), and the jobs below react via workflow_run.
 on:
   push:
-    branches: [main, 'editorial-outbox-*', 'planet-outbox-*']
+    branches: [main]
     paths: ['reviews/*.txt', 'editorial-outbox.json', 'planet-outbox.json', '.github/workflows/publish-review.yml', '.github/scripts/publish_reviews.py']
   schedule:
     - cron: '0 5 * * *' # 08:00 in Moscow
@@ -14,14 +17,19 @@ on:
         type: choice
         options: [permissions, planet]
         default: permissions
+  workflow_run:
+    workflows: ['Outbox intake']
+    types: [completed]
+    branches: ['editorial-outbox-*', 'planet-outbox-*']
 
 permissions:
   contents: read
 
 jobs:
   telegram:
-    if: github.ref_name == 'main' && github.event_name != 'schedule'
+    if: github.ref_name == 'main' && github.event_name != 'schedule' && github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
+    environment: telegram
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -36,7 +44,16 @@ jobs:
         run: python3 .github/scripts/publish_reviews.py planet
 
   editorial:
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'editorial-outbox-')
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'editorial-outbox-')
+    environment: telegram
+    env:
+      OUTBOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      OUTBOX_SHA: ${{ github.event.workflow_run.head_sha }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -44,7 +61,13 @@ jobs:
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
+          ref: main
           persist-credentials: false
+
+      - name: Take only editorial-outbox.json from the temporary branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_reviews.py fetch-outbox editorial-outbox.json --optional
 
       - name: Publish editorial posts and remove temporary branch
         env:
@@ -54,11 +77,19 @@ jobs:
 
   planet-outbox:
     if: >-
-      github.event_name == 'push' && startsWith(github.ref_name, 'planet-outbox-') &&
-      !startsWith(github.ref_name, 'planet-outbox-ainews-') &&
-      !startsWith(github.ref_name, 'planet-outbox-neurointerface-') &&
-      !startsWith(github.ref_name, 'planet-outbox-physics-') &&
-      !startsWith(github.ref_name, 'planet-outbox-housing-')
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'planet-outbox-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'planet-outbox-ainews-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'planet-outbox-neurointerface-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'planet-outbox-physics-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'planet-outbox-housing-')
+    environment: telegram
+    env:
+      OUTBOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      OUTBOX_SHA: ${{ github.event.workflow_run.head_sha }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -66,8 +97,13 @@ jobs:
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          fetch-depth: 0
+          ref: main
           persist-credentials: false
+
+      - name: Take only planet-outbox.json from the temporary branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_reviews.py fetch-outbox planet-outbox.json --optional
 
       - run: python3 .github/scripts/publish_reviews.py selftest
       - name: Publish planet review and remove temporary branch
@@ -79,14 +115,18 @@ jobs:
   planet-queue:
     if: >-
       github.event_name == 'schedule' ||
-      (github.event_name == 'push' && (
-        github.ref_name == 'main' ||
-        startsWith(github.ref_name, 'planet-outbox-ainews-') ||
-        startsWith(github.ref_name, 'planet-outbox-neurointerface-') ||
-        startsWith(github.ref_name, 'planet-outbox-physics-') ||
-        startsWith(github.ref_name, 'planet-outbox-housing-')
+      (github.event_name == 'push' && github.ref_name == 'main') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository && (
+        startsWith(github.event.workflow_run.head_branch, 'planet-outbox-ainews-') ||
+        startsWith(github.event.workflow_run.head_branch, 'planet-outbox-neurointerface-') ||
+        startsWith(github.event.workflow_run.head_branch, 'planet-outbox-physics-') ||
+        startsWith(github.event.workflow_run.head_branch, 'planet-outbox-housing-')
       )) ||
       (github.event_name == 'workflow_dispatch' && inputs.queue == 'planet')
+    environment: telegram
     concurrency:
       group: planet-queue
       cancel-in-progress: false
