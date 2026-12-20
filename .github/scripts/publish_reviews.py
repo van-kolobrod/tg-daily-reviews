@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import time
+import uuid
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
@@ -29,17 +30,90 @@ TELEGRAM_TIMEOUT_SECONDS = 20
 PLANET_ISSUE = re.compile(r"(?P<rubric>[a-z]+)-(?P<date>\d{4}-\d{2}-\d{2})")
 
 
+PHOTO_UPLOAD_MAX_BYTES = 10 * 1024 * 1024
+PHOTO_DOWNLOAD_TIMEOUT_SECONDS = 30
+PHOTO_UPLOAD_TIMEOUT_SECONDS = 60
+PHOTO_TYPES = ((b"\xff\xd8\xff", "photo.jpg", "image/jpeg"), (b"\x89PNG\r\n\x1a\n", "photo.png", "image/png"))
+
+
+def photo_type(data):
+    """Return (filename, content type) for raster formats Telegram accepts as photos."""
+    for signature, filename, content_type in PHOTO_TYPES:
+        if data.startswith(signature):
+            return filename, content_type
+    return None
+
+
+def download_photo(url):
+    """Fetch an approved image on the runner; None means Telegram should fetch the URL itself.
+
+    Many publishers refuse Telegram's servers ("failed to get HTTP URL content"),
+    so uploading the file is more reliable. Any problem here falls back to the old URL mode.
+    """
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return None
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; RoboReviewPublisher/1.0)",
+        "Accept": "image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5",
+        "Referer": f"{parsed.scheme}://{parsed.netloc}/",
+    })
+    try:
+        with urlopen(request, timeout=PHOTO_DOWNLOAD_TIMEOUT_SECONDS) as response:
+            if urlsplit(response.geturl()).scheme != "https":
+                raise ValueError("non-HTTPS redirect")
+            data = response.read(PHOTO_UPLOAD_MAX_BYTES + 1)
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
+        print(f"Photo download failed ({type(error).__name__}); Telegram will fetch the URL.", flush=True)
+        return None
+    if not data or len(data) > PHOTO_UPLOAD_MAX_BYTES or photo_type(data) is None:
+        print("Photo is not a JPEG/PNG up to 10 MB; Telegram will fetch the URL.", flush=True)
+        return None
+    print(f"Photo downloaded ({len(data)} bytes); uploading it to Telegram.", flush=True)
+    return data
+
+
+def multipart_body(params, field, data, boundary):
+    filename, content_type = photo_type(data)
+    chunks = []
+    for key, value in params.items():
+        if key == field:
+            continue
+        text = value if isinstance(value, str) else json.dumps(value)
+        chunks.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n'.encode("ascii")
+            + text.encode("utf-8") + b"\r\n"
+        )
+    chunks.append(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{filename}"\r\n'
+        f"Content-Type: {content_type}\r\n\r\n".encode("ascii") + data + b"\r\n"
+    )
+    chunks.append(f"--{boundary}--\r\n".encode("ascii"))
+    return b"".join(chunks)
+
+
 def telegram(method, **params):
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
     if not token:
         raise SystemExit("Add the TELEGRAM_BOT_TOKEN repository secret.")
+    photo = params.get("photo") if method == "sendPhoto" else None
+    image = download_photo(photo) if isinstance(photo, str) else None
+    if image is None:
+        data = json.dumps(params).encode("utf-8")
+        content_type = "application/json"
+        timeout = TELEGRAM_TIMEOUT_SECONDS
+    else:
+        boundary = "robo-" + uuid.uuid4().hex
+        data = multipart_body(params, "photo", image, boundary)
+        content_type = f"multipart/form-data; boundary={boundary}"
+        timeout = PHOTO_UPLOAD_TIMEOUT_SECONDS
     request = Request(
         f"https://api.telegram.org/bot{token}/{method}",
-        data=json.dumps(params).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        data=data,
+        headers={"Content-Type": content_type},
     )
     try:
-        with urlopen(request, timeout=TELEGRAM_TIMEOUT_SECONDS) as response:
+        with urlopen(request, timeout=timeout) as response:
             result = json.load(response)
     except HTTPError as error:
         result = json.load(error)
@@ -141,6 +215,28 @@ def delete_outbox(branch, expected_commit):
     print(f"Deleted temporary branch {branch}.")
 
 
+def fetch_outbox(name, optional=False):
+    """Copy one outbox file from the temporary branch commit into the main checkout.
+
+    Publication code always runs from main; the branch only supplies data.
+    """
+    if name not in {"editorial-outbox.json", "planet-outbox.json"} and not re.fullmatch(r"[a-z]+-outbox\.json", name):
+        raise SystemExit("Unexpected outbox file name.")
+    sha = os.environ["OUTBOX_SHA"]
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise SystemExit("Unexpected outbox commit.")
+    entry = github("GET", f"contents/{name}?ref={sha}", allow_missing=True)
+    if entry is None:
+        if optional:
+            print(f"The temporary branch has no {name}.")
+            return
+        raise SystemExit(f"The temporary branch has no {name}.")
+    if not isinstance(entry, dict) or entry.get("type") != "file" or entry.get("encoding") != "base64":
+        raise SystemExit(f"{name} must be a regular file.")
+    Path(name).write_bytes(base64.b64decode(entry["content"]))
+    print(f"Loaded {name} from {sha[:12]}.")
+
+
 def save_receipt(path, state, sha=None):
     encoded = base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii")
     payload = {"branch": "main", "message": "Record editorial delivery status", "content": encoded}
@@ -150,7 +246,7 @@ def save_receipt(path, state, sha=None):
 
 
 def publish_editorial():
-    branch = os.environ["GITHUB_REF_NAME"]
+    branch = os.environ["OUTBOX_BRANCH"]
     match = re.fullmatch(r"editorial-outbox-(\d{4}-\d{2}-\d{2})", branch)
     if match is None:
         raise SystemExit("Unexpected editorial branch name.")
@@ -170,7 +266,7 @@ def publish_editorial():
     if len(posts) != len(set(posts)):
         raise SystemExit("The editorial input contains duplicate posts.")
 
-    commit = os.environ["GITHUB_SHA"]
+    commit = os.environ["OUTBOX_SHA"]
     if not posts:
         check_permissions(EDITORIAL_CHANNEL)
         delete_outbox(branch, commit)
@@ -297,7 +393,7 @@ def read_planet_posts(raw_posts):
 
 
 def publish_planet_outbox():
-    branch = os.environ["GITHUB_REF_NAME"]
+    branch = os.environ["OUTBOX_BRANCH"]
     match = re.fullmatch(r"planet-outbox-([a-z][a-z0-9-]*)-(\d{4}-\d{2}-\d{2})", branch)
     if match is None:
         raise SystemExit("Unexpected planet branch name.")
@@ -308,7 +404,7 @@ def publish_planet_outbox():
         raise SystemExit("The planet input must be a regular file.")
 
     posts = read_planet_posts(PLANET_INPUT.read_text(encoding="utf-8"))
-    commit = os.environ["GITHUB_SHA"]
+    commit = os.environ["OUTBOX_SHA"]
     if not posts:
         check_permissions(PLANET_CHANNEL)
         delete_outbox(branch, commit)
@@ -581,6 +677,13 @@ def selftest():
         except ValueError:
             continue
         raise AssertionError("Invalid rich post accepted.")
+    assert photo_type(b"\xff\xd8\xff\xe0rest") == ("photo.jpg", "image/jpeg")
+    assert photo_type(b"\x89PNG\r\n\x1a\nrest") == ("photo.png", "image/png")
+    assert photo_type(b"<html>") is None and photo_type(b"RIFF0000WEBP") is None
+    assert download_photo("http://example.org/a.jpg") is None
+    body = multipart_body({"chat_id": "@x", "photo": photo, "caption": "Тест"}, "photo", b"\xff\xd8\xffdata", "b")
+    assert b'name="chat_id"\r\n\r\n@x\r\n' in body and "Тест".encode() in body
+    assert b'filename="photo.jpg"' in body and photo.encode() not in body and body.endswith(b"--b--\r\n")
     print("Shared Telegram format tests passed.")
 
 
@@ -591,4 +694,5 @@ if __name__ == "__main__":
         "editorial": publish_editorial,
         "planet-outbox": publish_planet_outbox,
         "planet-queue": run_planet_queue,
+        "fetch-outbox": lambda: fetch_outbox(sys.argv[2], optional="--optional" in sys.argv[3:]),
     }[sys.argv[1]]()
