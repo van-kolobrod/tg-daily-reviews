@@ -1487,7 +1487,9 @@
 "https://openai.com/index/team-plus-plus",
 "https://openai.com/index/weight-normalization",
 "https://openai.com/index/introducing-openai",
-"https://openai.com/index/opening-an-openai-office-in-canada"
+"https://openai.com/index/opening-an-openai-office-in-canada",
+"https://openai.com/index/chatgpt-financial-services-updates",
+"https://openai.com/index/openai-safety-cases-update"
 ],
 "Google AI": [
 "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
@@ -1935,7 +1937,8 @@
 "https://metr.org/blog/2023-08-01-new-report/",
 "https://downloads.regulations.gov/NTIA-2023-0005-1442/attachment_1.pdf",
 "https://metr.org/blog/2023-03-18-update-on-recent-evals/",
-"https://metr.org/blog/2026-12-22-amazon-ergo/"
+"https://metr.org/blog/2026-12-22-amazon-ergo/",
+"https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
 ],
 "Anthropic News": [
 "https://www.anthropic.com/news/joint-statement-cryptography",
@@ -2243,7 +2246,8 @@
 "https://t.me/turboproject/5882",
 "https://t.me/turboproject/5883",
 "https://t.me/turboproject/5884",
-"https://t.me/turboproject/5885"
+"https://t.me/turboproject/5885",
+"https://t.me/turboproject/5886"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2325,7 +2329,8 @@
 "https://github.com/anthropics/formal-math",
 "https://github.com/anthropics/oncall-kit",
 "https://github.com/anthropics/cryptography-research-demo",
-"https://github.com/anthropics/k12-teacher-skills"
+"https://github.com/anthropics/k12-teacher-skills",
+"https://github.com/anthropics/crypto-notes"
 ],
 "GitHub google-deepmind": [
 "https://github.com/google-deepmind/formal-papers-2027",
@@ -2537,7 +2542,8 @@
 "https://github.com/NVIDIA/atom-game",
 "https://github.com/NVIDIA/cuPotential",
 "https://github.com/NVIDIA/hyperflare-inference",
-"https://github.com/NVIDIA/cudaq-pulse"
+"https://github.com/NVIDIA/cudaq-pulse",
+"https://github.com/NVIDIA/meld"
 ],
 "GitHub microsoft": [
 "https://github.com/microsoft/customer-innovation",
@@ -3298,7 +3304,10 @@
 "https://openrouter.ai/openrouter/pareto-code",
 "https://openrouter.ai/openrouter/free",
 "https://openrouter.ai/openrouter/bodybuilder",
-"https://openrouter.ai/particle-ai/particle-1:free"
+"https://openrouter.ai/particle-ai/particle-1:free",
+"https://openrouter.ai/anthropic/claude-opus-5.6:batch",
+"https://openrouter.ai/anthropic/claude-sonnet-5.6:batch",
+"https://openrouter.ai/scaledown/toolcall-fast"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4185,7 +4194,8 @@
 "https://3dtoday.ru/blogs/texin/stanciya-otmyvki-za-1000-rub-kak-ya-sdelal-svoi-wash-cure",
 "https://3dtoday.ru/blogs/uhalo/pecat-maski-iz-dishonored-2",
 "https://3dtoday.ru/blogs/dattebaeshka/modelirovat-ne-umeyu-a-drakona-sdelala",
-"https://3dtoday.ru/blogs/wander2000/rfidspoolman-besplatnoe-android-prilozenie-dlya-prosivki-nfc-metok-na-katuseki-i-sinxronizacii-so-spoolman"
+"https://3dtoday.ru/blogs/wander2000/rfidspoolman-besplatnoe-android-prilozenie-dlya-prosivki-nfc-metok-na-katuseki-i-sinxronizacii-so-spoolman",
+"https://3dtoday.ru/blogs/makhonya/vot-zasada-s-esp32-b-uln2003"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4249,7 +4259,9 @@
 "https://newatlas.com/aircraft/us-senate-lifts-supersonic-ban-after-half-century/",
 "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
 "https://newatlas.com/motorcycles/morbidelli-c125v/",
-"https://newatlas.com/aircraft/ardent-p1-hybrid-vtol-cargo-drone-first-hover/"
+"https://newatlas.com/aircraft/ardent-p1-hybrid-vtol-cargo-drone-first-hover/",
+"https://newatlas.com/materials/microwave-plasma-cement-production-process/",
+"https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4296,7 +4308,10 @@
 "https://hackaday.com/2026/12/21/hobbyist-level-3d-scanning-and-the-curse-of-learning-curves/",
 "https://hackaday.com/2026/12/22/making-a-100-year-old-airplane-with-21st-century-technology/",
 "https://hackaday.com/2026/12/22/the-nes-was-almost-a-home-gambling-system/",
-"https://hackaday.com/2026/12/22/3d-printing-a-proper-train/"
+"https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
+"https://hackaday.com/2026/12/22/tomy-tutor-transfer-a-bitbanged-serial-port-in-tms9995-assembly/",
+"https://hackaday.com/2026/12/22/i-cast-a-very-small-lightning-bolt/",
+"https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4308,7 +4323,8 @@
 "https://makezine.com/article/maker-news/the-maker-renaissance-at-maker-faire-shenzhen-2026/",
 "https://makezine.com/article/maker-news/cool-crowdfunding-multi-materials-metal-music/",
 "https://makezine.com/article/maker-news/11-maker-gifts-for-the-holidays/",
-"https://makezine.com/projects/minimalistic-internet-radio/"
+"https://makezine.com/projects/minimalistic-internet-radio/",
+"https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/"
 ],
 "Merge Labs": [
 "https://www.merge.io/blog#Introducing Merge Labs",
@@ -4434,7 +4450,8 @@
 "https://liliputing.com/another-mini-laptop-for-distraction-free-writing-fedora-asahi-remix-45-released-and-microsoft-improves-windows-11-performance-for-pcs-with-8gb-liliputing-news-roundup/",
 "https://liliputing.com/zotacs-new-fanless-wildcat-lake-mini-pc-a-new-risc-v-compute-module-repositioning-the-windows-11-taskbar-liliputing-news-roundup/",
 "https://liliputing.com/intel-moon-lake-could-replace-intel-n100-n150-crowdfunding-begins-for-a-usb-dock-made-of-framework-expansion-cards-and-tuxedo-launches-a-linux-mini-pc-with-intel-panther-lake-liliputing-news-roundu/",
-"https://liliputing.com/gpd-win-mini-ultra-mini-laptop-with-intel-panther-lake-the-first-touchscreen-macbook-and-a-new-risc-v-handheld-liliputing-news-roundup/"
+"https://liliputing.com/gpd-win-mini-ultra-mini-laptop-with-intel-panther-lake-the-first-touchscreen-macbook-and-a-new-risc-v-handheld-liliputing-news-roundup/",
+"https://liliputing.com/pre-ces-leaks-nvidias-next-foldable-tablet-concept-and-gaming-laptops-with-nvidia-rtx-spark-liliputing-news-roundup/"
 ],
 "TechCrunch Gadgets": [
 "https://techcrunch.com/2026/12/21/this-retro-looking-bluetooth-speaker-from-syitren-is-my-new-favorite-desktop-accessory/",
@@ -4452,7 +4469,8 @@
 "https://techcrunch.com/2026/11/30/i-love-my-kindle-i-hate-amazon-can-i-switch-to-kobo/",
 "https://techcrunch.com/2026/11/29/the-6-best-gifts-for-book-lovers-this-holiday-season/",
 "https://techcrunch.com/2026/11/26/a-month-with-the-iphone-duo-has-changed-how-i-use-my-phone/",
-"https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/"
+"https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/",
+"https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
 ],
 "TechCrunch Hardware": [
 "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio/",
@@ -4487,7 +4505,8 @@
 "https://humanoid.guide/welcome-nh1era/",
 "https://humanoid.guide/welcome-berkeley-lite/",
 "https://humanoid.guide/welcome-marvin-pro/",
-"https://humanoid.guide/welcome-artus-dex/"
+"https://humanoid.guide/welcome-artus-dex/",
+"https://humanoid.guide/welcome-navai-wa2/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
