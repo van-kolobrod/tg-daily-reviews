@@ -33,6 +33,10 @@ FEEDS = {
     "Hugging Face": "https://huggingface.co/blog/feed.xml",
     "METR": "https://metr.org/feed.xml",
     "George Hotz": "https://geohot.github.io/blog/feed.xml",
+    "Simon Willison": "https://simonwillison.net/atom/everything/",
+    "Interconnects": "https://www.interconnects.ai/feed",
+    "Sebastian Raschka": "https://magazine.sebastianraschka.com/feed",
+    "Import AI": "https://importai.substack.com/feed",
 }
 # source: (page, pattern of article paths)
 PAGES = {
