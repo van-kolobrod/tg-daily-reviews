@@ -1,11 +1,11 @@
 """Hourly collector of AI news headlines. Uses no model tokens and no secrets.
 
-Reads lab news pages, GitHub and Hugging Face organisations, OpenRouter and two
-public Telegram channels. Keeps only headline, link and date of what is new.
+Reads lab news pages, GitHub and Hugging Face organisations, OpenRouter, two
+public Telegram channels and pages about brain-computer interfaces (BCI). Keeps only headline, link and date of what is new.
 
 Usage: collect_ai_news.py collect DIR | since DIR ISO_TIME | selftest
 """
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import gzip
@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 import time
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -50,6 +50,25 @@ PAGES = {
     "Epoch AI": ("https://epoch.ai/gradient-updates", r"/gradient-updates/[\w.-]+"),
     "ARC Prize": ("https://arcprize.org/blog", r"/blog/[\w.-]+"),
 }
+# Links to press articles on other sites, without social networks.
+PRESS = r"https://(?!(?:[\w-]+\.)*(?:{own}|linkedin|twitter|x|instagram|facebook|bsky|threads|google|apple)\.)[^/]+/.{{12,}}"
+# Brain-computer interfaces: a separate topic that is never published without the user's approval.
+BCI_FEEDS = {
+    "Inside BCI": "https://insidebci.com/rss.xml",
+    "Paradromics": "https://paradromics.com/feed/",
+    "CorTec": "https://cortec-neuro.com/news.rss",
+    "Blackrock Neurotech": "https://blackrockneurotech.com/feed/",
+}
+BCI_PAGES = {
+    "Neuralink": ("https://neuralink.com/updates/", r"/updates/[\w.-]+|" + PRESS.format(own="neuralink")),
+    "Science Corp": ("https://science.xyz/news/", r"/news/[\w.-]+"),
+    "Synchron": ("https://synchron.com/news", r"/news/[\w.-]+|" + PRESS.format(own="synchron")),
+    "Precision Neuroscience": ("https://www.precisionneuro.io/articles/press",
+                               r"/articles/(?!press$)[\w.-]+|" + PRESS.format(own="precisionneuro")),
+    "NeuroXess": ("https://www.neuroxess.com/news/", r"/news/[\w.-]+"),
+    "StairMed": ("https://www.stairmed.com/", r"/news/[\w.-]+"),
+}
+BCI = {*BCI_FEEDS, *BCI_PAGES}
 SECTION_PATHS = {"/news/announcements", "/news/features"}
 CHANNELS = ["turboproject", "data_secrets"]
 GITHUB_ORGS = [
@@ -96,7 +115,12 @@ def item(url, title, published=None, **extra):
 
 def parse_feed(text, base):
     found = []
-    for node in ET.fromstring(text.lstrip()).iter():
+    text = text.lstrip()
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:  # some feeds use namespace prefixes they never declare
+        root = ET.fromstring(re.sub(r"(</?|\s)[A-Za-z][\w.-]*:(?=[A-Za-z][\w.-]*[\s=/>])", r"\1", text))
+    for node in root.iter():
         if node.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
             continue
         fields = {}
@@ -109,20 +133,55 @@ def parse_feed(text, base):
     return found
 
 
+def find_date(text):
+    """Date written as 'Dec 8, 2026', 'December 8, 2026' or '2026.12.10'."""
+    match = re.search(r"\b(20\d\d)[.-](\d{1,2})[.-](\d{1,2})\b", text)
+    if match:
+        parts = [int(x) for x in match.groups()]
+    else:
+        match = re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), (20\d\d)\b", text)
+        if not match:
+            return None
+        month = "JanFebMarAprMayJunJulAugSepOctNovDec".index(match.group(1)) // 3 + 1
+        parts = [int(match.group(3)), month, int(match.group(2))]
+    try:
+        return datetime(*parts, tzinfo=timezone.utc).isoformat()
+    except ValueError:
+        return None
+
+
 def parse_page(text, base, pattern):
-    titles = {}
+    found = {}
+    host = urlsplit(base).netloc
     for href, body in re.findall(r'<a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', text, re.S):
-        path = re.sub(r"^https?://[^/]+", "", href).split("#")[0].split("?")[0].rstrip("/")
-        if not re.fullmatch(pattern, path) or path in SECTION_PATHS:
+        link = urljoin(base, html.unescape(href).strip()).split("#")[0]
+        parsed = urlsplit(link)
+        path = parsed.path.rstrip("/")
+        own = parsed.netloc.removeprefix("www.") == host.removeprefix("www.")
+        if not re.fullmatch(pattern, path if own else link) or path in SECTION_PATHS:
             continue
         parts = [clean(part) for part in re.split(r"<[^>]+>", body)]
-        parts = [p for p in parts if len(p) >= 12 and not re.fullmatch(r"\w{3,9}\.? \d{1,2}, \d{4}", p)
+        date = next(filter(None, map(find_date, (p for p in parts if len(p) <= 24))), None)
+        parts = [p for p in parts if len(p) >= 12 and not p.startswith("·") and not re.fullmatch(r"\w{3,9}\.? \d{1,2}, \d{4}", p)
                  and p.lower() not in ("read the report", "read the paper", "view our recap and results", "click for details")]
-        if parts or path not in titles:
-            if not titles.get(path):
-                titles[path] = parts[0] if parts else ""
-    return [item(urljoin(base, path), title or path.rsplit("/", 1)[-1].replace("-", " "))
-            for path, title in titles.items()]
+        old_title, old_date = found.get(urljoin(base, path) if own else link, ("", None))
+        found[urljoin(base, path) if own else link] = (old_title or (parts[0] if parts else ""), old_date or date)
+    return [item(url, title or url.rstrip("/").rsplit("/", 1)[-1].replace("-", " "), date)
+            for url, (title, date) in found.items()]
+
+
+def article_date(url):
+    """Publication date from the article itself, for listings that show none."""
+    try:
+        text = fetch(url)
+    except Exception:  # the date is a hint; the item is still reported without it
+        return None
+    match = (re.search(r'"datePublished\\*"\s*:\s*\\*"([^"\\]+)', text)
+             or re.search(r'<meta[^>]+published_time"[^>]+content="([^"]+)"', text))
+    if match and to_iso(match.group(1)):
+        return to_iso(match.group(1))
+    label = re.search(r"Published\s+(\S+ \d{1,2}, 20\d\d)", clean(text, len(text)))
+    return find_date(label.group(1)) if label else None
 
 
 def parse_channel(text, channel):
@@ -228,9 +287,9 @@ def openrouter_models():
 
 def sources():
     jobs = {}
-    for name, url in FEEDS.items():
+    for name, url in {**FEEDS, **BCI_FEEDS}.items():
         jobs[name] = lambda url=url: parse_feed(fetch(url), url)
-    for name, (url, pattern) in PAGES.items():
+    for name, (url, pattern) in {**PAGES, **BCI_PAGES}.items():
         jobs[name] = lambda url=url, pattern=pattern: parse_page(fetch(url), url, pattern)
     for channel in CHANNELS:
         jobs[f"Telegram {channel}"] = lambda c=channel: parse_channel(fetch(f"https://t.me/s/{c}"), c)
@@ -269,7 +328,17 @@ def read_items(folder):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.exists() else []
 
 
-def merge(name, found, seen, now):
+def run_jobs(jobs, seconds=150):
+    """Run all jobs at once; a source that hangs counts as failed."""
+    pool = ThreadPoolExecutor(16)
+    running = {name: pool.submit(attempt, job) for name, job in jobs.items()}
+    wait(running.values(), timeout=seconds)
+    pool.shutdown(wait=False, cancel_futures=True)
+    return {name: task.result() if task.done() and not task.cancelled() else (None, f"no answer in {seconds} s")
+            for name, task in running.items()}
+
+
+def merge(name, found, seen, now, dated=lambda url: None):
     """Register found items in seen; return those worth reporting."""
     known = seen.get(name)
     fresh = []
@@ -277,13 +346,16 @@ def merge(name, found, seen, now):
         if known is not None and entry["id"] in known:
             continue
         seen.setdefault(name, []).append(entry["id"])
+        if not entry["published"] and known is not None:
+            entry = {**entry, "published": dated(entry["url"])}
         published = entry["published"]
         if published:
             report = datetime.fromisoformat(published) >= now - timedelta(days=FRESH_DAYS)
         else:
             report = known is not None  # undated links on the first visit are the archive
         if report:
-            fresh.append({**entry, "source": name, "first_seen": now.isoformat(timespec="seconds")})
+            topic = {"topic": "bci"} if name in BCI else {}
+            fresh.append({**entry, **topic, "source": name, "first_seen": now.isoformat(timespec="seconds")})
     return fresh
 
 
@@ -297,8 +369,7 @@ def collect(folder):
     kept = [i for i in read_items(folder) if datetime.fromisoformat(i["first_seen"]) >= now - timedelta(days=KEEP_DAYS)]
 
     jobs = sources()
-    with ThreadPoolExecutor(12) as pool:
-        results = dict(zip(jobs, pool.map(attempt, jobs.values())))
+    results = run_jobs(jobs)
     fresh, states = [], {}
     for name, (found, error) in results.items():
         state = dict(status["sources"].get(name, {}))
@@ -314,7 +385,7 @@ def collect(folder):
                 rankings = {"latest": found, "reported": found if changes or not rankings else rankings["reported"]}
             else:
                 state["seen"] = len(found)
-                fresh += merge(name, found, seen, now)
+                fresh += merge(name, found, seen, now, article_date)
         states[name] = state
     if all(not s["ok"] for s in states.values()):
         raise SystemExit("Every source failed; the previous feed is left unchanged.")
@@ -343,8 +414,11 @@ def since(folder, moment):
     for name, state in status["sources"].items():
         if not state["ok"]:
             print(f"FAILED {name} (last ok {state.get('last_ok')}): {state['error']}")
-    for entry in read_items(folder):
-        if datetime.fromisoformat(entry["first_seen"]) > border:
+    entries = [e for e in read_items(folder) if datetime.fromisoformat(e["first_seen"]) > border]
+    for heading, chosen in (("AI", [e for e in entries if e.get("topic") != "bci"]),
+                            ("BCI: list for the user, do not publish", [e for e in entries if e.get("topic") == "bci"])):
+        print(f"== {heading}: {len(chosen)}")
+        for entry in chosen:
             print(json.dumps({k: entry[k] for k in ("source", "title", "url", "published", "links") if entry.get(k)},
                              ensure_ascii=False))
 
@@ -352,8 +426,15 @@ def since(folder, moment):
 def selftest():
     feed = "<rss><channel><item><title>A &amp; B</title><link>https://e.org/a</link><pubDate>Wed, 16 Dec 2026 20:03:38 +0000</pubDate></item></channel></rss>"
     assert parse_feed(feed, "https://e.org") == [item("https://e.org/a", "A & B", "2026-12-16T20:03:38+00:00")]
+    broken = feed.replace("</item>", '<media:content url="https://e.org/i.png"/></item>')
+    assert parse_feed(broken, "https://e.org") == parse_feed(feed, "https://e.org")
     page = '<a href="/news">News</a><a href="/news/x-y"><img></a><a class="c" href="/news/x-y"><h3>A real headline</h3><p>Longer text here</p></a><a href="/news/z-w/"></a>'
     assert [i["title"] for i in parse_page(page, "https://e.org", r"/news/[\w.-]+")] == ["A real headline", "z w"]
+    listing = '<a href="news/a-b"><p>2026.12.10</p><h3>Long enough headline</h3></a><a href="https://press.org/2026/some-long-story">Press story headline</a><a href="https://x.com/some/long/path/here">Follow us on social</a>'
+    parsed = parse_page(listing, "https://e.org/", r"/news/[\w.-]+|" + PRESS.format(own="e"))
+    assert [(i["url"], i["published"]) for i in parsed] == [
+        ("https://e.org/news/a-b", "2026-12-10T00:00:00+00:00"), ("https://press.org/2026/some-long-story", None)]
+    assert find_date("Dec 8, 2026") == "2026-12-08T00:00:00+00:00" and find_date("2026.13.40") is None
     post = ('<div class="tgme_widget_message_wrap"><div data-post="chan/5"><div class="t js-message_text" dir="auto"><b>Заголовок</b><br/>'
             'Текст <a href="https://e.org/p">x</a></div><div class="tgme_widget_message_footer"><time datetime="2026-12-22T04:08:10+00:00"></time>')
     entry = parse_channel(post, "chan")[0]
@@ -371,6 +452,10 @@ def selftest():
     assert [i["url"] for i in merge("s", [undated, old_item, recent], seen, now)] == ["https://e.org/3"]
     assert merge("s", [undated, old_item, recent], seen, now) == []
     assert len(merge("s", [item("https://e.org/4", "four")], seen, now)) == 1
+    old_date = lambda url: "2026-11-04T00:00:00+00:00"
+    assert merge("s", [item("https://e.org/5", "five")], seen, now, old_date) == []
+    assert merge("Neuralink", [recent], {}, now)[0]["topic"] == "bci"
+    assert run_jobs({"slow": lambda: time.sleep(1) or ["x"]}, seconds=0.05)["slow"][0] is None
     print("selftest ok")
 
 
@@ -378,6 +463,8 @@ if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "collect" and len(sys.argv) == 3:
         collect(Path(sys.argv[2]))
+        sys.stdout.flush()
+        os._exit(0)  # do not wait for a source that hangs
     elif command == "since" and len(sys.argv) == 4:
         since(Path(sys.argv[2]), sys.argv[3])
     elif command == "selftest":
