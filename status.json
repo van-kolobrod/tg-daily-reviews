@@ -1,244 +1,250 @@
 {
- "checked_at": "2026-12-22T04:59:03+00:00",
- "new_items": 0,
+ "checked_at": "2026-12-22T05:05:27+00:00",
+ "new_items": 1,
  "sources": {
   "OpenAI": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 1487
   },
   "Google AI": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Google DeepMind": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 100
   },
   "Google Research": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 100
   },
   "Hugging Face": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 100
   },
   "METR": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 115
   },
+  "George Hotz": {
+   "ok": true,
+   "last_ok": "2026-12-22T05:05:27+00:00",
+   "failures": 0,
+   "seen": 10
+  },
   "Anthropic News": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 26
   },
   "Anthropic Research": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 21
   },
   "Anthropic Engineering": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 24
   },
   "Mistral": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 101
   },
   "Thinking Machines": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 12
   },
   "DeepSeek": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 1
   },
   "Andon Labs": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Epoch AI": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 10
   },
   "ARC Prize": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 39
   },
   "Telegram turboproject": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Telegram data_secrets": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 16
   },
   "GitHub openai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 29
   },
   "GitHub anthropics": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 26
   },
   "GitHub google-deepmind": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub google-research": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub facebookresearch": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub deepseek-ai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub QwenLM": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub mistralai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 18
   },
   "GitHub NVIDIA": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub microsoft": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 25
   },
   "GitHub huggingface": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 28
   },
   "GitHub thinking-machines-lab": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 10
   },
   "GitHub openai/math": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face openai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face google": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face meta-llama": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face deepseek-ai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face Qwen": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face mistralai": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face nvidia": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face microsoft": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 20
   },
   "OpenRouter models": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0,
    "seen": 488
   },
   "OpenRouter rankings": {
    "ok": true,
-   "last_ok": "2026-12-22T04:59:03+00:00",
+   "last_ok": "2026-12-22T05:05:27+00:00",
    "failures": 0
   }
  }
