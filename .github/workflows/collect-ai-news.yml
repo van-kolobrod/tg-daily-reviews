@@ -1,10 +1,13 @@
 name: Collect AI news
 
-# Hourly, without model tokens or Telegram secrets. New headlines, links and
+# Several times a day, without model tokens or Telegram secrets. New headlines, links and
 # dates go to the ai-news-feed branch, so main keeps a clean history.
 on:
+  # GitHub drops most scheduled runs in this repository: publish-review.yml asks
+  # for one every 10 minutes and gets one every 2-6 hours. Several attempts per
+  # hour raise the chance; each scheduled review also starts a fresh run itself.
   schedule:
-    - cron: '23 * * * *'
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
