@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post
+from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post, units
 
 CHANNEL = "@neolitica"
 INPUT = Path("neolitica-outbox.json")
@@ -16,7 +16,16 @@ BRANCH = re.compile(r"neolitica-outbox-(\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,80
 def plan(data):
     if not isinstance(data, dict):
         raise ValueError("Expected a Neolitica post object.")
-    return plan_post(data, allow_split=True)
+    # A fully composed rich post may interleave its own media blocks with text.
+    # The existing shared rich path also accepts a separate leading photo_url.
+    if data.get("format") == "rich" and "photo_url" not in data:
+        if set(data) != {"format", "text"}:
+            raise ValueError("Expected format and text for a composed rich post.")
+        text = data["text"]
+        if not isinstance(text, str) or not text.strip() or units(text) > 4096:
+            raise ValueError("Text must contain 1–4096 UTF-16 units.")
+        return [("sendRichMessage", {"rich_message": {"markdown": text.strip()}})]
+    return plan_post(data, allow_split=True, allow_rich=True)
 
 
 def save_receipt(path, state, sha=None):
@@ -70,7 +79,11 @@ def selftest():
     assert [m for m, _ in plan({"text": "x"*1025, "photo_url": photo})] == ["sendPhoto", "sendMessage"]
     assert plan({"text": "x"*1024, "photo_url": photo})[0][0] == "sendPhoto"
     assert len(plan({"text": "𐀀"*513, "photo_url": photo})) == 2
-    for bad in [{"text": ""}, {"text": "a"*4097}, {"text": "a", "photo_url": "http://example.org/a"}, {"text": "a", "photo_caption": "credit"}]:
+    rich = {"format": "rich", "text": "**Title**\n\n" + '<img src="' + photo + '"/>\n\nFirst\n\n<img src="' + photo + '"/>\n\nSecond'}
+    assert plan(rich) == [("sendRichMessage", {"rich_message": {"markdown": rich["text"]}})]
+    leading_photo = {"format": "rich", "text": "**Title**", "photo_url": photo}
+    assert plan(leading_photo) == [("sendRichMessage", {"rich_message": {"markdown": '<img src="' + photo + '"/>\n\n**Title**'}})]
+    for bad in [{"format": "rich", "text": ""}, {"format": "rich", "text": "x"*4097}, {"format": "rich", "text": "x", "photo_caption": "credit"}, {"text": ""}, {"text": "a"*4097}, {"text": "a", "photo_url": "http://example.org/a"}, {"text": "a", "photo_caption": "credit"}]:
         try:
             plan(bad)
         except ValueError:
