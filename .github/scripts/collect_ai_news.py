@@ -87,6 +87,11 @@ DEVICE_FEEDS = {
     "CNX Software": "https://www.cnx-software.com/feed/",
     "Hackaday": "https://hackaday.com/feed/",
     "Make": "https://makezine.com/feed/",
+    "IEEE Spectrum Robotics": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+    "IEEE Spectrum Consumer Electronics": "https://spectrum.ieee.org/feeds/topic/consumer-electronics.rss",
+    "Liliputing": "https://liliputing.com/feed/",
+    "TechCrunch Gadgets": "https://techcrunch.com/category/gadgets/feed/",
+    "TechCrunch Hardware": "https://techcrunch.com/category/hardware/feed/",
 }
 # Side topics are listed for the user and never published without approval.
 TOPICS = {
