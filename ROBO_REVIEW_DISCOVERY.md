@@ -113,6 +113,32 @@ E. Независимые испытания и неожиданное пове�
 
 Проверять время первого обнародования и предмет результата (реальная система, лабораторный стенд, симулятор или условный балл), условия эксперимента, автора/организатора испытания и отношение к разработчику, единицы измерения, исходную метрику, повторяемость и пределы вывода. Разделять независимую оценку и заявление самого разработчика; не выдавать использование ошибки симулятора за взлом реальной системы или реальный заработок. Цифровые рекорды, достигнутые эксплуатацией дефекта теста, рассматривать отдельно от измеряемой способности. Включать в реестр значимые неожиданные результаты, не только успехи и анонсы.
 
+## 3b. Обязательный стартовый пул: нейроинтерфейсы (neurointerface)
+
+Добавлено 22 декабря 2026 года по решению пользователя. Скрипт сбора кладёт новое из этих источников в ветку `ai-news-feed` (`items.jsonl`, поле `"topic": "bci"`). Дату первой публикации проверяй всегда: страницы компаний часто показывают старое.
+
+### Читает скрипт
+- Издание: Inside BCI — https://insidebci.com/
+- Компании: Neuralink https://neuralink.com/updates/, Synchron https://synchron.com/news, Paradromics https://paradromics.com/news/, Precision Neuroscience https://www.precisionneuro.io/articles/press, Science Corp https://science.xyz/news/, CorTec https://www.cortec-neuro.com/news, Blackrock Neurotech https://blackrockneurotech.com/news/, INBRAIN https://www.inbrain.tech/, NeuroXess https://www.neuroxess.com/news, StairMed https://www.stairmed.com/
+- Исследовательский центр: Clinatec — https://fonds-clinatec.fr/
+- Merge Labs — https://www.merge.io/blog: на странице один пост без списка новостей, скрипт следит за появлением новых заголовков.
+
+### Скрипт читает частично, открывать и вручную
+- ONWARD Medical — https://www.onwd.com/newsroom/. Открытая лента сайта не обновлялась с мая 2025 года, пресс-релизы выходят на https://ir.onwd.com/, а эту страницу скрипту не отдают.
+- Neuracle (博睿康) — https://www.neuracle.cn/. Скрипт видит только появление новых адресов в карте сайта, без заголовков.
+
+### Скрипт не читает, открывать вручную
+- Neurotech Newsletter — https://theneurotechnewsletter.substack.com/
+- Neurotech Notables — https://neurotechnology.substack.com/
+
+## 3c. Стартовый пул: новые устройства
+
+Добавлено 22 декабря 2026 года по решению пользователя. Тема: необычные новые устройства и технологии изготовления, которые становятся доступны обычным людям. Пример пользователя: настольный принтер SnowPod, печатающий металлом. В ленте помечены `"topic": "devices"`.
+
+- Читает скрипт: 3D Printing Industry https://3dprintingindustry.com/, VoxelMatters https://www.voxelmatters.com/, 3Dnatives https://www.3dnatives.com/en/, Tom's Hardware https://www.tomshardware.com/3d-printing, 3DToday https://3dtoday.ru/, New Atlas https://newatlas.com/, CNX Software https://www.cnx-software.com/, Hackaday https://hackaday.com/, Make https://makezine.com/ (в том числе рубрика Cool Crowdfunding).
+- Скрипт не читает, открывать вручную: Kickstarter https://www.kickstarter.com/discover/categories/technology, Indiegogo https://www.indiegogo.com/, BackerKit https://www.backerkit.com/, All3DP https://all3dp.com/, Fabbaloo https://www.fabbaloo.com/.
+- Сборы средств: пиши, что это обещание компании, а не готовый товар. Указывай цену, срок поставки и что уже показано в работе.
+
 ## 4. Реестр кандидатов и дедупликация
 Для каждого кандидата зафиксировать заголовок, канонический URL, DOI при наличии, дату первого научного обнародования, дату новости/существенного обновления, регион и эпоху/тему, источник обнаружения, решение: include / duplicate / old / out_of_scope / low_significance / unverified. Для исключения — конкретная причина. Не считать переиздание новости новым открытием. Ранее не освещённую важную работу можно включить как пропущенную с исходной датой. Дедупликация по DOI, памятнику, исследованию и содержанию, а не только по заголовку или URL. Для включённого сюжета сверить цифры и главный вывод по первоисточнику; при недоступности полного текста явно указать, какая часть проверена. Не выдумывать ссылки, даты, иллюстрации и факты.
 
