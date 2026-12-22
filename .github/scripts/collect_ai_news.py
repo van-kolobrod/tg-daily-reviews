@@ -8,12 +8,14 @@ Usage: collect_ai_news.py collect DIR | since DIR ISO_TIME | selftest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+import gzip
 import html
 import json
 import os
 from pathlib import Path
 import re
 import sys
+import time
 from urllib.parse import urljoin
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -56,7 +58,10 @@ HF_ORGS = ["openai", "google", "meta-llama", "deepseek-ai", "Qwen", "mistralai",
 def fetch(url, headers=None):
     request = urllib.request.Request(url, headers={"User-Agent": AGENT, **(headers or {})})
     with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8", "replace")
+        body = response.read()
+    if body[:2] == b"\x1f\x8b":  # some servers compress without being asked
+        body = gzip.decompress(body)
+    return body.decode("utf-8", "replace")
 
 
 def clean(text, limit=200):
@@ -126,7 +131,10 @@ def parse_channel(text, channel):
         body = re.search(r'js-message_text"[^>]*>(.*?)<div class="tgme_widget_message_(?:footer|reactions)', block, re.S)
         body = body.group(1) if body else ""
         lines = [clean(line) for line in re.split(r"<br\s*/?>", body)]
-        lead = next((line for line in lines if len(line) > 3), "(пост без текста)")
+        lines = [line for line in lines if len(line) > 3]
+        lead = lines[0] if lines else "(пост без текста)"
+        if len(lead) < 80 and len(lines) > 1:  # a teaser headline says too little on its own
+            lead = clean(f"{lead} | {lines[1]}")
         links = []
         for link in re.findall(r'href="(https?://[^"]+)"', body):
             link = html.unescape(link)
@@ -137,7 +145,10 @@ def parse_channel(text, channel):
 
 
 def parse_rankings(text):
-    """Return {date, top, vendors} for the newest period in the page's embedded data."""
+    """Return {date, top, vendors} for the newest period in the page's embedded data.
+
+    Shares are among the models listed on the page, not among all OpenRouter tokens.
+    """
     text = text.replace('\\"', '"')
     pattern = re.compile(
         r'"date":"(\d{4}-\d{2}-\d{2})[^"]*","model_permaslug":"([^"]+)","variant":"([^"]+)",'
@@ -229,12 +240,19 @@ def sources():
     return jobs
 
 
-def attempt(job):
-    try:
-        result = job()
-        return (result, None) if result else (None, "empty: the page layout may have changed")
-    except Exception as error:  # one broken source must not stop the others
-        return None, f"{type(error).__name__}: {error}"[:200]
+def attempt(job, pause=5):
+    error = ""
+    for retry in (False, True):
+        if retry:
+            time.sleep(pause)
+        try:
+            result = job()
+            if result:
+                return result, None
+            error = "empty: the page layout may have changed"
+        except Exception as problem:  # one broken source must not stop the others
+            error = f"{type(problem).__name__}: {problem}"[:200]
+    return None, error
 
 
 def load(path, default):
@@ -286,7 +304,7 @@ def collect(folder):
             if name == "OpenRouter rankings":
                 changes = ranking_changes(rankings.get("reported"), found)
                 if changes:
-                    entry = item("https://openrouter.ai/rankings", "Рейтинг OpenRouter: " + "; ".join(changes), stamp)
+                    entry = item("https://openrouter.ai/rankings", "Рейтинг OpenRouter (доли среди моделей на странице): " + "; ".join(changes), stamp)
                     fresh.append({**entry, "id": f"openrouter-rankings-{stamp}", "source": name, "first_seen": stamp})
                 rankings = {"latest": found, "reported": found if changes or not rankings else rankings["reported"]}
             else:
@@ -334,11 +352,14 @@ def selftest():
     post = ('<div class="tgme_widget_message_wrap"><div data-post="chan/5"><div class="t js-message_text" dir="auto"><b>Заголовок</b><br/>'
             'Текст <a href="https://e.org/p">x</a></div><div class="tgme_widget_message_footer"><time datetime="2026-12-22T04:08:10+00:00"></time>')
     entry = parse_channel(post, "chan")[0]
-    assert (entry["title"], entry["url"], entry["links"]) == ("Заголовок", "https://t.me/chan/5", ["https://e.org/p"])
+    assert (entry["title"], entry["url"], entry["links"]) == ("Заголовок | Текст x", "https://t.me/chan/5", ["https://e.org/p"])
     row = '{\\"date\\":\\"2026-12-21 00:00:00\\",\\"model_permaslug\\":\\"%s\\",\\"variant\\":\\"standard\\",\\"total_completion_tokens\\":%d,\\"total_prompt_tokens\\":0}'
     old, new = parse_rankings(row % ("a/m", 60) + row % ("b/n", 40)), parse_rankings(row % ("a/m", 40) + row % ("b/n", 60))
     assert old["vendors"] == {"a": 60.0, "b": 40.0} and not ranking_changes(old, old)
     assert len(ranking_changes(old, new)) == 3 and not ranking_changes(None, new)
+    replies = iter([[], ["ok"]])
+    assert attempt(lambda: next(replies), pause=0) == (["ok"], None)
+    assert attempt(lambda: 1 / 0, pause=0)[1].startswith("ZeroDivisionError")
     now, seen = datetime(2026, 12, 22, tzinfo=timezone.utc), {}
     undated, old_item = item("https://e.org/1", "one"), item("https://e.org/2", "two", "2026-12-01T00:00:00Z")
     recent = item("https://e.org/3", "three", "2026-12-21T00:00:00Z")
