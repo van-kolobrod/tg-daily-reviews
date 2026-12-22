@@ -1,0 +1,58 @@
+{"type": "run", "rubric": "ainews", "kind": "manual", "started_at": "2026-12-23T01:25:19+03:00", "window_from": "2026-12-22T15:40:48+00:00", "window_to": "2026-12-22T22:25:33+00:00", "planned_sources": 45}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-22T22:25:33+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "candidate", "title": "METR: 85% учебных атак прошли мимо автоматической защиты Anthropic от неподконтрольных ИИ-агентов", "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/", "decision": "include", "reason": "внеплановый разбор 01:30 23.12: 22.12; макет показан Вану, ждёт решения; отчёт METR о мотивах моделей ещё не вышел"}
+{"type": "candidate", "title": "Claude помог физикам Беркли удешевить проект детектора тёмной материи CAL примерно вдвое", "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter", "decision": "include", "reason": "внеплановый разбор 01:30 23.12: 22.12, гостевая статья Бена Сафди; макет показан Вану, ждёт решения"}
+{"type": "candidate", "title": "Claude 3D Builds: 3D-модели для печати по описанию", "url": "https://www.unite.ai/anthropic-launches-claude-3d-builds-beta-for-physical-object-design/", "decision": "unverified", "reason": "внеплановый разбор 01:30 23.12: бета, 21.12; первоисточник не открыт; назван Вану в отчёте"}
+{"type": "candidate", "title": "skills.sh: около 9100 вредоносных навыков для ИИ-агентов (JFrog)", "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html", "decision": "duplicate", "reason": "внеплановый разбор 01:30 23.12: 21.12; близкий сюжет уже в turboproject/5886"}
+{"type": "candidate", "title": "FT: Anthropic ждёт самоулучшающийся ИИ к середине 2027 года", "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7", "decision": "duplicate", "reason": "внеплановый разбор 01:30 23.12: анонимные источники; уже в turboproject/5877 и data_secrets/10600"}
+{"type": "candidate", "title": "OpenAI: обязательные обоснования безопасности для новых исследовательских запусков", "url": "https://openai.com/index/openai-safety-cases-update", "decision": "low_significance", "reason": "внеплановый разбор 01:30 23.12: 22.12; внутренняя процедура, узкое"}
+{"type": "candidate", "title": "Nature: учёные опасаются за права на изобретения по гипотезам Anthropic", "url": "https://www.nature.com/articles/d41586-026-04177-7", "decision": "unverified", "reason": "внеплановый разбор 01:30 23.12: прочитан только пересказ vz.ru 22.12, статья Nature не открыта"}
+{"type": "candidate", "title": "GigaChat 4 37B назван третьим среди открытых моделей", "url": "https://vz.ru/news/2026/12/22/1492563.html", "decision": "unverified", "reason": "внеплановый разбор 01:30 23.12: 22.12; рейтинг The AI Journal, методика и баллы не указаны"}
+{"type": "candidate", "title": "ChatGPT для финансовых служб обновлён", "url": "https://openai.com/index/chatgpt-financial-services-updates", "decision": "low_significance", "reason": "внеплановый разбор 01:30 23.12: 22.12; корпоративное"}
+{"type": "candidate", "title": "Google Research: поиск тем в Google Shopping без эмбеддингов", "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/", "decision": "low_significance", "reason": "внеплановый разбор 01:30 23.12: 22.12; узкое"}
+{"type": "candidate", "title": "NVIDIA Nemotron-Labs-Dory2.0-4B", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF", "decision": "low_significance", "reason": "внеплановый разбор 01:30 23.12: технический выпуск"}
+{"type": "summary", "status": "partial", "checked_sources": 45, "planned_sources": 45, "candidates": 11, "included": 2, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте", "X не собирается", "отчёт METR о мотивах моделей Anthropic ещё не опубликован"]}
