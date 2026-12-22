@@ -1959,7 +1959,8 @@
 "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
 "https://www.anthropic.com/news/public-benefit-fund",
 "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-"https://www.anthropic.com/news/2026-us-midterms"
+"https://www.anthropic.com/news/2026-us-midterms",
+"https://www.anthropic.com/news/singapore-office-opening"
 ],
 "Anthropic Research": [
 "https://www.anthropic.com/research/economic-index-december-2026-report",
@@ -1982,7 +1983,8 @@
 "https://www.anthropic.com/research/claude-electronics-design",
 "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
 "https://www.anthropic.com/research/components-of-agent-memory",
-"https://www.anthropic.com/research/how-researchers-use-claude"
+"https://www.anthropic.com/research/how-researchers-use-claude",
+"https://www.anthropic.com/research/investigating-vault-particles-with-claude"
 ],
 "Anthropic Engineering": [
 "https://www.anthropic.com/research/migrating-api-to-rust",
@@ -2225,7 +2227,12 @@
 "https://t.me/turboproject/5871",
 "https://t.me/turboproject/5872",
 "https://t.me/turboproject/5873",
-"https://t.me/turboproject/5874"
+"https://t.me/turboproject/5874",
+"https://t.me/turboproject/5875",
+"https://t.me/turboproject/5876",
+"https://t.me/turboproject/5877",
+"https://t.me/turboproject/5878",
+"https://t.me/turboproject/5879"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2243,7 +2250,8 @@
 "https://t.me/data_secrets/10590",
 "https://t.me/data_secrets/10591",
 "https://t.me/data_secrets/10592",
-"https://t.me/data_secrets/10593"
+"https://t.me/data_secrets/10593",
+"https://t.me/data_secrets/10596"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
