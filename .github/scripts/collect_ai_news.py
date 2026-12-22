@@ -1,7 +1,8 @@
 """Hourly collector of AI news headlines. Uses no model tokens and no secrets.
 
 Reads lab news pages, GitHub and Hugging Face organisations, OpenRouter, two
-public Telegram channels and pages about brain-computer interfaces (BCI). Keeps only headline, link and date of what is new.
+public Telegram channels, plus two side topics: brain-computer interfaces and
+unusual new devices. Keeps only headline, link and date of what is new.
 
 Usage: collect_ai_news.py collect DIR | since DIR ISO_TIME | selftest
 """
@@ -58,6 +59,9 @@ BCI_FEEDS = {
     "Paradromics": "https://paradromics.com/feed/",
     "CorTec": "https://cortec-neuro.com/news.rss",
     "Blackrock Neurotech": "https://blackrockneurotech.com/feed/",
+    "INBRAIN": "https://www.inbrain.tech/feed/",
+    "ONWARD": "https://www.onwd.com/feed/",
+    "Clinatec": "https://fonds-clinatec.fr/feed/",
 }
 BCI_PAGES = {
     "Neuralink": ("https://neuralink.com/updates/", r"/updates/[\w.-]+|" + PRESS.format(own="neuralink")),
@@ -68,7 +72,27 @@ BCI_PAGES = {
     "NeuroXess": ("https://www.neuroxess.com/news/", r"/news/[\w.-]+"),
     "StairMed": ("https://www.stairmed.com/", r"/news/[\w.-]+"),
 }
-BCI = {*BCI_FEEDS, *BCI_PAGES}
+# Single pages without a list of posts: a new heading is the news.
+BCI_HEADINGS = {"Merge Labs": "https://www.merge.io/blog"}
+# Sites whose pages the script cannot read, but which publish a sitemap: a new address is the news.
+BCI_SITEMAPS = {"Neuracle": ("https://www.neuracle.cn/sitemap.xml", r"/newsinfo/\d+\.html")}
+# Unusual new devices and ways of making things that ordinary people can get.
+DEVICE_FEEDS = {
+    "3D Printing Industry": "https://3dprintingindustry.com/feed/",
+    "VoxelMatters": "https://www.voxelmatters.com/feed/",
+    "3Dnatives": "https://www.3dnatives.com/en/feed/",
+    "Tom's Hardware 3D": "https://www.tomshardware.com/feeds/tag/3d-printing",
+    "3DToday": "https://3dtoday.ru/rss",
+    "New Atlas": "https://newatlas.com/index.rss",
+    "CNX Software": "https://www.cnx-software.com/feed/",
+    "Hackaday": "https://hackaday.com/feed/",
+    "Make": "https://makezine.com/feed/",
+}
+# Side topics are listed for the user and never published without approval.
+TOPICS = {
+    **dict.fromkeys([*BCI_FEEDS, *BCI_PAGES, *BCI_HEADINGS, *BCI_SITEMAPS], "bci"),
+    **dict.fromkeys(DEVICE_FEEDS, "devices"),
+}
 SECTION_PATHS = {"/news/announcements", "/news/features"}
 CHANNELS = ["turboproject", "data_secrets"]
 GITHUB_ORGS = [
@@ -168,6 +192,18 @@ def parse_page(text, base, pattern):
         found[urljoin(base, path) if own else link] = (old_title or (parts[0] if parts else ""), old_date or date)
     return [item(url, title or url.rstrip("/").rsplit("/", 1)[-1].replace("-", " "), date)
             for url, (title, date) in found.items()]
+
+
+def parse_headings(text, url):
+    titles = [clean(t) for t in re.findall(r"<h[1-3]\b[^>]*>(.*?)</h[1-3]>", text, re.S)]
+    date = find_date(clean(text, len(text)))
+    return [{**item(url, title, date), "id": f"{url}#{title}"} for title in dict.fromkeys(titles) if len(title) >= 12]
+
+
+def parse_sitemap(text, pattern):
+    links = [html.unescape(link.strip()) for link in re.findall(r"<loc>(.*?)</loc>", text, re.S)]
+    return [item(link, "Новая страница на сайте, открыть вручную") for link in links
+            if re.fullmatch(pattern, urlsplit(link).path)]
 
 
 def article_date(url):
@@ -287,10 +323,14 @@ def openrouter_models():
 
 def sources():
     jobs = {}
-    for name, url in {**FEEDS, **BCI_FEEDS}.items():
+    for name, url in {**FEEDS, **BCI_FEEDS, **DEVICE_FEEDS}.items():
         jobs[name] = lambda url=url: parse_feed(fetch(url), url)
     for name, (url, pattern) in {**PAGES, **BCI_PAGES}.items():
         jobs[name] = lambda url=url, pattern=pattern: parse_page(fetch(url), url, pattern)
+    for name, url in BCI_HEADINGS.items():
+        jobs[name] = lambda url=url: parse_headings(fetch(url), url)
+    for name, (url, pattern) in BCI_SITEMAPS.items():
+        jobs[name] = lambda url=url, pattern=pattern: parse_sitemap(fetch(url), pattern)
     for channel in CHANNELS:
         jobs[f"Telegram {channel}"] = lambda c=channel: parse_channel(fetch(f"https://t.me/s/{c}"), c)
     for org in GITHUB_ORGS:
@@ -354,7 +394,7 @@ def merge(name, found, seen, now, dated=lambda url: None):
         else:
             report = known is not None  # undated links on the first visit are the archive
         if report:
-            topic = {"topic": "bci"} if name in BCI else {}
+            topic = {"topic": TOPICS[name]} if name in TOPICS else {}
             fresh.append({**entry, **topic, "source": name, "first_seen": now.isoformat(timespec="seconds")})
     return fresh
 
@@ -415,8 +455,9 @@ def since(folder, moment):
         if not state["ok"]:
             print(f"FAILED {name} (last ok {state.get('last_ok')}): {state['error']}")
     entries = [e for e in read_items(folder) if datetime.fromisoformat(e["first_seen"]) > border]
-    for heading, chosen in (("AI", [e for e in entries if e.get("topic") != "bci"]),
-                            ("BCI: list for the user, do not publish", [e for e in entries if e.get("topic") == "bci"])):
+    for topic, heading in ((None, "AI"), ("bci", "BCI: list for the user, do not publish"),
+                           ("devices", "Devices: list for the user, do not publish")):
+        chosen = [e for e in entries if e.get("topic") == topic]
         print(f"== {heading}: {len(chosen)}")
         for entry in chosen:
             print(json.dumps({k: entry[k] for k in ("source", "title", "url", "published", "links") if entry.get(k)},
@@ -435,6 +476,10 @@ def selftest():
     assert [(i["url"], i["published"]) for i in parsed] == [
         ("https://e.org/news/a-b", "2026-12-10T00:00:00+00:00"), ("https://press.org/2026/some-long-story", None)]
     assert find_date("Dec 8, 2026") == "2026-12-08T00:00:00+00:00" and find_date("2026.13.40") is None
+    single = parse_headings("<h1>Introducing the Company</h1><p>Jan 15, 2026</p>", "https://e.org/blog")
+    assert [(i["title"], i["published"][:10]) for i in single] == [("Introducing the Company", "2026-01-15")]
+    assert len(parse_sitemap("<urlset><loc>http://e.org/newsinfo/5.html</loc><loc>http://e.org/a</loc></urlset>",
+                             r"/newsinfo/\d+\.html")) == 1
     post = ('<div class="tgme_widget_message_wrap"><div data-post="chan/5"><div class="t js-message_text" dir="auto"><b>Заголовок</b><br/>'
             'Текст <a href="https://e.org/p">x</a></div><div class="tgme_widget_message_footer"><time datetime="2026-12-22T04:08:10+00:00"></time>')
     entry = parse_channel(post, "chan")[0]
