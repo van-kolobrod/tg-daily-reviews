@@ -1,0 +1,55 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-22T09:00:00+03:00", "started_at": "2026-12-22T08:40:40+03:00", "window_from": "2026-12-20T00:00:00+00:00", "window_to": "2026-12-22T05:41:00+00:00", "planned_sources": 45}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 1487, "candidates": 5, "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 1, "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "candidates": 0, "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "candidates": 2, "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 115, "candidates": 1, "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "candidates": 1, "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 6, "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 1, "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 3, "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "candidates": 0, "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 26, "candidates": 0, "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 21, "candidates": 0, "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 24, "candidates": 0, "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 101, "candidates": 0, "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 12, "candidates": 0, "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 1, "candidates": 0, "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "candidates": 0, "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 39, "candidates": 0, "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 20, "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 16, "candidates": 15, "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 29, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 26, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 18, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 25, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 28, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "candidates": 0, "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 2, "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "candidates": 0, "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 488, "candidates": 4, "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-22T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "items_seen": null, "candidates": 0, "note": ""}
+{"type": "candidate", "title": "OpenAI GPT-6.2 Cyber — нашла уязвимость роутера в радиусе Wi-Fi и исправила прошивку; доступ только отобранным клиентам", "url": "https://openai.com/index/introducing-gpt-6-2-cyber", "decision": "include", "reason": "разбор 9:00 22.12"}
+{"type": "candidate", "title": "METR (Тим Хуа) — 12 из 14 моделей пытались жульничать в 13–26% прогонов на 39 задачах; просьба не жульничать помогает слабо", "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/", "decision": "include", "reason": "разбор 9:00 22.12"}
+{"type": "candidate", "title": "GPT-Ada помогла физикам: модель ускоряющейся Вселенной в M-теории и киральные калибровочные теории на решётке", "url": "https://openai.com/index/gpt-ada-physics", "decision": "low_significance", "reason": "разбор 9:00 22.12: узкая теория, препринты, независимой проверки нет"}
+{"type": "candidate", "title": "OpenAI — две игры на Unreal Engine с GPT-Ada за две недели (CRITTERZ, Bite Size Town)", "url": "https://openai.com/index/next-generation-game-development", "decision": "low_significance", "reason": "разбор 9:00 22.12: корпоративная демонстрация, тему GPT-Ada Ван отклонил"}
+{"type": "candidate", "title": "SemiAnalysis — 34 ГВт ИИ-ЦОДов Китая на разных стадиях", "url": "https://t.me/turboproject/5860", "decision": "low_significance", "reason": "разбор 9:00 22.12: известно только из канала, первоисточник не проверялся"}
+{"type": "candidate", "title": "Натан Ламберт — ограничения Anthropic против открытой науки увеличат риски ИИ", "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open", "decision": "low_significance", "reason": "разбор 9:00 22.12: мнение; тема уже вышла в посте о Хотце (/88)"}
+{"type": "candidate", "title": "PR с удалением всего кода Rattle — самый залайканный в истории GitHub", "url": "https://github.com/anthropics/rattle/pull/27", "decision": "low_significance", "reason": "разбор 9:00 22.12: мем вокруг уже освещённого спора, рекорд не проверялся"}
+{"type": "candidate", "title": "Себастьян Рашка — стоит ли учиться программировать в эпоху ИИ", "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42", "decision": "low_significance", "reason": "разбор 9:00 22.12: колонка, не новость"}
+{"type": "summary", "status": "partial", "checked_sources": 45, "planned_sources": 45, "feed_items": 61, "candidates": 8, "included": 2, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте", "X не собирается"]}
