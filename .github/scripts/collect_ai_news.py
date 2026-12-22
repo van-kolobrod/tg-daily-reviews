@@ -36,7 +36,7 @@ FEEDS = {
     "Simon Willison": "https://simonwillison.net/atom/everything/",
     "Interconnects": "https://www.interconnects.ai/feed",
     "Sebastian Raschka": "https://magazine.sebastianraschka.com/feed",
-    "Import AI": "https://importai.substack.com/feed",
+    "Import AI": "https://jack-clark.net/feed/",
 }
 # source: (page, pattern of article paths)
 PAGES = {
