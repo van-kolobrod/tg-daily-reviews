@@ -141,6 +141,14 @@ E. Независимые испытания и неожиданное пове�
 - Скрипт не читает, открывать вручную: Kickstarter https://www.kickstarter.com/discover/categories/technology, Indiegogo https://www.indiegogo.com/, BackerKit https://www.backerkit.com/, All3DP https://all3dp.com/, Fabbaloo https://www.fabbaloo.com/, The Robot Report https://www.therobotreport.com/, Wareable https://www.wareable.com/.
 - Сборы средств: пиши, что это обещание компании, а не готовый товар. Указывай цену, срок поставки и что уже показано в работе.
 
+## 3d. Стартовый пул: роботы
+
+Добавлено 22 декабря 2026 года. Причина: пропущен сюжет о том, как в Пекине роботы X-Humanoid собирают узлы других роботов (показ 19 декабря, Global Times 20 декабря, turboproject/5884 22 декабря). Ни одного источника о китайской робототехнике в пуле не было. В ленте помечены `"topic": "robots"`.
+
+- Читает скрипт: Humanoid Guide https://humanoid.guide/, Pandaily https://pandaily.com/, TechNode https://technode.com/, SCMP https://www.scmp.com/tech, CGTN https://www.cgtn.com/tech-sci, Robohub https://robohub.org/, TechXplore https://techxplore.com/robotics-news/. Часть лент общие: из них бери только роботов и сильные новости техники.
+- Открывать вручную: Global Times https://www.globaltimes.cn/ (открытая лента отстаёт), Mydrivers https://news.mydrivers.com/, The Robot Report https://www.therobotreport.com/.
+- Отделяй показ от работы на производстве: проверь, на ногах робот или на колёсах, что делают люди, кто измерял результат. Уточняй, чьи деньги: государства или самой компании.
+
 ## 4. Реестр кандидатов и дедупликация
 Для каждого кандидата зафиксировать заголовок, канонический URL, DOI при наличии, дату первого научного обнародования, дату новости/существенного обновления, регион и эпоху/тему, источник обнаружения, решение: include / duplicate / old / out_of_scope / low_significance / unverified. Для исключения — конкретная причина. Не считать переиздание новости новым открытием. Ранее не освещённую важную работу можно включить как пропущенную с исходной датой. Дедупликация по DOI, памятнику, исследованию и содержанию, а не только по заголовку или URL. Для включённого сюжета сверить цифры и главный вывод по первоисточнику; при недоступности полного текста явно указать, какая часть проверена. Не выдумывать ссылки, даты, иллюстрации и факты.
 
