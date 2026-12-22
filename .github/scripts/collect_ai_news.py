@@ -38,6 +38,7 @@ FEEDS = {
     "Interconnects": "https://www.interconnects.ai/feed",
     "Sebastian Raschka": "https://magazine.sebastianraschka.com/feed",
     "Import AI": "https://jack-clark.net/feed/",
+    "Boris Cherny": "https://borischerny.com/feed.xml",
 }
 # source: (page, pattern of article paths)
 PAGES = {
