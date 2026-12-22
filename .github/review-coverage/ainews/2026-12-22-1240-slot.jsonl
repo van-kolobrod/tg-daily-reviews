@@ -1,0 +1,53 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-22T13:00:00+03:00", "started_at": "2026-12-22T12:40:31+03:00", "window_from": "2026-12-22T05:41:00+00:00", "window_to": "2026-12-22T09:43:27+00:00", "planned_sources": 45}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 1487, "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 100, "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 115, "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 26, "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 21, "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 24, "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 101, "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 12, "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 1, "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 39, "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 16, "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 29, "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 26, "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 18, "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 30, "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 25, "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 28, "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 10, "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 20, "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": 488, "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-22T09:43:27+00:00", "status": "checked", "method": "hourly_feed", "items_seen": null, "note": ""}
+{"type": "candidate", "title": "Anthropic открыла офис в Сингапуре и подписала меморандум с правительством", "url": "https://www.anthropic.com/news/singapore-office-opening", "decision": "low_significance", "reason": "разбор 13:00 22.12: корпоративная новость"}
+{"type": "candidate", "title": "Moonshot выпустила Kimi K3.2 Flash", "url": "https://t.me/data_secrets/10596", "decision": "duplicate", "reason": "разбор 13:00 22.12: уже в turboproject/5878 и data_secrets/10596"}
+{"type": "candidate", "title": "Opus 5.6 и DeepSeek в BugHunt: сравнение цены и скорости", "url": "https://t.me/turboproject/5879", "decision": "duplicate", "reason": "разбор 13:00 22.12: уже в turboproject, первоисточник не проверялся"}
+{"type": "candidate", "title": "3D-демо моделей: пеликан и центр Нью-Йорка, собранный роем агентов", "url": "https://t.me/turboproject/5875", "decision": "duplicate", "reason": "разбор 13:00 22.12: уже в turboproject (5875, 5876)"}
+{"type": "candidate", "title": "OpenAI Skydive: управление компьютером голосом в реальном времени", "url": "https://www.fastcompany.com/91658001/openai-skydive-ai-model-release", "decision": "old", "reason": "разбор 13:00 22.12: анонс 14–15.12, широко освещён: старое"}
+{"type": "candidate", "title": "Anthropic обновила конституцию Claude: при захвате управления модель становится пассивной", "url": "https://www.anthropic.com/news/updating-claudes-constitution", "decision": "low_significance", "reason": "разбор 13:00 22.12: 21.12; узкое и корпоративное, об этом уже писал ixbt"}
+{"type": "summary", "status": "partial", "checked_sources": 45, "planned_sources": 45, "candidates": 6, "included": 0, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте", "X не собирается"]}
