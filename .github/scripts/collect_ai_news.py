@@ -93,10 +93,21 @@ DEVICE_FEEDS = {
     "TechCrunch Gadgets": "https://techcrunch.com/category/gadgets/feed/",
     "TechCrunch Hardware": "https://techcrunch.com/category/hardware/feed/",
 }
+# Robots: mostly Chinese and industry news that AI and gadget feeds miss.
+ROBOT_FEEDS = {
+    "Humanoid Guide": "https://humanoid.guide/feed/",
+    "Pandaily": "https://pandaily.com/feed/",
+    "TechNode": "https://technode.com/feed/",
+    "SCMP Tech": "https://www.scmp.com/rss/36/feed",
+    "CGTN Sci-Tech": "https://www.cgtn.com/subscribe/rss/section/tech-sci.xml",
+    "Robohub": "https://robohub.org/feed/",
+    "TechXplore Robotics": "https://techxplore.com/rss-feed/robotics-news/",
+}
 # Side topics are listed for the user and never published without approval.
 TOPICS = {
     **dict.fromkeys([*BCI_FEEDS, *BCI_PAGES, *BCI_HEADINGS, *BCI_SITEMAPS], "bci"),
     **dict.fromkeys(DEVICE_FEEDS, "devices"),
+    **dict.fromkeys(ROBOT_FEEDS, "robots"),
 }
 SECTION_PATHS = {"/news/announcements", "/news/features"}
 CHANNELS = ["turboproject", "data_secrets"]
@@ -328,7 +339,7 @@ def openrouter_models():
 
 def sources():
     jobs = {}
-    for name, url in {**FEEDS, **BCI_FEEDS, **DEVICE_FEEDS}.items():
+    for name, url in {**FEEDS, **BCI_FEEDS, **DEVICE_FEEDS, **ROBOT_FEEDS}.items():
         jobs[name] = lambda url=url: parse_feed(fetch(url), url)
     for name, (url, pattern) in {**PAGES, **BCI_PAGES}.items():
         jobs[name] = lambda url=url, pattern=pattern: parse_page(fetch(url), url, pattern)
@@ -461,7 +472,8 @@ def since(folder, moment):
             print(f"FAILED {name} (last ok {state.get('last_ok')}): {state['error']}")
     entries = [e for e in read_items(folder) if datetime.fromisoformat(e["first_seen"]) > border]
     for topic, heading in ((None, "AI"), ("bci", "BCI: list for the user, do not publish"),
-                           ("devices", "Devices: list for the user, do not publish")):
+                           ("devices", "Devices: list for the user, do not publish"),
+                           ("robots", "Robots: list for the user, do not publish")):
         chosen = [e for e in entries if e.get("topic") == topic]
         print(f"== {heading}: {len(chosen)}")
         for entry in chosen:
