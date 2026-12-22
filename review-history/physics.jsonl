@@ -12,3 +12,6 @@
 {"date":"2026-12-20","event":"BESIII — кандидат в глюбол X(2370)","source":null,"status":"reviewed","provenance":"chat_backfill","verified":false}
 {"date":"2026-12-20","event":"Европейские и китайские ядерные часы — премия Physics World 2026","source":null,"status":"reviewed","provenance":"chat_backfill","verified":false}
 {"date":"2026-12-20","event":"Вена — интерференция наночастиц натрия из 5–10 тысяч атомов","source":null,"status":"reviewed","provenance":"chat_backfill","verified":false}
+{"date": "2026-12-22", "event": "Три группы в Nature: гидриды лантана-скандия сверхпроводят до 262 K (−11 °C) при ~2 млн атм — рекорд", "source": "https://doi.org/10.1038/s41586-026-11438-y", "status": "found", "note": "физический проход 22.12, показан Вану", "approved_by_user": false}
+{"date": "2026-12-22", "event": "ISTA: углеродная плёнка определяет знак трибоэлектрического заряда (ScienceDaily 20.12, статья Nature раньше)", "source": "https://doi.org/10.1038/s41586-025-10088-w", "status": "found", "note": "физический проход 22.12, показан Вану", "approved_by_user": false}
+{"date": "2026-12-22", "event": "SPT-3G: самая чувствительная карта гравитационного линзирования реликтового излучения (препринт август 2026)", "source": "https://doi.org/10.48550/arXiv.2608.31136", "status": "found", "note": "физический проход 22.12, показан Вану", "approved_by_user": false}
