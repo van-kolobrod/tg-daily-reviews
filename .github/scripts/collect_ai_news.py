@@ -32,6 +32,7 @@ FEEDS = {
     "Google Research": "https://research.google/blog/rss/",
     "Hugging Face": "https://huggingface.co/blog/feed.xml",
     "METR": "https://metr.org/feed.xml",
+    "George Hotz": "https://geohot.github.io/blog/feed.xml",
 }
 # source: (page, pattern of article paths)
 PAGES = {
