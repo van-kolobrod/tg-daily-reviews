@@ -1,0 +1,360 @@
+"""Hourly collector of AI news headlines. Uses no model tokens and no secrets.
+
+Reads lab news pages, GitHub and Hugging Face organisations, OpenRouter and two
+public Telegram channels. Keeps only headline, link and date of what is new.
+
+Usage: collect_ai_news.py collect DIR | since DIR ISO_TIME | selftest
+"""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+import html
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urljoin
+import urllib.request
+import xml.etree.ElementTree as ET
+
+AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+KEEP_DAYS = 14      # how long items stay in items.jsonl
+FRESH_DAYS = 3      # an older dated item is remembered but not reported
+SHARE_SHIFT = 5.0   # percentage points of OpenRouter tokens per vendor
+
+FEEDS = {
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google AI": "https://blog.google/technology/ai/rss/",
+    "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+    "Google Research": "https://research.google/blog/rss/",
+    "Hugging Face": "https://huggingface.co/blog/feed.xml",
+    "METR": "https://metr.org/feed.xml",
+}
+# source: (page, pattern of article paths)
+PAGES = {
+    "Anthropic News": ("https://www.anthropic.com/news", r"/news/[\w.-]+"),
+    "Anthropic Research": ("https://www.anthropic.com/research", r"/research/[\w.-]+"),
+    "Anthropic Engineering": ("https://www.anthropic.com/engineering", r"/(?:engineering|research)/[\w.-]+"),
+    "Mistral": ("https://mistral.ai/news/", r"/news/[\w.-]+"),
+    "Thinking Machines": ("https://thinkingmachines.ai/blog/", r"/(?:blog|news)/[\w.‑-]+"),
+    "DeepSeek": ("https://api-docs.deepseek.com/", r"/news/[\w.-]+"),
+    "Andon Labs": ("https://andonlabs.com/publications", r"/blog/[\w.-]+"),
+    "Epoch AI": ("https://epoch.ai/gradient-updates", r"/gradient-updates/[\w.-]+"),
+    "ARC Prize": ("https://arcprize.org/blog", r"/blog/[\w.-]+"),
+}
+SECTION_PATHS = {"/news/announcements", "/news/features"}
+CHANNELS = ["turboproject", "data_secrets"]
+GITHUB_ORGS = [
+    "openai", "anthropics", "google-deepmind", "google-research", "facebookresearch", "deepseek-ai",
+    "QwenLM", "mistralai", "NVIDIA", "microsoft", "huggingface", "thinking-machines-lab",
+]
+GITHUB_COMMITS = ["openai/math"]
+HF_ORGS = ["openai", "google", "meta-llama", "deepseek-ai", "Qwen", "mistralai", "nvidia", "microsoft"]
+
+
+def fetch(url, headers=None):
+    request = urllib.request.Request(url, headers={"User-Agent": AGENT, **(headers or {})})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8", "replace")
+
+
+def clean(text, limit=200):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def to_iso(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            parsed = parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def item(url, title, published=None, **extra):
+    return {"id": url, "url": url, "title": clean(title), "published": to_iso(published), **extra}
+
+
+def parse_feed(text, base):
+    found = []
+    for node in ET.fromstring(text.lstrip()).iter():
+        if node.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
+            continue
+        fields = {}
+        for child in node:
+            name = child.tag.rsplit("}", 1)[-1]
+            fields.setdefault(name, (child.text or child.get("href") or "").strip())
+        if fields.get("link"):
+            date = fields.get("pubDate") or fields.get("published") or fields.get("updated")
+            found.append(item(urljoin(base, fields["link"]), fields.get("title", ""), date))
+    return found
+
+
+def parse_page(text, base, pattern):
+    titles = {}
+    for href, body in re.findall(r'<a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', text, re.S):
+        path = re.sub(r"^https?://[^/]+", "", href).split("#")[0].split("?")[0].rstrip("/")
+        if not re.fullmatch(pattern, path) or path in SECTION_PATHS:
+            continue
+        parts = [clean(part) for part in re.split(r"<[^>]+>", body)]
+        parts = [p for p in parts if len(p) >= 12 and not re.fullmatch(r"\w{3,9}\.? \d{1,2}, \d{4}", p)
+                 and p.lower() not in ("read the report", "read the paper", "view our recap and results", "click for details")]
+        if parts or path not in titles:
+            if not titles.get(path):
+                titles[path] = parts[0] if parts else ""
+    return [item(urljoin(base, path), title or path.rsplit("/", 1)[-1].replace("-", " "))
+            for path, title in titles.items()]
+
+
+def parse_channel(text, channel):
+    found = []
+    for block in text.split("tgme_widget_message_wrap")[1:]:
+        post = re.search(r'data-post="([\w/]+)"', block)
+        date = re.search(r'<time[^>]*datetime="([^"]+)"', block)
+        if not post:
+            continue
+        # The message text ends where the footer begins; a reply quote uses another class.
+        body = re.search(r'js-message_text"[^>]*>(.*?)<div class="tgme_widget_message_(?:footer|reactions)', block, re.S)
+        body = body.group(1) if body else ""
+        lines = [clean(line) for line in re.split(r"<br\s*/?>", body)]
+        lead = next((line for line in lines if len(line) > 3), "(пост без текста)")
+        links = []
+        for link in re.findall(r'href="(https?://[^"]+)"', body):
+            link = html.unescape(link)
+            if not re.match(r"https?://t\.me/", link) and link not in links:
+                links.append(link)
+        found.append(item(f"https://t.me/{post.group(1)}", lead, date and date.group(1), links=links[:5]))
+    return found
+
+
+def parse_rankings(text):
+    """Return {date, top, vendors} for the newest period in the page's embedded data."""
+    text = text.replace('\\"', '"')
+    pattern = re.compile(
+        r'"date":"(\d{4}-\d{2}-\d{2})[^"]*","model_permaslug":"([^"]+)","variant":"([^"]+)",'
+        r'"total_completion_tokens":(\d+),"total_prompt_tokens":(\d+)')
+    rows = {}
+    for date, model, variant, output, prompt in pattern.findall(text):
+        key = (date, model, variant)
+        rows[key] = max(rows.get(key, 0), int(output) + int(prompt))
+    if not rows:
+        raise ValueError("ranking data not found in the page")
+    newest = max(date for date, _, _ in rows)
+    models = {}
+    for (date, model, _), tokens in rows.items():
+        if date == newest:
+            models[model] = models.get(model, 0) + tokens
+    total = sum(models.values())
+    vendors = {}
+    for model, tokens in models.items():
+        vendor = model.split("/")[0]
+        vendors[vendor] = vendors.get(vendor, 0) + tokens
+    order = sorted(models, key=models.get, reverse=True)
+    return {
+        "date": newest,
+        "models_listed": len(models),
+        "top": [{"model": m, "tokens": models[m], "share": round(100 * models[m] / total, 1)} for m in order[:10]],
+        "vendors": {v: round(100 * t / total, 1) for v, t in sorted(vendors.items(), key=lambda x: -x[1])[:10]},
+    }
+
+
+def ranking_changes(old, new):
+    """Compare against the last reported snapshot, so slow drift adds up to a signal."""
+    if not old:
+        return []
+    changes = []
+    if old["top"][0]["model"] != new["top"][0]["model"]:
+        changes.append(f"новый лидер {new['top'][0]['model']} (был {old['top'][0]['model']})")
+    for vendor in sorted(set(old["vendors"]) | set(new["vendors"])):
+        before, after = old["vendors"].get(vendor, 0), new["vendors"].get(vendor, 0)
+        if abs(after - before) >= SHARE_SHIFT:
+            changes.append(f"доля {vendor} {before}% → {after}%")
+    return changes
+
+
+def github_api(path):
+    headers = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    return json.loads(fetch("https://api.github.com/" + path, headers))
+
+
+def github_repos(org):
+    rows = github_api(f"orgs/{org}/repos?type=public&sort=created&direction=desc&per_page=30")
+    return [item(r["html_url"], f"{r['full_name']}: {r.get('description') or 'без описания'}", r["created_at"])
+            for r in rows if not r.get("fork")]
+
+
+def github_commits(repo):
+    return [item(r["html_url"], f"{repo}: {r['commit']['message'].splitlines()[0]}", r["commit"]["committer"]["date"])
+            for r in github_api(f"repos/{repo}/commits?per_page=20")]
+
+
+def hf_models(org):
+    rows = json.loads(fetch(f"https://huggingface.co/api/models?author={org}&sort=createdAt&direction=-1&limit=20"))
+    return [item(f"https://huggingface.co/{r['id']}", f"Новая модель {r['id']}", r.get("createdAt")) for r in rows]
+
+
+def openrouter_models():
+    rows = json.loads(fetch("https://openrouter.ai/api/v1/models"))["data"]
+    return [item(f"https://openrouter.ai/{r['id']}", f"Новая модель на OpenRouter: {r['name']}",
+                 datetime.fromtimestamp(r["created"], timezone.utc).isoformat()) for r in rows]
+
+
+def sources():
+    jobs = {}
+    for name, url in FEEDS.items():
+        jobs[name] = lambda url=url: parse_feed(fetch(url), url)
+    for name, (url, pattern) in PAGES.items():
+        jobs[name] = lambda url=url, pattern=pattern: parse_page(fetch(url), url, pattern)
+    for channel in CHANNELS:
+        jobs[f"Telegram {channel}"] = lambda c=channel: parse_channel(fetch(f"https://t.me/s/{c}"), c)
+    for org in GITHUB_ORGS:
+        jobs[f"GitHub {org}"] = lambda org=org: github_repos(org)
+    for repo in GITHUB_COMMITS:
+        jobs[f"GitHub {repo}"] = lambda repo=repo: github_commits(repo)
+    for org in HF_ORGS:
+        jobs[f"Hugging Face {org}"] = lambda org=org: hf_models(org)
+    jobs["OpenRouter models"] = openrouter_models
+    jobs["OpenRouter rankings"] = lambda: parse_rankings(fetch("https://openrouter.ai/rankings"))
+    return jobs
+
+
+def attempt(job):
+    try:
+        result = job()
+        return (result, None) if result else (None, "empty: the page layout may have changed")
+    except Exception as error:  # one broken source must not stop the others
+        return None, f"{type(error).__name__}: {error}"[:200]
+
+
+def load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def read_items(folder):
+    path = folder / "items.jsonl"
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.exists() else []
+
+
+def merge(name, found, seen, now):
+    """Register found items in seen; return those worth reporting."""
+    known = seen.get(name)
+    fresh = []
+    for entry in found:
+        if known is not None and entry["id"] in known:
+            continue
+        seen.setdefault(name, []).append(entry["id"])
+        published = entry["published"]
+        if published:
+            report = datetime.fromisoformat(published) >= now - timedelta(days=FRESH_DAYS)
+        else:
+            report = known is not None  # undated links on the first visit are the archive
+        if report:
+            fresh.append({**entry, "source": name, "first_seen": now.isoformat(timespec="seconds")})
+    return fresh
+
+
+def collect(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc)
+    stamp = now.isoformat(timespec="seconds")
+    seen = load(folder / "seen.json", {})
+    status = load(folder / "status.json", {"sources": {}})
+    rankings = load(folder / "openrouter.json", {})
+    kept = [i for i in read_items(folder) if datetime.fromisoformat(i["first_seen"]) >= now - timedelta(days=KEEP_DAYS)]
+
+    jobs = sources()
+    with ThreadPoolExecutor(12) as pool:
+        results = dict(zip(jobs, pool.map(attempt, jobs.values())))
+    fresh, states = [], {}
+    for name, (found, error) in results.items():
+        state = dict(status["sources"].get(name, {}))
+        if error:
+            state.update(ok=False, error=error, failures=state.get("failures", 0) + 1)
+        else:
+            state = {"ok": True, "last_ok": stamp, "failures": 0}
+            if name == "OpenRouter rankings":
+                changes = ranking_changes(rankings.get("reported"), found)
+                if changes:
+                    entry = item("https://openrouter.ai/rankings", "Рейтинг OpenRouter: " + "; ".join(changes), stamp)
+                    fresh.append({**entry, "id": f"openrouter-rankings-{stamp}", "source": name, "first_seen": stamp})
+                rankings = {"latest": found, "reported": found if changes or not rankings else rankings["reported"]}
+            else:
+                state["seen"] = len(found)
+                fresh += merge(name, found, seen, now)
+        states[name] = state
+    if all(not s["ok"] for s in states.values()):
+        raise SystemExit("Every source failed; the previous feed is left unchanged.")
+
+    lines = [json.dumps(i, ensure_ascii=False) for i in kept + fresh]
+    (folder / "items.jsonl").write_text("".join(line + "\n" for line in lines), encoding="utf-8")
+    (folder / "seen.json").write_text(json.dumps(seen, ensure_ascii=False, indent=0), encoding="utf-8")
+    (folder / "openrouter.json").write_text(json.dumps(rankings, ensure_ascii=False, indent=1), encoding="utf-8")
+    report = {"checked_at": stamp, "new_items": len(fresh), "sources": states}
+    (folder / "status.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print(f"{len(fresh)} new items; {sum(s['ok'] for s in states.values())}/{len(states)} sources ok.")
+    for name, state in states.items():
+        if not state["ok"]:
+            print(f"FAILED {name}: {state['error']}")
+    for entry in fresh:
+        print(f"{entry['source']} | {entry['title']} | {entry['url']}")
+
+
+def since(folder, moment):
+    border = datetime.fromisoformat(moment.replace("Z", "+00:00"))
+    if border.tzinfo is None:
+        raise SystemExit("Give the time with an offset, e.g. 2026-12-22T09:00:00+03:00.")
+    status = load(folder / "status.json", {"sources": {}})
+    print("checked_at", status.get("checked_at"))
+    for name, state in status["sources"].items():
+        if not state["ok"]:
+            print(f"FAILED {name} (last ok {state.get('last_ok')}): {state['error']}")
+    for entry in read_items(folder):
+        if datetime.fromisoformat(entry["first_seen"]) > border:
+            print(json.dumps({k: entry[k] for k in ("source", "title", "url", "published", "links") if entry.get(k)},
+                             ensure_ascii=False))
+
+
+def selftest():
+    feed = "<rss><channel><item><title>A &amp; B</title><link>https://e.org/a</link><pubDate>Wed, 16 Dec 2026 20:03:38 +0000</pubDate></item></channel></rss>"
+    assert parse_feed(feed, "https://e.org") == [item("https://e.org/a", "A & B", "2026-12-16T20:03:38+00:00")]
+    page = '<a href="/news">News</a><a href="/news/x-y"><img></a><a class="c" href="/news/x-y"><h3>A real headline</h3><p>Longer text here</p></a><a href="/news/z-w/"></a>'
+    assert [i["title"] for i in parse_page(page, "https://e.org", r"/news/[\w.-]+")] == ["A real headline", "z w"]
+    post = ('<div class="tgme_widget_message_wrap"><div data-post="chan/5"><div class="t js-message_text" dir="auto"><b>Заголовок</b><br/>'
+            'Текст <a href="https://e.org/p">x</a></div><div class="tgme_widget_message_footer"><time datetime="2026-12-22T04:08:10+00:00"></time>')
+    entry = parse_channel(post, "chan")[0]
+    assert (entry["title"], entry["url"], entry["links"]) == ("Заголовок", "https://t.me/chan/5", ["https://e.org/p"])
+    row = '{\\"date\\":\\"2026-12-21 00:00:00\\",\\"model_permaslug\\":\\"%s\\",\\"variant\\":\\"standard\\",\\"total_completion_tokens\\":%d,\\"total_prompt_tokens\\":0}'
+    old, new = parse_rankings(row % ("a/m", 60) + row % ("b/n", 40)), parse_rankings(row % ("a/m", 40) + row % ("b/n", 60))
+    assert old["vendors"] == {"a": 60.0, "b": 40.0} and not ranking_changes(old, old)
+    assert len(ranking_changes(old, new)) == 3 and not ranking_changes(None, new)
+    now, seen = datetime(2026, 12, 22, tzinfo=timezone.utc), {}
+    undated, old_item = item("https://e.org/1", "one"), item("https://e.org/2", "two", "2026-12-01T00:00:00Z")
+    recent = item("https://e.org/3", "three", "2026-12-21T00:00:00Z")
+    assert [i["url"] for i in merge("s", [undated, old_item, recent], seen, now)] == ["https://e.org/3"]
+    assert merge("s", [undated, old_item, recent], seen, now) == []
+    assert len(merge("s", [item("https://e.org/4", "four")], seen, now)) == 1
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    if command == "collect" and len(sys.argv) == 3:
+        collect(Path(sys.argv[2]))
+    elif command == "since" and len(sys.argv) == 4:
+        since(Path(sys.argv[2]), sys.argv[3])
+    elif command == "selftest":
+        selftest()
+    else:
+        raise SystemExit(__doc__)
