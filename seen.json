@@ -2258,7 +2258,11 @@
 "https://t.me/turboproject/5893",
 "https://t.me/turboproject/5894",
 "https://t.me/turboproject/5895",
-"https://t.me/turboproject/5896"
+"https://t.me/turboproject/5896",
+"https://t.me/turboproject/5897",
+"https://t.me/turboproject/5898",
+"https://t.me/turboproject/5900",
+"https://t.me/turboproject/5901"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2283,7 +2287,9 @@
 "https://t.me/data_secrets/10599",
 "https://t.me/data_secrets/10600",
 "https://t.me/data_secrets/10601",
-"https://t.me/data_secrets/10602"
+"https://t.me/data_secrets/10602",
+"https://t.me/data_secrets/10603",
+"https://t.me/data_secrets/10604"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2615,7 +2621,8 @@
 "https://github.com/huggingface/atif-scan",
 "https://github.com/huggingface/open-tts-leaderboard",
 "https://github.com/huggingface/wiz-image-action",
-"https://github.com/huggingface/relore"
+"https://github.com/huggingface/relore",
+"https://github.com/huggingface/open-defense"
 ],
 "GitHub thinking-machines-lab": [
 "https://github.com/thinking-machines-lab/tinkerbench",
@@ -3373,7 +3380,8 @@
 "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
 "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
 "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
-"https://simonwillison.net/2026/Dec/22/opentelemetry-traces/"
+"https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+"https://simonwillison.net/2026/Dec/23/boris-cherny/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4118,7 +4126,14 @@
 "https://3dprintingindustry.com/news/swissto12-clears-critical-design-review-for-astrum-spaces-neastar-1-satellite-290571/",
 "https://3dprintingindustry.com/news/ut-austin-chemist-zak-page-wins-2027-norman-hackerman-award-for-multi-wavelength-3d-printing-chemistry-290524/",
 "https://3dprintingindustry.com/news/senator-cotton-urges-doe-to-ban-chinese-made-3d-printers-as-pentagon-am-restrictions-take-effect-290520/",
-"https://3dprintingindustry.com/news/parallax-buys-two-velo3d-sapphire-xc-printers-to-build-gas-turbines-for-ai-data-centers-290568/"
+"https://3dprintingindustry.com/news/parallax-buys-two-velo3d-sapphire-xc-printers-to-build-gas-turbines-for-ai-data-centers-290568/",
+"https://3dprintingindustry.com/news/researchers-propose-self-adjusting-laser-for-3d-printing-implants-inside-the-body-290648/",
+"https://3dprintingindustry.com/news/abb-robotics-and-meltio-expand-u-s-partnership-to-cut-metal-part-production-from-three-days-to-three-hours-290595/",
+"https://3dprintingindustry.com/news/3d-printing-industry-review-of-the-year-march-2026-290566/",
+"https://3dprintingindustry.com/news/mastrex-and-autodesk-collaborate-to-simplify-metal-3d-printing-workflows-290191/",
+"https://3dprintingindustry.com/news/icarus-medical-launches-3d-printed-hip-brace-for-trendelenburg-gait-290589/",
+"https://3dprintingindustry.com/news/review-finds-3d-printed-catalyst-raised-hydrogen-output-from-biomass-but-scale-up-remains-unresolved-290663/",
+"https://3dprintingindustry.com/news/pentagon-memo-blocks-purchases-of-certain-foreign-linked-3d-printers-with-three-exceptions-290653/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4135,7 +4150,8 @@
 "https://www.voxelmatters.com/china-exports-7-71-million-3d-printers-in-11-months-nearly-twice-the-year-earlier-total/",
 "https://www.voxelmatters.com/hypersonix-names-u-s-ceo-and-picks-alabama-for-american-hq/",
 "https://www.voxelmatters.com/airbus-a320-has-its-first-3d-printed-pa-2241-fr-part/",
-"https://www.voxelmatters.com/anthropic-launches-claude-3d-builds-in-beta-for-designing-physical-objects/"
+"https://www.voxelmatters.com/anthropic-launches-claude-3d-builds-in-beta-for-designing-physical-objects/",
+"https://www.voxelmatters.com/university-of-hong-kong-finds-evidence-gap-for-3d-printed-jaw-implants/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4224,7 +4240,8 @@
 "https://3dtoday.ru/blogs/wander2000/rfidspoolman-besplatnoe-android-prilozenie-dlya-prosivki-nfc-metok-na-katuseki-i-sinxronizacii-so-spoolman",
 "https://3dtoday.ru/blogs/makhonya/vot-zasada-s-esp32-b-uln2003",
 "https://3dtoday.ru/blogs/news3dtoday/kompaniya-askon-anonsirovala-ii-assistenta-dlya-kompas-3d",
-"https://3dtoday.ru/we-print/podstavka-dlya-ukrasenii-rubinovyi-braslet"
+"https://3dtoday.ru/we-print/podstavka-dlya-ukrasenii-rubinovyi-braslet",
+"https://3dtoday.ru/blogs/news3dtoday/organizatory-vystavok-rosmould-rosplast-i-3d-tech-podveli-itogi-2026-goda"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4296,7 +4313,8 @@
 "https://newatlas.com/camping-trailers/cedar-ridge-altair-large-squaredrop/",
 "https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/",
 "https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/",
-"https://newatlas.com/consumer-tech/blu-ray-desktop-hub-zyren/"
+"https://newatlas.com/consumer-tech/blu-ray-desktop-hub-zyren/",
+"https://newatlas.com/tiny-houses/anders-zook-cabins/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4333,7 +4351,9 @@
 "https://www.cnx-software.com/2026/12/10/orange-pi-aifly-hi3403v100-ai-vision-sbc-targets-drones-robots-battery-powered-camera-applications/",
 "https://www.cnx-software.com/2026/12/22/system76-meerkat-core-linux-mini-pc-gets-intel-core-3-304-wildcat-lake-processor-dual-2-5gbe-and-wifi-7/",
 "https://www.cnx-software.com/2026/12/23/feathers31d-an-esp32-s31-board-in-adafruit-feather-form-factor/",
-"https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/"
+"https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/",
+"https://www.cnx-software.com/2026/12/23/lilygo-t-deck-max-a-blackberry-like-handheld-with-esp32-s3-lora-e-paper-touchscreen-and-4g-lte-support/",
+"https://www.cnx-software.com/2026/12/23/waveshare-esp32-p4-wifi6-db-board-gains-dual-band-wifi-6-ships-with-optional-touch-display-camera-and-speaker/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4352,7 +4372,8 @@
 "https://hackaday.com/2026/12/22/a-singing-fruit-fly/",
 "https://hackaday.com/2026/12/22/chemical-identification-by-atr-ftir/",
 "https://hackaday.com/2026/12/22/writing-to-minidiscs-from-your-browser-in-2026/",
-"https://hackaday.com/2026/12/23/crashing-the-bird-feeder-party/"
+"https://hackaday.com/2026/12/23/crashing-the-bird-feeder-party/",
+"https://hackaday.com/2026/12/23/a-flying-whale-some-strings-attached/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4549,7 +4570,8 @@
 "https://humanoid.guide/welcome-artus-dex/",
 "https://humanoid.guide/welcome-navai-wa2/",
 "https://humanoid.guide/archon-robotics-raises-seed-funding-for-humanoid-foundation-model/",
-"https://humanoid.guide/welcome-i7-pro/"
+"https://humanoid.guide/welcome-i7-pro/",
+"https://humanoid.guide/figure-unveils-the-loop-to-train-400-humanoids-on-dish-duty/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -6648,7 +6670,9 @@
 "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
 "https://www.scmp.com/economy/china-economy/article/3379088/beijing-encourages-private-firms-spearhead-major-tech-breakthrough-projects",
 "https://www.scmp.com/business/china-business/article/3379086/tariff-thaw-electric-suvs-spearhead-geelys-foray-canada-amid-chinas-go-global-push",
-"https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools"
+"https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
+"https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year",
+"https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
