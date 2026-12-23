@@ -1,0 +1,66 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-23T13:00:00+03:00", "started_at": "2026-12-23T12:40:34+03:00", "window_from": "2026-12-23T07:59:41+00:00", "window_to": "2026-12-23T09:40:59+00:00", "planned_sources": 45}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-23T09:40:59+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "candidate", "title": "Figure: 400 человекоподобных роботов учатся загружать посудомойки в центре The Loop", "url": "https://interestingengineering.com/ai-robotics/figure-ai-the-loop-400-humanoid-robots", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; рекомендован; данные компании"}
+{"type": "candidate", "title": "AlienLab: ИИ открывает законы природы в выдуманных лабораториях, лучшая модель 80,2%", "url": "https://aiweekly.co/alerts/alienlab-gpt-63-astra-hits-802-as-open-models-trail-at-147", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12; рекомендован; прочитан пересказ"}
+{"type": "candidate", "title": "LMU: связи нейросети при обучении сами складываются в периодические каналы", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13841939", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: старше двух недель: 6–9.12, Nature Communications"}
+{"type": "candidate", "title": "Сканер Anthropic нашёл десятки тысяч возможных уязвимостей в открытых программах, 21 337 исправлены", "url": "https://www.anthropic.com/research/oss-scanner-dec-2026", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; данные компании"}
+{"type": "candidate", "title": "Mistral: Flash решила олимпиаду IMO на 42 из 42 меньше чем за доллар", "url": "https://mistral.ai/news/mistral-discovery/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; данные компании, судила другая модель"}
+{"type": "candidate", "title": "Вайоминг: преступники с помощью ИИ нарушили работу сайтов штата", "url": "https://statescoop.com/wyoming-links-weekend-cyberattack-to-ai-assisted-exploitation-of-server-vulnerabilities/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; о применении ИИ говорят предварительные выводы"}
+{"type": "candidate", "title": "25 тысяч медсестёр Kaiser бастуют, требуя в том числе защиты от ИИ", "url": "https://www.cbsnews.com/sanfrancisco/news/25000-kaiser-nurses-california-strike-ai/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: забастовка с 21.12"}
+{"type": "candidate", "title": "Шанхай будет доплачивать компаниям из одного человека за токены ИИ", "url": "https://news.cgtn.com/news/2026-12-23/Shanghai-to-offer-AI-startups-monthly-token-subsidies-1T6GcqSVOso/p.html", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12"}
+{"type": "candidate", "title": "ALC01: клетки против Паркинсона, процесс подобран ИИ, FDA разрешило испытания", "url": "https://pandaily.com/westlake-university-alibaba-damo-ai-parkinson-stem-cell-candidate-alc01-fda-ind", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12; на людях не проверено"}
+{"type": "candidate", "title": "AIVA ME7: Doubao следит за пассажирами и управляет функциями салона", "url": "https://technode.com/2026/12/23/bytedances-doubao-takes-control-of-in-car-features-in-aivas-36000-electric-suv/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12; ближе к рекламе"}
+{"type": "candidate", "title": "DeepRoute.ai: показательные поездки роботакси на серийных машинах в Шэньчжэне", "url": "https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; о водителе-страховщике не сказано"}
+{"type": "candidate", "title": "ИИ-судьи согласны друг с другом больше, чем с людьми", "url": "https://huggingface.co/papers/2612.36354", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; препринт; узкое"}
+{"type": "candidate", "title": "PyMilvus 3.0.6: заражённая библиотека охотилась за ключами ИИ-помощников", "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; вред не удался из-за ошибки"}
+{"type": "candidate", "title": "Remote Labor Index: какую долю заказов фрилансеров выполняет ИИ", "url": "https://t.me/turboproject/5896", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: уже в turboproject 23.12; 41,3% известны с ноября"}
+{"type": "candidate", "title": "ННГУ: нейроморфный чип на мемристорах, точность 98,7%", "url": "https://nn.aif.ru/society/nizhegorodskie-uchenye-sozdali-osnovu-dlya-neyromorfnyh-processorov", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12; статья не названа"}
+{"type": "candidate", "title": "Лазеры из клеток неоновой рыбки", "url": "https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: New Atlas 22.12; APL Photonics, дата статьи не проверена"}
+{"type": "candidate", "title": "Временные кристаллы синхронизировались на расстоянии", "url": "https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: New Atlas 22.12; Nature Communications, дата статьи не проверена"}
+{"type": "candidate", "title": "Тест на денге, напечатанный на домашнем 3D-принтере", "url": "https://www.3dnatives.com/en/3d-biosensor-dengue/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 23.12, возможно с 18.12; на пациентах не проверен"}
+{"type": "candidate", "title": "Starship: корабль и ускоритель впервые пойманы в одном полёте", "url": "https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/", "decision": "include", "reason": "разбор 13:00 23.12, показан Вану в дайджесте: 22.12; уже в turboproject/5890; не ИИ"}
+{"type": "summary", "status": "partial", "checked_sources": 45, "planned_sources": 45, "candidates": 19, "included": 19, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте и поиску", "X не собирается", "include означает: показан пользователю, а не опубликован"]}
