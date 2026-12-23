@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post
+from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post, deliver_outbox
 
 CHANNEL = "@pramayademokratia"
 INPUT = Path("democracy-outbox.json")
@@ -22,48 +22,14 @@ def plan(data):
     return [op for p in posts for op in plan_post(p, allow_split=False)]
 
 
-def save_receipt(path, state, sha=None):
-    payload = {
-        "branch": "main",
-        "message": "Record Direct democracy delivery status",
-        "content": base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii"),
-    }
-    if sha is not None:
-        payload["sha"] = sha
-    return github("PUT", path, payload)["content"]["sha"]
 
 
 def publish():
-    branch = os.environ["OUTBOX_BRANCH"]
-    match = BRANCH.fullmatch(branch)
-    if not match:
-        raise SystemExit("Unexpected Direct democracy outbox branch.")
-    if not INPUT.is_file() or INPUT.is_symlink():
-        raise SystemExit("Expected a regular democracy-outbox.json file.")
-    operations = plan(json.loads(INPUT.read_text(encoding="utf-8")))
-    commit = os.environ["OUTBOX_SHA"]
-    path = f"contents/.github/democracy-receipts/{match.group(1)}.json"
-    existing = github("GET", f"{path}?ref=main", allow_missing=True)
-    if existing is not None:
-        state = json.loads(base64.b64decode(existing["content"]))
-        if state.get("status") == "published":
-            delete_outbox(branch, commit)
-            return
-        raise SystemExit("Previous delivery started; inspect receipt and logs before retrying.")
-    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
-    if head is None or head["object"]["sha"] != commit:
-        raise SystemExit("Temporary branch changed before delivery.")
-    check_permissions(CHANNEL)
-    state = {"status": "sending", "count": len(operations), "message_ids": [], "run_id": os.environ["GITHUB_RUN_ID"]}
-    sha = save_receipt(path, state)
-    for method, params in operations:
-        result = telegram(method, chat_id=CHANNEL, **params)
-        state["message_ids"].append(result["message_id"])
-        print(f"Published Telegram message {result['message_id']} to {CHANNEL}.", flush=True)
-        sha = save_receipt(path, state, sha)
-    state["status"] = "published"
-    save_receipt(path, state, sha)
-    delete_outbox(branch, commit)
+    deliver_outbox(
+        channel=CHANNEL, label="Direct democracy", receipts="democracy-receipts",
+        branch_pattern=BRANCH.pattern, input_path=INPUT, plan=plan,
+        verify=lambda: check_permissions(CHANNEL),
+    )
 
 
 def selftest():

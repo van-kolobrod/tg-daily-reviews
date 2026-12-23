@@ -20,7 +20,7 @@ jobs:
   verify:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     environment: telegram
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
@@ -40,7 +40,7 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       startsWith(github.event.workflow_run.head_branch, 'echo-outbox-')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     environment: telegram
     concurrency:
       group: echo-publication
@@ -58,7 +58,7 @@ jobs:
       - name: Take only echo-outbox.json from the temporary branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/publish_reviews.py fetch-outbox echo-outbox.json
+        run: python3 .github/scripts/publish_reviews.py fetch-outbox echo-outbox.json --optional
       - run: python3 .github/scripts/publish_echo.py selftest
       - name: Publish approved Echo Rus post
         env:

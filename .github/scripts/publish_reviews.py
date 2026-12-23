@@ -26,13 +26,14 @@ PLANET_QUEUE_INTERVALS = dict.fromkeys(PLANET_PUBLICATION_TIMES, PLANET_MIN_GAP_
 PLANET_QUEUE_INTERVALS["ainews"] = 60 * 60
 PLANET_CUTOVER = "2026-12-03"
 PLANET_WORKER_SECONDS = 340 * 60
-TELEGRAM_TIMEOUT_SECONDS = 20
+TELEGRAM_TIMEOUT_SECONDS = 60
+TELEGRAM_RATE_LIMIT_RETRIES = 3
 PLANET_ISSUE = re.compile(r"(?P<rubric>[a-z]+)-(?P<date>\d{4}-\d{2}-\d{2})")
 
 
 PHOTO_UPLOAD_MAX_BYTES = 10 * 1024 * 1024
 PHOTO_DOWNLOAD_TIMEOUT_SECONDS = 30
-PHOTO_UPLOAD_TIMEOUT_SECONDS = 60
+PHOTO_UPLOAD_TIMEOUT_SECONDS = 120
 PHOTO_TYPES = ((b"\xff\xd8\xff", "photo.jpg", "image/jpeg"), (b"\x89PNG\r\n\x1a\n", "photo.png", "image/png"))
 
 
@@ -92,6 +93,46 @@ def multipart_body(params, field, data, boundary):
     return b"".join(chunks)
 
 
+class TelegramUnconfirmed(SystemExit):
+    """Telegram gave no usable answer: the message may or may not be in the channel."""
+
+
+class TelegramRejected(SystemExit):
+    """Telegram answered with an error: the message was not posted."""
+
+
+def telegram_request(method, data, content_type, timeout, token):
+    """One Bot API call. Raises TelegramUnconfirmed or TelegramRejected; retries only 429."""
+    for attempt in range(TELEGRAM_RATE_LIMIT_RETRIES + 1):
+        request = Request(
+            f"https://api.telegram.org/bot{token}/{method}",
+            data=data,
+            headers={"Content-Type": content_type},
+        )
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                result = json.load(response)
+        except HTTPError as error:
+            try:
+                result = json.load(error)
+            except ValueError:
+                raise TelegramUnconfirmed(f"Telegram {method} returned HTTP {error.code} without details.") from None
+        except (OSError, ValueError):
+            # Timeouts, resets and broken answers: the request may still have been executed.
+            raise TelegramUnconfirmed(f"Telegram {method} did not return a response.") from None
+        if result.get("ok"):
+            return result["result"]
+        retry_after = (result.get("parameters") or {}).get("retry_after")
+        if result.get("error_code") == 429 and retry_after is not None and attempt < TELEGRAM_RATE_LIMIT_RETRIES:
+            # A 429 means the message was not accepted, so waiting and retrying cannot duplicate it.
+            wait = min(int(retry_after) + 1, 120)
+            print(f"Telegram rate limit on {method}; retrying in {wait} s.", flush=True)
+            time.sleep(wait)
+            continue
+        description = str(result.get("description", "Telegram returned an error."))
+        raise TelegramRejected(f"{method}: {description.replace(token, '[redacted]')}")
+
+
 def telegram(method, **params):
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
     if not token:
@@ -99,30 +140,11 @@ def telegram(method, **params):
     photo = params.get("photo") if method == "sendPhoto" else None
     image = download_photo(photo) if isinstance(photo, str) else None
     if image is None:
-        data = json.dumps(params).encode("utf-8")
-        content_type = "application/json"
-        timeout = TELEGRAM_TIMEOUT_SECONDS
-    else:
-        boundary = "robo-" + uuid.uuid4().hex
-        data = multipart_body(params, "photo", image, boundary)
-        content_type = f"multipart/form-data; boundary={boundary}"
-        timeout = PHOTO_UPLOAD_TIMEOUT_SECONDS
-    request = Request(
-        f"https://api.telegram.org/bot{token}/{method}",
-        data=data,
-        headers={"Content-Type": content_type},
-    )
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            result = json.load(response)
-    except HTTPError as error:
-        result = json.load(error)
-    except (URLError, TimeoutError):
-        raise SystemExit(f"Telegram {method} did not return a response.") from None
-    if not result.get("ok"):
-        description = str(result.get("description", "Telegram returned an error."))
-        raise SystemExit(f"{method}: {description.replace(token, '[redacted]')}")
-    return result["result"]
+        return telegram_request(method, json.dumps(params).encode("utf-8"), "application/json",
+                                TELEGRAM_TIMEOUT_SECONDS, token)
+    boundary = "robo-" + uuid.uuid4().hex
+    return telegram_request(method, multipart_body(params, "photo", image, boundary),
+                            f"multipart/form-data; boundary={boundary}", PHOTO_UPLOAD_TIMEOUT_SECONDS, token)
 
 def messages(text):
     while len(text.encode("utf-16-le")) // 2 > 4096:
@@ -237,69 +259,124 @@ def fetch_outbox(name, optional=False):
     print(f"Loaded {name} from {sha[:12]}.")
 
 
-def save_receipt(path, state, sha=None):
-    encoded = base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii")
-    payload = {"branch": "main", "message": "Record editorial delivery status", "content": encoded}
-    if sha is not None:
-        payload["sha"] = sha
-    return github("PUT", path, payload)["content"]["sha"]
+FINAL_STATUSES = {"published", "partial", "unconfirmed", "failed"}
+
+
+def save_receipt(path, state, sha=None, message="Record editorial delivery status"):
+    """Write a receipt to main, retrying transient GitHub errors with a fresh file SHA."""
+    for attempt in range(4):
+        payload = {"branch": "main", "message": message,
+                   "content": base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii")}
+        if sha is not None:
+            payload["sha"] = sha
+        try:
+            return github("PUT", path, payload)["content"]["sha"]
+        except SystemExit as error:
+            if attempt == 3:
+                raise
+            print(f"Receipt write failed ({error}); retrying.", flush=True)
+            time.sleep(3 * (attempt + 1))
+            current = github("GET", f"{path}?ref=main", allow_missing=True)
+            sha = current["sha"] if current is not None else None
+
+
+def final_status(items):
+    statuses = {item["status"] for item in items}
+    if statuses == {"published"}:
+        return "published"
+    if len(statuses) == 1:
+        return statuses.pop()
+    return "partial"
+
+
+def send_operations(operations, state, write, send):
+    """Send every message once; an unanswered or rejected message never stops the rest.
+
+    unconfirmed = no answer from Telegram, the post may be in the channel: never resend automatically.
+    failed = Telegram refused it, nothing was posted.
+    """
+    for index, (method, params) in enumerate(operations, 1):
+        try:
+            result = send(index, method, params)
+        except TelegramUnconfirmed as error:
+            item = {"index": index, "status": "unconfirmed", "error": str(error)}
+        except TelegramRejected as error:
+            item = {"index": index, "status": "failed", "error": str(error)}
+        else:
+            state["message_ids"].append(result["message_id"])
+            item = {"index": index, "status": "published", "message_id": result["message_id"]}
+        print(f"Message {index}/{len(operations)}: {item['status']}"
+              + (f" ({item['message_id']})" if "message_id" in item else f" - {item['error']}"), flush=True)
+        state["items"].append(item)
+        write(state)
+    state["status"] = final_status(state["items"])
+    write(state)
+
+
+def deliver_outbox(*, channel, label, receipts, branch_pattern, input_path, plan, verify,
+                   send=None, prepare=None):
+    """Shared one-shot delivery of an approved outbox branch with a receipt in main."""
+    branch = os.environ["OUTBOX_BRANCH"]
+    match = re.fullmatch(branch_pattern, branch)
+    if not match:
+        raise SystemExit(f"Unexpected {label} outbox branch.")
+    if not input_path.exists():
+        print(f"The temporary branch has no {input_path}.")
+        return
+    if not input_path.is_file() or input_path.is_symlink():
+        raise SystemExit(f"Expected a regular {input_path} file.")
+    operations = plan(json.loads(input_path.read_text(encoding="utf-8")))
+    commit = os.environ["OUTBOX_SHA"]
+    if not operations:
+        verify()
+        delete_outbox(branch, commit)
+        return
+    path = f"contents/.github/{receipts}/{match.group(1)}.json"
+    existing = github("GET", f"{path}?ref=main", allow_missing=True)
+    if existing is not None:
+        status = json.loads(base64.b64decode(existing["content"])).get("status")
+        if status in FINAL_STATUSES:
+            print(f"Already handled with status {status}; not sending again.")
+            delete_outbox(branch, commit)
+            return
+        raise SystemExit("A previous run stopped while sending; check its receipt and log before retrying.")
+    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
+    if head is None or head["object"]["sha"] != commit:
+        raise SystemExit("Temporary branch changed before delivery.")
+    verify()
+    extra = prepare(operations) if prepare else None
+    if send is None:
+        send = lambda index, method, params: telegram(method, chat_id=channel, **params)
+    elif prepare:
+        send = (lambda inner: lambda index, method, params: inner(index, method, params, extra))(send)
+    message = f"Record {label} delivery status"
+    state = {"status": "sending", "count": len(operations), "message_ids": [], "items": [],
+             "run_id": os.environ["GITHUB_RUN_ID"]}
+    receipt = {"sha": save_receipt(path, state, message=message)}
+
+    def write(current):
+        receipt["sha"] = save_receipt(path, current, receipt["sha"], message)
+
+    send_operations(operations, state, write, send)
+    delete_outbox(branch, commit)
+    if state["status"] != "published":
+        raise SystemExit(f"Delivery finished as {state['status']}; see the receipt for each message.")
 
 
 def publish_editorial():
-    branch = os.environ["OUTBOX_BRANCH"]
-    match = re.fullmatch(r"editorial-outbox-(\d{4}-\d{2}-\d{2})", branch)
-    if match is None:
-        raise SystemExit("Unexpected editorial branch name.")
-    if not EDITORIAL_INPUT.exists():
-        print("The temporary branch has no editorial input.")
-        return
-    if EDITORIAL_INPUT.is_symlink():
-        raise SystemExit("The editorial input must be a regular file.")
+    def plan(posts):
+        if not isinstance(posts, list) or any(
+            not isinstance(post, str) or not post.strip() or units(post) > 4096 for post in posts
+        ):
+            raise SystemExit("Expected a JSON array of non-empty posts up to 4096 UTF-16 units.")
+        posts = [post.strip() for post in posts]
+        if len(posts) != len(set(posts)):
+            raise SystemExit("The editorial input contains duplicate posts.")
+        return [("sendMessage", {"text": post}) for post in posts]
 
-    posts = json.loads(EDITORIAL_INPUT.read_text(encoding="utf-8"))
-    if not isinstance(posts, list) or any(
-        not isinstance(post, str) or not post.strip() or len(post.encode("utf-16-le")) // 2 > 4096
-        for post in posts
-    ):
-        raise SystemExit("Expected a JSON array of non-empty posts up to 4096 UTF-16 units.")
-    posts = [post.strip() for post in posts]
-    if len(posts) != len(set(posts)):
-        raise SystemExit("The editorial input contains duplicate posts.")
-
-    commit = os.environ["OUTBOX_SHA"]
-    if not posts:
-        check_permissions(EDITORIAL_CHANNEL)
-        delete_outbox(branch, commit)
-        return
-
-    path = f"contents/.github/editorial-receipts/{match.group(1)}.json"
-    existing = github("GET", f"{path}?ref=main", allow_missing=True)
-    if existing is not None:
-        state = json.loads(base64.b64decode(existing["content"]))
-        if state.get("status") == "published":
-            delete_outbox(branch, commit)
-            return
-        raise SystemExit("A previous delivery was started. Check its log before sending again.")
-
-    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
-    if head is None or head["object"]["sha"] != commit:
-        raise SystemExit("The temporary branch no longer points at this input.")
-
-    state = {
-        "status": "sending",
-        "count": len(posts),
-        "message_ids": [],
-        "run_id": os.environ["GITHUB_RUN_ID"],
-    }
-    receipt_sha = save_receipt(path, state)
-    for post in posts:
-        result = telegram("sendMessage", chat_id=EDITORIAL_CHANNEL, text=post)
-        state["message_ids"].append(result["message_id"])
-        print(f"Published Telegram message {result['message_id']} to {EDITORIAL_CHANNEL}.", flush=True)
-
-    state["status"] = "published"
-    save_receipt(path, state, receipt_sha)
-    delete_outbox(branch, commit)
+    deliver_outbox(channel=EDITORIAL_CHANNEL, label="editorial", receipts="editorial-receipts",
+                   branch_pattern=r"editorial-outbox-(\d{4}-\d{2}-\d{2})", input_path=EDITORIAL_INPUT,
+                   plan=plan, verify=lambda: check_permissions(EDITORIAL_CHANNEL))
 
 
 def planet_post_html(post):
@@ -393,52 +470,10 @@ def read_planet_posts(raw_posts):
 
 
 def publish_planet_outbox():
-    branch = os.environ["OUTBOX_BRANCH"]
-    match = re.fullmatch(r"planet-outbox-([a-z][a-z0-9-]*)-(\d{4}-\d{2}-\d{2})", branch)
-    if match is None:
-        raise SystemExit("Unexpected planet branch name.")
-    if not PLANET_INPUT.exists():
-        print("The temporary branch has no planet input.")
-        return
-    if PLANET_INPUT.is_symlink():
-        raise SystemExit("The planet input must be a regular file.")
-
-    posts = read_planet_posts(PLANET_INPUT.read_text(encoding="utf-8"))
-    commit = os.environ["OUTBOX_SHA"]
-    if not posts:
-        check_permissions(PLANET_CHANNEL)
-        delete_outbox(branch, commit)
-        return
-
-    path = f"contents/.github/planet-receipts/{match.group(1)}-{match.group(2)}.json"
-    existing = github("GET", f"{path}?ref=main", allow_missing=True)
-    if existing is not None:
-        state = json.loads(base64.b64decode(existing["content"]))
-        if state.get("status") == "published":
-            delete_outbox(branch, commit)
-            return
-        raise SystemExit("A previous delivery was started. Check its log before sending again.")
-
-    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
-    if head is None or head["object"]["sha"] != commit:
-        raise SystemExit("The temporary branch no longer points at this input.")
-
-    state = {
-        "status": "sending",
-        "count": len(posts),
-        "message_ids": [],
-        "run_id": os.environ["GITHUB_RUN_ID"],
-    }
-    receipt_sha = save_receipt(path, state)
-    for method, params in posts:
-        result = telegram(method, chat_id=PLANET_CHANNEL, **params)
-        state["message_ids"].append(result["message_id"])
-        print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
-        receipt_sha = save_receipt(path, state, receipt_sha)
-
-    state["status"] = "published"
-    save_receipt(path, state, receipt_sha)
-    delete_outbox(branch, commit)
+    deliver_outbox(channel=PLANET_CHANNEL, label="planet", receipts="planet-receipts",
+                   branch_pattern=r"planet-outbox-([a-z][a-z0-9-]*-\d{4}-\d{2}-\d{2})", input_path=PLANET_INPUT,
+                   plan=lambda posts: read_planet_posts(json.dumps(posts)),
+                   verify=lambda: check_permissions(PLANET_CHANNEL))
 
 
 def planet_queue_receipts():
@@ -518,7 +553,7 @@ def next_planet_post():
             continue
 
         state = receipts.get(issue, {})
-        if state.get("status") == "published":
+        if state.get("status") in FINAL_STATUSES:
             delete_outbox(branch, state.get("outbox_commit", commit))
             continue
         if state and state.get("status") != "queued":
@@ -533,7 +568,7 @@ def next_planet_post():
         if not posts:
             delete_outbox(branch, commit)
             continue
-        if len(state.get("message_ids", [])) >= len(posts):
+        if len(planet_items(state)) >= len(posts):
             print(f"Unexpected delivery receipt for {branch}.", flush=True)
             continue
 
@@ -566,6 +601,14 @@ def next_planet_post():
     return time.time()
 
 
+def planet_items(state):
+    """Per-message results; older receipts only list the IDs of published messages."""
+    if "items" in state:
+        return list(state["items"])
+    return [{"index": i, "status": "published", "message_id": m}
+            for i, m in enumerate(state.get("message_ids", []), 1)]
+
+
 def send_queued_planet_post(branch, rubric, commit, issue, state, posts):
     head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
     if head is None or head["object"]["sha"] != commit:
@@ -579,30 +622,47 @@ def send_queued_planet_post(branch, rubric, commit, issue, state, posts):
         return
 
     message_ids = state.get("message_ids", [])
+    items = planet_items(state)
     attempted_at = time.time()
     interval = PLANET_QUEUE_INTERVALS[rubric]
     state = {
         "status": "sending",
         "count": len(posts),
         "message_ids": message_ids,
+        "items": items,
         "outbox_commit": commit,
         "run_id": os.environ["GITHUB_RUN_ID"],
         "attempted_at": attempted_at,
         "last_post_at": state.get("last_post_at", 0),
         "next_post_at": attempted_at + interval,
     }
-    receipt_sha = save_receipt(path, state, receipt_sha)
-    method, params = posts[len(message_ids)]
-    result = telegram(method, chat_id=PLANET_CHANNEL, **params)
-    message_ids.append(result["message_id"])
-    print(f"Published Telegram message {result['message_id']} to {PLANET_CHANNEL}.", flush=True)
+    receipt_sha = save_receipt(path, state, receipt_sha, "Record planet delivery status")
+    index = len(items) + 1
+    method, params = posts[index - 1]
+    try:
+        result = telegram(method, chat_id=PLANET_CHANNEL, **params)
+    except TelegramUnconfirmed as error:
+        item = {"index": index, "status": "unconfirmed", "error": str(error)}
+    except TelegramRejected as error:
+        item = {"index": index, "status": "failed", "error": str(error)}
+    else:
+        message_ids.append(result["message_id"])
+        item = {"index": index, "status": "published", "message_id": result["message_id"]}
+    items.append(item)
+    print(f"Planet {issue} message {index}/{len(posts)}: {item['status']}"
+          + (f" ({item['message_id']})" if "message_id" in item else f" - {item['error']}"), flush=True)
 
-    finished = len(message_ids) == len(posts)
+    finished = len(items) == len(posts)
     sent_at = time.time()
-    state["status"] = "published" if finished else "queued"
-    state["last_post_at"] = sent_at
-    state["next_post_at"] = sent_at + interval
-    save_receipt(path, state, receipt_sha)
+    state["status"] = final_status(items) if finished else "queued"
+    if item["status"] == "failed":
+        # Nothing reached the channel, so the shared interval does not restart.
+        state["next_post_at"] = sent_at
+    else:
+        # A post without an answer may still be in the channel: keep the interval after it.
+        state["last_post_at"] = sent_at
+        state["next_post_at"] = sent_at + interval
+    save_receipt(path, state, receipt_sha, "Record planet delivery status")
     if finished:
         delete_outbox(branch, commit)
 

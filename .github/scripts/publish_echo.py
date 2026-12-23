@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from publish_reviews import telegram, check_permissions, github, delete_outbox, plan_post
+from publish_reviews import PHOTO_UPLOAD_TIMEOUT_SECONDS, TelegramRejected, TelegramUnconfirmed, telegram, check_permissions, github, delete_outbox, plan_post, deliver_outbox
 
 CHANNEL = "@ekho_rusi"
 INPUT = Path("echo-outbox.json")
@@ -102,15 +102,18 @@ def send_photo_file(params, image):
         headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
     )
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=PHOTO_UPLOAD_TIMEOUT_SECONDS) as response:
             result = json.load(response)
     except HTTPError as error:
-        result = json.load(error)
-    except (URLError, TimeoutError):
-        raise SystemExit("Telegram sendPhoto did not return a response; check delivery before retrying.") from None
+        try:
+            result = json.load(error)
+        except ValueError:
+            raise TelegramUnconfirmed(f"Telegram sendPhoto returned HTTP {error.code} without details.") from None
+    except (OSError, ValueError):
+        raise TelegramUnconfirmed("Telegram sendPhoto did not return a response.") from None
     if not result.get("ok"):
         description = str(result.get("description", "Telegram returned an error."))
-        raise SystemExit("sendPhoto: " + description.replace(token, "[redacted]"))
+        raise TelegramRejected("sendPhoto: " + description.replace(token, "[redacted]"))
     return result["result"]
 
 
@@ -122,7 +125,9 @@ def prepare_images(operations):
         try:
             images[index] = download_photo(params["photo"])
         except Exception as error:
-            raise SystemExit(f"Photo {index} preflight failed: {type(error).__name__}: {error}") from None
+            # Telegram will try the URL itself; a bad image must not stop the batch.
+            print(f"Photo {index} preflight failed ({type(error).__name__}: {error}); sending by URL.", flush=True)
+            continue
         print(f"Photo {index} downloaded and normalized ({len(images[index])} bytes).", flush=True)
     return images
 
@@ -136,50 +141,18 @@ def plan(data):
     return [op for p in posts for op in plan_post(p, allow_split=False)]
 
 
-def save_receipt(path, state, sha=None):
-    payload = {
-        "branch": "main",
-        "message": "Record Echo Rus delivery status",
-        "content": base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii"),
-    }
-    if sha is not None:
-        payload["sha"] = sha
-    return github("PUT", path, payload)["content"]["sha"]
 
 
 def publish():
-    branch = os.environ["OUTBOX_BRANCH"]
-    match = BRANCH.fullmatch(branch)
-    if not match:
-        raise SystemExit("Unexpected Echo Rus outbox branch.")
-    if not INPUT.is_file() or INPUT.is_symlink():
-        raise SystemExit("Expected a regular echo-outbox.json file.")
-    operations = plan(json.loads(INPUT.read_text(encoding="utf-8")))
-    commit = os.environ["OUTBOX_SHA"]
-    path = f"contents/.github/echo-receipts/{match.group(1)}.json"
-    existing = github("GET", f"{path}?ref=main", allow_missing=True)
-    if existing is not None:
-        state = json.loads(base64.b64decode(existing["content"]))
-        if state.get("status") == "published":
-            delete_outbox(branch, commit)
-            return
-        raise SystemExit("Previous delivery started; inspect receipt and logs before retrying.")
-    head = github("GET", f"git/ref/heads/{branch}", allow_missing=True)
-    if head is None or head["object"]["sha"] != commit:
-        raise SystemExit("Temporary branch changed before delivery.")
-    check_permissions(CHANNEL)
-    images = prepare_images(operations)
-    state = {"status": "sending", "count": len(operations), "message_ids": [], "run_id": os.environ["GITHUB_RUN_ID"]}
-    sha = save_receipt(path, state)
-    for index, (method, params) in enumerate(operations, 1):
-        result = (send_photo_file(params, images[index]) if method == "sendPhoto"
-                  else telegram(method, chat_id=CHANNEL, **params))
-        state["message_ids"].append(result["message_id"])
-        print(f"Published Telegram message {result['message_id']} to {CHANNEL}.", flush=True)
-        sha = save_receipt(path, state, sha)
-    state["status"] = "published"
-    save_receipt(path, state, sha)
-    delete_outbox(branch, commit)
+    deliver_outbox(
+        channel=CHANNEL, label="Echo Rus", receipts="echo-receipts",
+        branch_pattern=BRANCH.pattern, input_path=INPUT, plan=plan,
+        verify=lambda: check_permissions(CHANNEL),
+        prepare=prepare_images,
+        send=lambda index, method, params, images: (
+            send_photo_file(params, images[index]) if images.get(index)
+            else telegram(method, chat_id=CHANNEL, **params)),
+    )
 
 
 def selftest():
