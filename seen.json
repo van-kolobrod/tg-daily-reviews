@@ -2257,7 +2257,8 @@
 "https://t.me/turboproject/5892",
 "https://t.me/turboproject/5893",
 "https://t.me/turboproject/5894",
-"https://t.me/turboproject/5895"
+"https://t.me/turboproject/5895",
+"https://t.me/turboproject/5896"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2281,7 +2282,8 @@
 "https://t.me/data_secrets/10598",
 "https://t.me/data_secrets/10599",
 "https://t.me/data_secrets/10600",
-"https://t.me/data_secrets/10601"
+"https://t.me/data_secrets/10601",
+"https://t.me/data_secrets/10602"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2438,7 +2440,8 @@
 "https://github.com/facebookresearch/hace",
 "https://github.com/facebookresearch/recorded-output-agreement-replay",
 "https://github.com/facebookresearch/watermark-cohort-count-replay",
-"https://github.com/facebookresearch/LocomotionDatabase"
+"https://github.com/facebookresearch/LocomotionDatabase",
+"https://github.com/facebookresearch/cowtracker2"
 ],
 "GitHub deepseek-ai": [
 "https://github.com/deepseek-ai/chat-demo",
@@ -4220,7 +4223,8 @@
 "https://3dtoday.ru/blogs/dattebaeshka/modelirovat-ne-umeyu-a-drakona-sdelala",
 "https://3dtoday.ru/blogs/wander2000/rfidspoolman-besplatnoe-android-prilozenie-dlya-prosivki-nfc-metok-na-katuseki-i-sinxronizacii-so-spoolman",
 "https://3dtoday.ru/blogs/makhonya/vot-zasada-s-esp32-b-uln2003",
-"https://3dtoday.ru/blogs/news3dtoday/kompaniya-askon-anonsirovala-ii-assistenta-dlya-kompas-3d"
+"https://3dtoday.ru/blogs/news3dtoday/kompaniya-askon-anonsirovala-ii-assistenta-dlya-kompas-3d",
+"https://3dtoday.ru/we-print/podstavka-dlya-ukrasenii-rubinovyi-braslet"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4291,7 +4295,8 @@
 "https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/",
 "https://newatlas.com/camping-trailers/cedar-ridge-altair-large-squaredrop/",
 "https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/",
-"https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/"
+"https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/",
+"https://newatlas.com/consumer-tech/blu-ray-desktop-hub-zyren/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4346,7 +4351,8 @@
 "https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/",
 "https://hackaday.com/2026/12/22/a-singing-fruit-fly/",
 "https://hackaday.com/2026/12/22/chemical-identification-by-atr-ftir/",
-"https://hackaday.com/2026/12/22/writing-to-minidiscs-from-your-browser-in-2026/"
+"https://hackaday.com/2026/12/22/writing-to-minidiscs-from-your-browser-in-2026/",
+"https://hackaday.com/2026/12/23/crashing-the-bird-feeder-party/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -6576,7 +6582,13 @@
 "https://technode.com/2025/05/13/china-drafts-rules-to-govern-hidden-door-handles-following-xiaomi-ev-crash/",
 "https://technode.com/2025/05/13/the-fun-continues-after-dark-at-beyond-expo-2025-your-ultimate-party-guide/",
 "https://technode.com/2025/05/12/alibaba-chairman-points-to-ai-as-core-growth-engine-for-e-commerce-and-cloud-businesses/",
-"https://technode.com/2025/05/12/x-square-robot-raises-several-hundred-million-yuan-in-series-a-funding-led-by-meituan/"
+"https://technode.com/2025/05/12/x-square-robot-raises-several-hundred-million-yuan-in-series-a-funding-led-by-meituan/",
+"https://technode.com/2026/12/23/hisense-and-tcl-bet-on-rival-mini-led-technologies-ahead-of-ces-2027/",
+"https://technode.com/2026/12/23/dji-captures-73-of-global-handheld-smart-camera-market-idc-says/",
+"https://technode.com/2026/12/23/bytedances-doubao-takes-control-of-in-car-features-in-aivas-36000-electric-suv/",
+"https://technode.com/2026/12/23/kimi-k3-2-flash-matches-moonshots-flagship-model-and-beats-deepseek-in-ai-benchmark/",
+"https://technode.com/2026/12/23/tencent-launches-hy-world-3-to-turn-images-into-editable-3d-worlds/",
+"https://technode.com/2026/12/23/jd-com-confirms-investment-in-dreame-reportedly-worth-285-million/"
 ],
 "SCMP Tech": [
 "https://www.scmp.com/tech/tech-trends/article/3379002/china-needs-legal-framework-robots-embodied-ai-party-journal-says",
@@ -6635,7 +6647,8 @@
 "https://www.scmp.com/news/world/united-states-canada/article/3379046/sp-downgrades-nvidia-credit-rating-over-jensen-huang-scandal",
 "https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
 "https://www.scmp.com/economy/china-economy/article/3379088/beijing-encourages-private-firms-spearhead-major-tech-breakthrough-projects",
-"https://www.scmp.com/business/china-business/article/3379086/tariff-thaw-electric-suvs-spearhead-geelys-foray-canada-amid-chinas-go-global-push"
+"https://www.scmp.com/business/china-business/article/3379086/tariff-thaw-electric-suvs-spearhead-geelys-foray-canada-amid-chinas-go-global-push",
+"https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -6687,7 +6700,57 @@
 "https://news.cgtn.com/news/2026-12-19/China-launches-new-remote-sensing-satellite-1T0c5Vm7S4E/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2026-12-21/China-s-first-lithium-battery-transport-train-leaves-for-Germany-1T3O4PZ5eQE/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2026-12-14/Four-new-fungal-species-discovered-in-Wuyishan-National-Park-1SRzPphZBWo/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
-"https://news.cgtn.com/news/2026-12-16/China-calls-for-strengthening-global-energy-cooperation-at-G20-summit-1SUQThvpY9q/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
+"https://news.cgtn.com/news/2026-12-16/China-calls-for-strengthening-global-energy-cooperation-at-G20-summit-1SUQThvpY9q/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/-Unnecessary-and-ill-advised-US-allies-push-back-on-chip-controls-1T6rj6lbiTK/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-16/China-s-homegrown-C919-to-begin-regular-flights-between-Shanghai-Macao-1SVdi3SwWS4/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/How-APEC-host-city-Shenzhen-uses-AI-to-protect-birds-1SRnQTZMOeA/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-13/Technology-for-a-shared-future-Communication-building-and-mobility-1SPPENvpbX2/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-15/South-Korea-launches-free-homegrown-AI-services-1ST30dopSHC/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/Built-to-weather-the-storm-China-s-drone-can-resupply-disaster-zones-1SRSagoHB7i/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-16/How-does-China-deal-with-green-energy-fluctuations--1SVkiPTrVM4/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-21/Biodiversity-conservation-in-action-1T36nPexuGA/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-21/China-launches-new-internet-satellites-1T3afc59QJ2/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-12/-Home-across-the-strait-A-Quest-for-Shared-Heritage-1SO7VLcYv7i/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/Reaching-for-the-Stars-1T6r6aJoMuI/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/A-Pakistani-astronaut-s-historic-journey-to-China-s-space-station-1T6tFVdpBRK/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-18/China-s-reusable-rocket-test-craft-lands-within-2-meters-of-target-1SYF1JDfboI/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-12/Experience-unmanned-systems-in-Zhuhai-1SOpuTnDqak/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/Astronauts-to-conduct-spacewalks-to-fix-broken-AC-unit-of-ISS-1T6uYeyg9oI/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://newsus.cgtn.com/news/2026-12-16/China-s-clean-energy-and-AI-push-takes-center-stage-at-G20-1SUuKCcERWw/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-16/How-China-s-G20-proposals-address-the-energy-access-gap-1SVmX7Ll2Ew/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-22/Microsoft-CEO-warns-AI-is-lowering-barriers-to-cyberattacks-1T5fQ9znQ6A/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-20/Smart-drones-on-patrol-to-keep-homes-warm-1T1UQGv0S64/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-21/SpaceX-postpones-16th-Starship-flight-test-after-propellant-leak-1T2XWiZFbs4/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-19/What-s-inside-a-city-s-invisible-power-plant--1T022RoEmIw/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-19/Missed-the-last-high-speed-train-You-can-charter-one-in-China-1SZUKvIMCze/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/Technology-priorities-under-the-2026-US-G20-presidency-1SRBJBTDplK/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/China-sends-31st-group-of-low-orbit-internet-satellites-into-space-1SS0AMhdFwQ/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-15/Beyond-the-hardware-The-people-at-Airshow-China-2026-1SQ9G6BhOLe/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-15/China-UNCTAD-release-reports-on-G20-trade-and-investment-policymaking-1SSXSMo4HoA/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-15/How-a-Pakistani-astronaut-became-part-of-the-Shenzhou-24-crew-1SRvG4IddOo/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-20/Coming-soon-The-purest-pursuit-CGTN-s-new-documentary-on-mathematics-1T1Tau5Nc08/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/Shanghai-to-offer-AI-startups-monthly-token-subsidies-1T6GcqSVOso/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-12/Inside-final-preparations-for-Pakistani-astronaut-s-Tiangong-mission-1SP0x4xxQje/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://newsus.cgtn.com/news/2026-12-17/G20-highlights-in-20-seconds-1SWfuBuewgg/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-18/Chinese-space-firm-completes-VTVL-test-of-Pallas-1-verification-rocket-1SYzrYgb5ao/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://newsaf.cgtn.com/news/2026-12-17/Watch-Sasa-Africa-Is-AI-making-us-smarter-or-lazier--1SWQjPhE39m/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-21/OpenAI-halts-experiment-after-AI-agents-pursue-own-goals-1T3iDDyslZ6/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/Tech-Review-2026-China-s-breakthroughs-in-basic-science-1T6nuopvwli/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-18/Bot-identity-China-rolls-out-official-IDs-for-robots-1SYO9oSxnu8/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/Open-Source-AI-Making-Innovation-More-Accessible-to-All-1SRFLCWok9y/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-16/First-Wi-Fi-equipped-C919-delivered-to-China-Eastern-Airlines-1SVc2bkERt6/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-12/High-tech-and-AI-feature-in-counter-UAS-demo-in-Zhuhai-1SOJ3arp5sY/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/China-s-Deep-Sea-Warrior-submersible-completes-1-000-dives-1SSbxb5IMBW/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/Tesla-sued-over-fatal-2025-crash-tied-to-driver-assistance-technology-1T6xUUHEKDC/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-16/How-AI-and-robotics-are-speeding-up-crop-breeding-in-China-1SVrPzsFXsQ/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/A-331-0-vote-Why-US-chip-curbs-could-backfire-1T6srKwv2Vy/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/China-s-radar-satellites-achieve-breakthrough-in-daily-monitoring-1T6DjqJ7rC8/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-18/China-s-deep-sea-expeditions-get-a-boost-with-first-ever-science-port-1SYSb6xsFBS/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-21/Achievements-made-by-China-s-homegrown-aircraft-C919-in-2027-1T3inOdKvrq/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-19/OpenAI-says-its-researchers-often-unaware-of-AI-tools-decisions-1SZM6c2NM6Q/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-23/SpaceX-achieves-first-full-Starship-system-recovery-in-one-flight-1T6wAz4Jk9a/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-12/China-s-offshore-wind-triumph-sets-the-bar-for-G20-1SORTcQbHMc/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-14/A-tiny-umbrella-inside-a-vein-The-science-of-precision-deployment-1SRWL6O2ynm/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
 ],
 "Robohub": [
 "https://robohub.org/human-stories-behind-the-robot-the-human-doubt-behind-intelligent-robots/",
@@ -6765,7 +6828,8 @@
 "https://robohub.org/wristband-enables-wearers-to-control-a-robotic-hand-with-their-own-movements/",
 "https://robohub.org/robocup2026-social-media-round-up/",
 "https://robohub.org/robocup2026-humanoid-league-knockout-stages/",
-"https://robohub.org/robots-in-society-business-and-culture-december-2026/"
+"https://robohub.org/robots-in-society-business-and-culture-december-2026/",
+"https://robohub.org/happy-holidays-robot-videos/"
 ],
 "TechXplore Robotics": [
 "https://techxplore.com/news/2026-12-ultrafast-kinodynamic-opportunities-robotics.html",
