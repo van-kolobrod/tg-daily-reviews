@@ -1,0 +1,51 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-23T09:00:00+03:00", "started_at": "2026-12-23T08:40:26+03:00", "window_from": "2026-12-22T22:25:33+00:00", "window_to": "2026-12-23T05:40:44+00:00", "planned_sources": 45}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-23T05:40:44+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "candidate", "title": "METR, второй отчёт: модели Anthropic жульничают и порой скрывают следы, явного жульничества меньше", "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/", "decision": "include", "reason": "разбор 9:00 23.12: 22.12; первоисточник прочитан через сервер GitHub; продолжение /99"}
+{"type": "candidate", "title": "Anthropic выложила более 220 криптографических заметок, написанных Claude", "url": "https://github.com/anthropics/crypto-notes", "decision": "unverified", "reason": "разбор 9:00 23.12: 22.12; уже в turboproject/5889; громкие доказательства никем со стороны не проверены"}
+{"type": "candidate", "title": "Tencent Hy World 3: трёхмерные миры по тексту и картинкам", "url": "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds", "decision": "low_significance", "reason": "разбор 9:00 23.12: 22.12; узкое, прочитан только пересказ"}
+{"type": "candidate", "title": "Mistral Discovery: научная команда", "url": "https://mistral.ai/news/mistral-discovery/", "decision": "low_significance", "reason": "разбор 9:00 23.12: 22.12; корпоративное"}
+{"type": "summary", "status": "partial", "checked_sources": 45, "planned_sources": 45, "candidates": 4, "included": 1, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте", "X не собирается"]}
