@@ -5,32 +5,32 @@
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 130957918348199,
+    "tokens": 130957923430535,
     "share": 51.0
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 39490423944636,
+    "tokens": 39490429676883,
     "share": 15.4
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 11484542627932,
+    "tokens": 11484542843389,
     "share": 4.5
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 8095812795728,
+    "tokens": 8095814090745,
     "share": 3.1
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 8022645919372,
+    "tokens": 8022645920922,
     "share": 3.1
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 7727535426759,
+    "tokens": 7727535673946,
     "share": 3.0
    },
    {
@@ -40,7 +40,7 @@
    },
    {
     "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 5585583976734,
+    "tokens": 5585584181125,
     "share": 2.2
    },
    {

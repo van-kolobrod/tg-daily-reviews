@@ -2248,7 +2248,12 @@
 "https://t.me/turboproject/5883",
 "https://t.me/turboproject/5884",
 "https://t.me/turboproject/5885",
-"https://t.me/turboproject/5886"
+"https://t.me/turboproject/5886",
+"https://t.me/turboproject/5887",
+"https://t.me/turboproject/5888",
+"https://t.me/turboproject/5889",
+"https://t.me/turboproject/5890",
+"https://t.me/turboproject/5891"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3309,7 +3314,8 @@
 "https://openrouter.ai/particle-ai/particle-1:free",
 "https://openrouter.ai/anthropic/claude-opus-5.6:batch",
 "https://openrouter.ai/anthropic/claude-sonnet-5.6:batch",
-"https://openrouter.ai/scaledown/toolcall-fast"
+"https://openrouter.ai/scaledown/toolcall-fast",
+"https://openrouter.ai/google/gemini-nano-banana-3:batch"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -3357,7 +3363,8 @@
 "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
 "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
 "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
-"https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
+"https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
+"https://simonwillison.net/2026/Dec/22/opentelemetry-traces/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -3732,7 +3739,10 @@
 "https://insidebci.com/news/2026-03-01-living-neurons-learn-doom-in-a-week-signaling-new-era/",
 "https://insidebci.com/news/2026-03-01-neuroxess-completes-human-trials-as-china-accelerates-bci-race/",
 "https://insidebci.com/research/2026-03-01-personalized-brain-decoders-track-chronic-pain-without-patient-input/",
-"https://insidebci.com/news/2026-03-01-nicolelis-study-in-china-shows-brain-reorganization-restores-movement/"
+"https://insidebci.com/news/2026-03-01-nicolelis-study-in-china-shows-brain-reorganization-restores-movement/",
+"https://insidebci.com/policy/2026-12-23-merics-zhonghua-brain-machine-guide-infrared-military-civil-fusion-wuhan/",
+"https://insidebci.com/news/2026-12-23-science-breakthrough-of-the-year-2026-runner-up-brain-computer-interfaces/",
+"https://insidebci.com/news/2026-12-23-zhiran-medical-bciflex-leap-wireless-brain-implant-trial-tiantan-tetraplegia/"
 ],
 "Paradromics": [
 "https://paradromics.com/insights/paradromics-siemens-healthineers-standardizing-bci-imaging/",
@@ -4270,7 +4280,9 @@
 "https://newatlas.com/materials/microwave-plasma-cement-production-process/",
 "https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/",
 "https://newatlas.com/automotive/monarch-defender-100/",
-"https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/"
+"https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/",
+"https://newatlas.com/camping-trailers/cedar-ridge-altair-large-squaredrop/",
+"https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4305,7 +4317,9 @@
 "https://www.cnx-software.com/2026/12/11/the-21-5-inch-hmi-all-in-one-touch-display-is-made-for-the-raspberry-pi-sbcs-and-compute-modules/",
 "https://www.cnx-software.com/2026/12/10/jetway-f35-twl3-a-3-5-inch-intel-n150-sbc-for-industrial-control-factory-automation-and-digital-signage/",
 "https://www.cnx-software.com/2026/12/10/orange-pi-aifly-hi3403v100-ai-vision-sbc-targets-drones-robots-battery-powered-camera-applications/",
-"https://www.cnx-software.com/2026/12/22/system76-meerkat-core-linux-mini-pc-gets-intel-core-3-304-wildcat-lake-processor-dual-2-5gbe-and-wifi-7/"
+"https://www.cnx-software.com/2026/12/22/system76-meerkat-core-linux-mini-pc-gets-intel-core-3-304-wildcat-lake-processor-dual-2-5gbe-and-wifi-7/",
+"https://www.cnx-software.com/2026/12/23/feathers31d-an-esp32-s31-board-in-adafruit-feather-form-factor/",
+"https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4321,7 +4335,8 @@
 "https://hackaday.com/2026/12/22/tomy-tutor-transfer-a-bitbanged-serial-port-in-tms9995-assembly/",
 "https://hackaday.com/2026/12/22/i-cast-a-very-small-lightning-bolt/",
 "https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/",
-"https://hackaday.com/2026/12/22/a-singing-fruit-fly/"
+"https://hackaday.com/2026/12/22/a-singing-fruit-fly/",
+"https://hackaday.com/2026/12/22/chemical-identification-by-atr-ftir/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4539,7 +4554,11 @@
 "https://pandaily.com/chery-fulwin-t9l-horizon-starry-6p-kkclaw-whole-vehicle-agent-os",
 "https://pandaily.com/tsmc-china-roger-luo-automotive-chip-capacity-n3a-cooperation-2027",
 "https://pandaily.com/evophys-ai-moore-threads-physical-intelligence-compute-stack-mtt-s5000",
-"https://pandaily.com/hutchison-telecom-hong-kong-xiaomi-mimo-v2-6-enterprise-ai"
+"https://pandaily.com/hutchison-telecom-hong-kong-xiaomi-mimo-v2-6-enterprise-ai",
+"https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
+"https://pandaily.com/tencent-design-ardot-upgrade-workbuddy-layered-editing-code-export",
+"https://pandaily.com/huawei-china-telecom-quantumctek-hollow-core-fiber-quantum-optical-co-propagation-trial",
+"https://pandaily.com/apus-reflex-4-decision-model-open-source-10-million-token-context"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -6597,7 +6616,8 @@
 "https://www.scmp.com/tech/policy/article/3379012/how-easing-us-space-export-rules-could-complicate-chinas-commercial-space-ambitions",
 "https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks",
 "https://www.scmp.com/tech/policy/article/3379050/chinas-semiconductor-industry-calls-forceful-countermeasures-against-us-chip-bill",
-"https://www.scmp.com/news/world/united-states-canada/article/3379046/sp-downgrades-nvidia-credit-rating-over-jensen-huang-scandal"
+"https://www.scmp.com/news/world/united-states-canada/article/3379046/sp-downgrades-nvidia-credit-rating-over-jensen-huang-scandal",
+"https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
