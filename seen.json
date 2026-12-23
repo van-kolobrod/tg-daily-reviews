@@ -2253,7 +2253,11 @@
 "https://t.me/turboproject/5888",
 "https://t.me/turboproject/5889",
 "https://t.me/turboproject/5890",
-"https://t.me/turboproject/5891"
+"https://t.me/turboproject/5891",
+"https://t.me/turboproject/5892",
+"https://t.me/turboproject/5893",
+"https://t.me/turboproject/5894",
+"https://t.me/turboproject/5895"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2276,7 +2280,8 @@
 "https://t.me/data_secrets/10597",
 "https://t.me/data_secrets/10598",
 "https://t.me/data_secrets/10599",
-"https://t.me/data_secrets/10600"
+"https://t.me/data_secrets/10600",
+"https://t.me/data_secrets/10601"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2798,7 +2803,8 @@
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
-"https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+"https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+"https://huggingface.co/nvidia/ADEPT"
 ],
 "Hugging Face microsoft": [
 "https://huggingface.co/microsoft/moge-2-vitb-normal",
@@ -4108,7 +4114,8 @@
 "https://3dprintingindustry.com/news/3d-printing-industry-review-of-the-year-february-2026-290548/",
 "https://3dprintingindustry.com/news/swissto12-clears-critical-design-review-for-astrum-spaces-neastar-1-satellite-290571/",
 "https://3dprintingindustry.com/news/ut-austin-chemist-zak-page-wins-2027-norman-hackerman-award-for-multi-wavelength-3d-printing-chemistry-290524/",
-"https://3dprintingindustry.com/news/senator-cotton-urges-doe-to-ban-chinese-made-3d-printers-as-pentagon-am-restrictions-take-effect-290520/"
+"https://3dprintingindustry.com/news/senator-cotton-urges-doe-to-ban-chinese-made-3d-printers-as-pentagon-am-restrictions-take-effect-290520/",
+"https://3dprintingindustry.com/news/parallax-buys-two-velo3d-sapphire-xc-printers-to-build-gas-turbines-for-ai-data-centers-290568/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4212,7 +4219,8 @@
 "https://3dtoday.ru/blogs/uhalo/pecat-maski-iz-dishonored-2",
 "https://3dtoday.ru/blogs/dattebaeshka/modelirovat-ne-umeyu-a-drakona-sdelala",
 "https://3dtoday.ru/blogs/wander2000/rfidspoolman-besplatnoe-android-prilozenie-dlya-prosivki-nfc-metok-na-katuseki-i-sinxronizacii-so-spoolman",
-"https://3dtoday.ru/blogs/makhonya/vot-zasada-s-esp32-b-uln2003"
+"https://3dtoday.ru/blogs/makhonya/vot-zasada-s-esp32-b-uln2003",
+"https://3dtoday.ru/blogs/news3dtoday/kompaniya-askon-anonsirovala-ii-assistenta-dlya-kompas-3d"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4282,7 +4290,8 @@
 "https://newatlas.com/automotive/monarch-defender-100/",
 "https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/",
 "https://newatlas.com/camping-trailers/cedar-ridge-altair-large-squaredrop/",
-"https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/"
+"https://newatlas.com/technology/fish-cell-lasers-medical-breakthrough/",
+"https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4336,7 +4345,8 @@
 "https://hackaday.com/2026/12/22/i-cast-a-very-small-lightning-bolt/",
 "https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/",
 "https://hackaday.com/2026/12/22/a-singing-fruit-fly/",
-"https://hackaday.com/2026/12/22/chemical-identification-by-atr-ftir/"
+"https://hackaday.com/2026/12/22/chemical-identification-by-atr-ftir/",
+"https://hackaday.com/2026/12/22/writing-to-minidiscs-from-your-browser-in-2026/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4532,7 +4542,8 @@
 "https://humanoid.guide/welcome-marvin-pro/",
 "https://humanoid.guide/welcome-artus-dex/",
 "https://humanoid.guide/welcome-navai-wa2/",
-"https://humanoid.guide/archon-robotics-raises-seed-funding-for-humanoid-foundation-model/"
+"https://humanoid.guide/archon-robotics-raises-seed-funding-for-humanoid-foundation-model/",
+"https://humanoid.guide/welcome-i7-pro/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -4558,7 +4569,12 @@
 "https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds",
 "https://pandaily.com/tencent-design-ardot-upgrade-workbuddy-layered-editing-code-export",
 "https://pandaily.com/huawei-china-telecom-quantumctek-hollow-core-fiber-quantum-optical-co-propagation-trial",
-"https://pandaily.com/apus-reflex-4-decision-model-open-source-10-million-token-context"
+"https://pandaily.com/apus-reflex-4-decision-model-open-source-10-million-token-context",
+"https://pandaily.com/nayuta-space-xuanniao-r-reusable-rocket-main-engine-long-duration-test",
+"https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations",
+"https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale",
+"https://pandaily.com/westlake-university-alibaba-damo-ai-parkinson-stem-cell-candidate-alc01-fda-ind",
+"https://pandaily.com/endless-frontier-fx-bio-1215-bioinformatics-model-dp-technology-bohrium-biomaster"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -6617,7 +6633,9 @@
 "https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks",
 "https://www.scmp.com/tech/policy/article/3379050/chinas-semiconductor-industry-calls-forceful-countermeasures-against-us-chip-bill",
 "https://www.scmp.com/news/world/united-states-canada/article/3379046/sp-downgrades-nvidia-credit-rating-over-jensen-huang-scandal",
-"https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china"
+"https://www.scmp.com/business/china-business/article/3378990/agents-take-wheel-robinhoods-ai-retail-trading-leap-draws-contrast-china",
+"https://www.scmp.com/economy/china-economy/article/3379088/beijing-encourages-private-firms-spearhead-major-tech-breakthrough-projects",
+"https://www.scmp.com/business/china-business/article/3379086/tariff-thaw-electric-suvs-spearhead-geelys-foray-canada-amid-chinas-go-global-push"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
