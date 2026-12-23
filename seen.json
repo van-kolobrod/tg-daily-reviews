@@ -1489,7 +1489,8 @@
 "https://openai.com/index/introducing-openai",
 "https://openai.com/index/opening-an-openai-office-in-canada",
 "https://openai.com/index/chatgpt-financial-services-updates",
-"https://openai.com/index/openai-safety-cases-update"
+"https://openai.com/index/openai-safety-cases-update",
+"https://openai.com/index/animating-worlds"
 ],
 "Google AI": [
 "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
@@ -2263,7 +2264,10 @@
 "https://t.me/turboproject/5897",
 "https://t.me/turboproject/5898",
 "https://t.me/turboproject/5900",
-"https://t.me/turboproject/5901"
+"https://t.me/turboproject/5901",
+"https://t.me/turboproject/5902",
+"https://t.me/turboproject/5903",
+"https://t.me/turboproject/5904"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2290,7 +2294,9 @@
 "https://t.me/data_secrets/10601",
 "https://t.me/data_secrets/10602",
 "https://t.me/data_secrets/10603",
-"https://t.me/data_secrets/10604"
+"https://t.me/data_secrets/10604",
+"https://t.me/data_secrets/10607",
+"https://t.me/data_secrets/10608"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2592,7 +2598,8 @@
 "https://github.com/microsoft/ignite26-brk301",
 "https://github.com/microsoft/amplifier-client-web",
 "https://github.com/microsoft/XBOX-Unity-NetRumble",
-"https://github.com/microsoft/hve-scenario-zava-cold-chain"
+"https://github.com/microsoft/hve-scenario-zava-cold-chain",
+"https://github.com/microsoft/reviewing-fast-and-slow-data"
 ],
 "GitHub huggingface": [
 "https://github.com/huggingface/smol-swarm",
@@ -4153,7 +4160,8 @@
 "https://www.voxelmatters.com/airbus-a320-has-its-first-3d-printed-pa-2241-fr-part/",
 "https://www.voxelmatters.com/anthropic-launches-claude-3d-builds-in-beta-for-designing-physical-objects/",
 "https://www.voxelmatters.com/university-of-hong-kong-finds-evidence-gap-for-3d-printed-jaw-implants/",
-"https://www.voxelmatters.com/shining-3d-to-highlight-metrology-and-einstar-scanners-at-ces-2027/"
+"https://www.voxelmatters.com/shining-3d-to-highlight-metrology-and-einstar-scanners-at-ces-2027/",
+"https://www.voxelmatters.com/airion-uses-am-to-adapt-its-airus-relief-system-for-u-2-pilots/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4244,7 +4252,12 @@
 "https://3dtoday.ru/blogs/news3dtoday/kompaniya-askon-anonsirovala-ii-assistenta-dlya-kompas-3d",
 "https://3dtoday.ru/we-print/podstavka-dlya-ukrasenii-rubinovyi-braslet",
 "https://3dtoday.ru/blogs/news3dtoday/organizatory-vystavok-rosmould-rosplast-i-3d-tech-podveli-itogi-2026-goda",
-"https://3dtoday.ru/blogs/planeta3d/ucenye-secenovskogo-universiteta-predlozili-standart-ocenki-adgezii-biocernil-k-zivym-tkanyam"
+"https://3dtoday.ru/blogs/planeta3d/ucenye-secenovskogo-universiteta-predlozili-standart-ocenki-adgezii-biocernil-k-zivym-tkanyam",
+"https://3dtoday.ru/blogs/scvorcofmebe/sablon-dlya-mebelnyx-fasadov-pocemu-na-nyom-3-mm-a-v-modeli-27",
+"https://3dtoday.ru/blogs/topperstudiomsk/nastennoe-kaspo-s-licom-polost-i-skrytoe-kreplenie-v-odnoi-3d-modeli",
+"https://3dtoday.ru/blogs/user12477973/sdelal-3d-skaner-v-odnom-html-faile-vesom-45-kb-veb-kamera-vinilovyi-proigryvatel-lazernyi-uroven-stl",
+"https://3dtoday.ru/blogs/scvorcofmebe/kronstein-dlya-monitora-na-bokovinu-skafa-kak-zavesti-obzatyi-rj45",
+"https://3dtoday.ru/blogs/scvorcofmebe/klyuc-dlya-kuxonnoi-opory-o45-mm-zacem-ya-ukorotil-probnik-do-90-mm"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4318,7 +4331,9 @@
 "https://newatlas.com/physics/time-crystals-can-talk-to-one-another-scientists-discover/",
 "https://newatlas.com/consumer-tech/blu-ray-desktop-hub-zyren/",
 "https://newatlas.com/tiny-houses/anders-zook-cabins/",
-"https://newatlas.com/automotive/consumer-reports-most-reliable-car-brand-2026/"
+"https://newatlas.com/automotive/consumer-reports-most-reliable-car-brand-2026/",
+"https://newatlas.com/photography/flat-liquid-lens-nanoparticles/",
+"https://newatlas.com/marine/vessev-vs12-hydrofoiling-electric-42-passenger-ferry/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4378,7 +4393,9 @@
 "https://hackaday.com/2026/12/22/writing-to-minidiscs-from-your-browser-in-2026/",
 "https://hackaday.com/2026/12/23/crashing-the-bird-feeder-party/",
 "https://hackaday.com/2026/12/23/a-flying-whale-some-strings-attached/",
-"https://hackaday.com/2026/12/23/beating-minecraft-via-llm/"
+"https://hackaday.com/2026/12/23/beating-minecraft-via-llm/",
+"https://hackaday.com/2026/12/23/floss-weekly-episode-886-you-got-bruced/",
+"https://hackaday.com/2026/12/23/2026-supercon-talks-thin-films-for-science/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4391,7 +4408,8 @@
 "https://makezine.com/article/maker-news/cool-crowdfunding-multi-materials-metal-music/",
 "https://makezine.com/article/maker-news/11-maker-gifts-for-the-holidays/",
 "https://makezine.com/projects/minimalistic-internet-radio/",
-"https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/"
+"https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/",
+"https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/"
 ],
 "Merge Labs": [
 "https://www.merge.io/blog#Introducing Merge Labs",
@@ -4519,7 +4537,8 @@
 "https://liliputing.com/zotacs-new-fanless-wildcat-lake-mini-pc-a-new-risc-v-compute-module-repositioning-the-windows-11-taskbar-liliputing-news-roundup/",
 "https://liliputing.com/intel-moon-lake-could-replace-intel-n100-n150-crowdfunding-begins-for-a-usb-dock-made-of-framework-expansion-cards-and-tuxedo-launches-a-linux-mini-pc-with-intel-panther-lake-liliputing-news-roundu/",
 "https://liliputing.com/gpd-win-mini-ultra-mini-laptop-with-intel-panther-lake-the-first-touchscreen-macbook-and-a-new-risc-v-handheld-liliputing-news-roundup/",
-"https://liliputing.com/pre-ces-leaks-nvidias-next-foldable-tablet-concept-and-gaming-laptops-with-nvidia-rtx-spark-liliputing-news-roundup/"
+"https://liliputing.com/pre-ces-leaks-nvidias-next-foldable-tablet-concept-and-gaming-laptops-with-nvidia-rtx-spark-liliputing-news-roundup/",
+"https://liliputing.com/steamos-gains-nvidia-support-lilygo-launches-a-blackberry-like-handheld-with-lora-and-an-e-ink-display-liliputing-news-roundup/"
 ],
 "TechCrunch Gadgets": [
 "https://techcrunch.com/2026/12/21/this-retro-looking-bluetooth-speaker-from-syitren-is-my-new-favorite-desktop-accessory/",
@@ -4578,7 +4597,9 @@
 "https://humanoid.guide/archon-robotics-raises-seed-funding-for-humanoid-foundation-model/",
 "https://humanoid.guide/welcome-i7-pro/",
 "https://humanoid.guide/figure-unveils-the-loop-to-train-400-humanoids-on-dish-duty/",
-"https://humanoid.guide/welcome-alpha-wheeled/"
+"https://humanoid.guide/welcome-alpha-wheeled/",
+"https://humanoid.guide/welcome-clanker/",
+"https://humanoid.guide/welcome-junior/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
