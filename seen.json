@@ -2427,7 +2427,8 @@
 "https://github.com/facebookresearch/finding-visibility-replay",
 "https://github.com/facebookresearch/hace",
 "https://github.com/facebookresearch/recorded-output-agreement-replay",
-"https://github.com/facebookresearch/watermark-cohort-count-replay"
+"https://github.com/facebookresearch/watermark-cohort-count-replay",
+"https://github.com/facebookresearch/LocomotionDatabase"
 ],
 "GitHub deepseek-ai": [
 "https://github.com/deepseek-ai/chat-demo",
@@ -3352,7 +3353,11 @@
 "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
 "https://simonwillison.net/2026/Dec/15/hn-50906511/",
 "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
-"https://simonwillison.net/2026/Dec/14/sarah-drasner/"
+"https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+"https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+"https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+"https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+"https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4125,7 +4130,8 @@
 "https://www.3dnatives.com/en/etc-zurich-3d-printing-bacteria-08122026/",
 "https://www.3dnatives.com/en/amt-dyemansion-07122026/",
 "https://www.3dnatives.com/en/artec-jet-norway-07122026/",
-"https://www.3dnatives.com/en/aminsider-vulcanforms-garrett-hawkins-aminsider-22122026/"
+"https://www.3dnatives.com/en/aminsider-vulcanforms-garrett-hawkins-aminsider-22122026/",
+"https://www.3dnatives.com/en/3d-biosensor-dengue/"
 ],
 "Tom's Hardware 3D": [
 "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
@@ -4262,7 +4268,9 @@
 "https://newatlas.com/motorcycles/morbidelli-c125v/",
 "https://newatlas.com/aircraft/ardent-p1-hybrid-vtol-cargo-drone-first-hover/",
 "https://newatlas.com/materials/microwave-plasma-cement-production-process/",
-"https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/"
+"https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/",
+"https://newatlas.com/automotive/monarch-defender-100/",
+"https://newatlas.com/space-systems/spacex-starship-historic-full-orbital-recovery/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4312,7 +4320,8 @@
 "https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
 "https://hackaday.com/2026/12/22/tomy-tutor-transfer-a-bitbanged-serial-port-in-tms9995-assembly/",
 "https://hackaday.com/2026/12/22/i-cast-a-very-small-lightning-bolt/",
-"https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/"
+"https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/",
+"https://hackaday.com/2026/12/22/a-singing-fruit-fly/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -6586,7 +6595,9 @@
 "https://www.scmp.com/tech/tech-trends/article/3378200/chinese-student-claims-have-completely-solved-key-physical-ai-problem",
 "https://www.scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources",
 "https://www.scmp.com/tech/policy/article/3379012/how-easing-us-space-export-rules-could-complicate-chinas-commercial-space-ambitions",
-"https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks"
+"https://www.scmp.com/tech/tech-trends/article/3378983/hong-kong-hit-45m-times-30-days-how-are-asian-firms-handling-ai-era-cyberattacks",
+"https://www.scmp.com/tech/policy/article/3379050/chinas-semiconductor-industry-calls-forceful-countermeasures-against-us-chip-bill",
+"https://www.scmp.com/news/world/united-states-canada/article/3379046/sp-downgrades-nvidia-credit-rating-over-jensen-huang-scandal"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",

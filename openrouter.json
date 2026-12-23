@@ -1,69 +1,69 @@
 {
  "latest": {
-  "date": "2026-12-21",
-  "models_listed": 19,
+  "date": "2026-12-22",
+  "models_listed": 20,
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 120640312435423,
-    "share": 48.2
+    "tokens": 130957918348199,
+    "share": 51.0
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 43960215365879,
-    "share": 17.6
+    "tokens": 39490423944636,
+    "share": 15.4
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 11559363225584,
-    "share": 4.6
-   },
-   {
-    "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 8565445219094,
-    "share": 3.4
-   },
-   {
-    "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 8420349241572,
-    "share": 3.4
+    "tokens": 11484542627932,
+    "share": 4.5
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 8186099859313,
-    "share": 3.3
+    "tokens": 8095812795728,
+    "share": 3.1
+   },
+   {
+    "model": "anthropic/claude-opus-5.5-20260921",
+    "tokens": 8022645919372,
+    "share": 3.1
+   },
+   {
+    "model": "z-ai/glm-5.3-flash-20260826",
+    "tokens": 7727535426759,
+    "share": 3.0
    },
    {
     "model": "tencent/hy4-flash-20261116",
-    "tokens": 6266215861378,
-    "share": 2.5
-   },
-   {
-    "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 4803925478495,
-    "share": 1.9
+    "tokens": 6268674679137,
+    "share": 2.4
    },
    {
     "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 4613683356703,
+    "tokens": 5585583976734,
+    "share": 2.2
+   },
+   {
+    "model": "moonshotai/kimi-k3.1-pro-20261023",
+    "tokens": 4712871398628,
     "share": 1.8
    },
    {
-    "model": "typesafe/jev-1.13-20260917",
-    "tokens": 4219657491721,
+    "model": "nvidia/nemotron-3.5-super-vl-20261015",
+    "tokens": 4256851654421,
     "share": 1.7
    }
   ],
   "vendors": {
-   "deepseek": 70.4,
-   "anthropic": 6.0,
-   "z-ai": 4.8,
-   "openai": 4.3,
-   "typesafe": 3.1,
+   "deepseek": 70.8,
+   "anthropic": 5.6,
+   "z-ai": 5.3,
+   "openai": 4.2,
+   "typesafe": 2.7,
    "nvidia": 2.6,
-   "tencent": 2.5,
-   "moonshotai": 1.9,
-   "meta": 1.8,
+   "tencent": 2.4,
+   "meta": 2.2,
+   "moonshotai": 1.8,
    "google": 1.3
   }
  },
