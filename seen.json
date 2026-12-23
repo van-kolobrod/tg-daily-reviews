@@ -1995,7 +1995,8 @@
 "https://www.anthropic.com/research/components-of-agent-memory",
 "https://www.anthropic.com/research/how-researchers-use-claude",
 "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
-"https://www.anthropic.com/research/will-claude-discover-dark-matter"
+"https://www.anthropic.com/research/will-claude-discover-dark-matter",
+"https://www.anthropic.com/research/tools-for-a-golden-library"
 ],
 "Anthropic Engineering": [
 "https://www.anthropic.com/research/migrating-api-to-rust",
@@ -2296,7 +2297,8 @@
 "https://t.me/data_secrets/10603",
 "https://t.me/data_secrets/10604",
 "https://t.me/data_secrets/10607",
-"https://t.me/data_secrets/10608"
+"https://t.me/data_secrets/10608",
+"https://t.me/data_secrets/10609"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
