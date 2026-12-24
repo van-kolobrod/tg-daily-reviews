@@ -2271,7 +2271,9 @@
 "https://t.me/turboproject/5902",
 "https://t.me/turboproject/5903",
 "https://t.me/turboproject/5904",
-"https://t.me/turboproject/5905"
+"https://t.me/turboproject/5905",
+"https://t.me/turboproject/5906",
+"https://t.me/turboproject/5907"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -4075,7 +4077,8 @@
 "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou",
 "https://www.neuroxess.com/news/naohukejipilusanquannaojijiekouzuixinjinzhancongsuoxiangjisuodedaosuojianjisuoa",
 "https://www.neuroxess.com/news/guoneishoukuannaohukejiziyanyingmoxiazhirushirouxingnaojijiekoujinrulusetongdao",
-"https://www.neuroxess.com/news/naohukejisanquannaojijiekouxitongzhengshiqidonggcpzhucelinchuangshiyan"
+"https://www.neuroxess.com/news/naohukejisanquannaojijiekouxitongzhengshiqidonggcpzhucelinchuangshiyan",
+"https://www.neuroxess.com/news/zhirusanquanyundongnaojijiekouchao10000xiaoshigaoweijietanhuanzheshixiannaokongfuzhuxingzou"
 ],
 "StairMed": [
 "https://www.stairmed.com/news/wrs-01-clinical-progress",
@@ -4151,7 +4154,13 @@
 "https://3dprintingindustry.com/news/mastrex-and-autodesk-collaborate-to-simplify-metal-3d-printing-workflows-290191/",
 "https://3dprintingindustry.com/news/icarus-medical-launches-3d-printed-hip-brace-for-trendelenburg-gait-290589/",
 "https://3dprintingindustry.com/news/review-finds-3d-printed-catalyst-raised-hydrogen-output-from-biomass-but-scale-up-remains-unresolved-290663/",
-"https://3dprintingindustry.com/news/pentagon-memo-blocks-purchases-of-certain-foreign-linked-3d-printers-with-three-exceptions-290653/"
+"https://3dprintingindustry.com/news/pentagon-memo-blocks-purchases-of-certain-foreign-linked-3d-printers-with-three-exceptions-290653/",
+"https://3dprintingindustry.com/news/th-koln-and-poly-iq-target-industrial-3d-printing-with-recycled-polymers-290710/",
+"https://3dprintingindustry.com/news/tu-graz-commissions-e8m-microscopy-systems-for-nanofabrication-research-290715/",
+"https://3dprintingindustry.com/news/3d-printed-fillers-make-silicone-up-to-12-8-times-stiffer-290719/",
+"https://3dprintingindustry.com/news/exone-acquires-castfast-to-expand-digital-casting-network-290724/",
+"https://3dprintingindustry.com/news/millworks-to-open-additive-manufacturing-center-in-bengaluru-290728/",
+"https://3dprintingindustry.com/news/tno-marks-dutch-first-for-3d-printed-medicine-290731/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4268,7 +4277,8 @@
 "https://3dtoday.ru/blogs/topperstudiomsk/nastennoe-kaspo-s-licom-polost-i-skrytoe-kreplenie-v-odnoi-3d-modeli",
 "https://3dtoday.ru/blogs/user12477973/sdelal-3d-skaner-v-odnom-html-faile-vesom-45-kb-veb-kamera-vinilovyi-proigryvatel-lazernyi-uroven-stl",
 "https://3dtoday.ru/blogs/scvorcofmebe/kronstein-dlya-monitora-na-bokovinu-skafa-kak-zavesti-obzatyi-rj45",
-"https://3dtoday.ru/blogs/scvorcofmebe/klyuc-dlya-kuxonnoi-opory-o45-mm-zacem-ya-ukorotil-probnik-do-90-mm"
+"https://3dtoday.ru/blogs/scvorcofmebe/klyuc-dlya-kuxonnoi-opory-o45-mm-zacem-ya-ukorotil-probnik-do-90-mm",
+"https://3dtoday.ru/blogs/planeta3d/korabelka-uskorit-razrabotku-metalliceskix-splavov-s-pomoshhyu-iskusstvennogo-intellekta"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4411,7 +4421,8 @@
 "https://hackaday.com/2026/12/23/2026-supercon-talks-thin-films-for-science/",
 "https://hackaday.com/2026/12/23/overengineering-a-router-to-show-off-to-friends/",
 "https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/",
-"https://hackaday.com/2026/12/23/how-animal-cells-encode-their-position-in-the-body/"
+"https://hackaday.com/2026/12/23/how-animal-cells-encode-their-position-in-the-body/",
+"https://hackaday.com/2026/12/23/merry-christmascene/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -6725,7 +6736,8 @@
 "https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
 "https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year",
 "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials",
-"https://www.scmp.com/tech/tech-trends/article/3379181/chinas-robotics-sector-hunts-high-quality-data-fuel-emerging-industrys-growth"
+"https://www.scmp.com/tech/tech-trends/article/3379181/chinas-robotics-sector-hunts-high-quality-data-fuel-emerging-industrys-growth",
+"https://www.scmp.com/tech/tech-war/article/3379192/chinese-podcast-platform-accuses-anthropic-aggressive-data-scraping"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -6952,5 +6964,22 @@
 "https://borischerny.com/typescript/react/2019/12/24/Use-unions-of-objects.html",
 "https://borischerny.com/philosophy/of/programming/2019/09/08/On-Contagion.html",
 "https://borischerny.com/writing/2019/05/26/Tips-For-Writing-A-Technical-Book.html"
+],
+"Telegram singularityp0int": [
+"https://t.me/singularityp0int/8730",
+"https://t.me/singularityp0int/8734",
+"https://t.me/singularityp0int/8735",
+"https://t.me/singularityp0int/8738",
+"https://t.me/singularityp0int/8739",
+"https://t.me/singularityp0int/8740",
+"https://t.me/singularityp0int/8741",
+"https://t.me/singularityp0int/8742",
+"https://t.me/singularityp0int/8743",
+"https://t.me/singularityp0int/8744",
+"https://t.me/singularityp0int/8745",
+"https://t.me/singularityp0int/8746",
+"https://t.me/singularityp0int/8747",
+"https://t.me/singularityp0int/8748",
+"https://t.me/singularityp0int/8749"
 ]
 }
