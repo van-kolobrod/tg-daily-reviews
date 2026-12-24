@@ -1,1 +1,1 @@
-{"status": "sending", "count": 1, "message_ids": [], "items": [], "run_id": "51578412617"}
+{"status": "sending", "count": 1, "message_ids": [], "items": [{"index": 1, "status": "unconfirmed", "error": "Telegram sendMessage did not return a response."}], "run_id": "51578412617"}
