@@ -1490,7 +1490,8 @@
 "https://openai.com/index/opening-an-openai-office-in-canada",
 "https://openai.com/index/chatgpt-financial-services-updates",
 "https://openai.com/index/openai-safety-cases-update",
-"https://openai.com/index/animating-worlds"
+"https://openai.com/index/animating-worlds",
+"https://openai.com/index/surprising-agent-behavior-in-eim1"
 ],
 "Google AI": [
 "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
@@ -2269,7 +2270,8 @@
 "https://t.me/turboproject/5901",
 "https://t.me/turboproject/5902",
 "https://t.me/turboproject/5903",
-"https://t.me/turboproject/5904"
+"https://t.me/turboproject/5904",
+"https://t.me/turboproject/5905"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3344,7 +3346,8 @@
 "https://openrouter.ai/anthropic/claude-opus-5.6:batch",
 "https://openrouter.ai/anthropic/claude-sonnet-5.6:batch",
 "https://openrouter.ai/scaledown/toolcall-fast",
-"https://openrouter.ai/google/gemini-nano-banana-3:batch"
+"https://openrouter.ai/google/gemini-nano-banana-3:batch",
+"https://openrouter.ai/tencent/hy4.1-flash"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4341,7 +4344,9 @@
 "https://newatlas.com/tiny-houses/anders-zook-cabins/",
 "https://newatlas.com/automotive/consumer-reports-most-reliable-car-brand-2026/",
 "https://newatlas.com/photography/flat-liquid-lens-nanoparticles/",
-"https://newatlas.com/marine/vessev-vs12-hydrofoiling-electric-42-passenger-ferry/"
+"https://newatlas.com/marine/vessev-vs12-hydrofoiling-electric-42-passenger-ferry/",
+"https://newatlas.com/technology/food-scraps-fungi-build-homes-martians/",
+"https://newatlas.com/medical-devices/noodles-tapeworms-shrink-medical-implants/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4405,7 +4410,8 @@
 "https://hackaday.com/2026/12/23/floss-weekly-episode-886-you-got-bruced/",
 "https://hackaday.com/2026/12/23/2026-supercon-talks-thin-films-for-science/",
 "https://hackaday.com/2026/12/23/overengineering-a-router-to-show-off-to-friends/",
-"https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/"
+"https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/",
+"https://hackaday.com/2026/12/23/how-animal-cells-encode-their-position-in-the-body/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4609,7 +4615,9 @@
 "https://humanoid.guide/figure-unveils-the-loop-to-train-400-humanoids-on-dish-duty/",
 "https://humanoid.guide/welcome-alpha-wheeled/",
 "https://humanoid.guide/welcome-clanker/",
-"https://humanoid.guide/welcome-junior/"
+"https://humanoid.guide/welcome-junior/",
+"https://humanoid.guide/welcome-clad/",
+"https://humanoid.guide/welcome-north-2/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -4640,7 +4648,12 @@
 "https://pandaily.com/deeproute-ai-next-generation-robotaxi-shenzhen-demonstration-operations",
 "https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale",
 "https://pandaily.com/westlake-university-alibaba-damo-ai-parkinson-stem-cell-candidate-alc01-fda-ind",
-"https://pandaily.com/endless-frontier-fx-bio-1215-bioinformatics-model-dp-technology-bohrium-biomaster"
+"https://pandaily.com/endless-frontier-fx-bio-1215-bioinformatics-model-dp-technology-bohrium-biomaster",
+"https://pandaily.com/motion-brain-motionbrain-1-0-unified-architecture-embodied-model",
+"https://pandaily.com/unitree-g1-d-dual-arm-humanoid-auto-parts-production-line-loading-unloading",
+"https://pandaily.com/tensorworld-tensoraxiom-physics-foundation-model-industrial-simulation",
+"https://pandaily.com/ant-group-inclusionai-agent-venus-multimodal-moe-agent-models-open-source",
+"https://pandaily.com/autokernel-deepseek-v4-1-flash-inference-huawei-ascend-950dt-open-source"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -6648,7 +6661,8 @@
 "https://technode.com/2026/12/23/bytedances-doubao-takes-control-of-in-car-features-in-aivas-36000-electric-suv/",
 "https://technode.com/2026/12/23/kimi-k3-2-flash-matches-moonshots-flagship-model-and-beats-deepseek-in-ai-benchmark/",
 "https://technode.com/2026/12/23/tencent-launches-hy-world-3-to-turn-images-into-editable-3d-worlds/",
-"https://technode.com/2026/12/23/jd-com-confirms-investment-in-dreame-reportedly-worth-285-million/"
+"https://technode.com/2026/12/23/jd-com-confirms-investment-in-dreame-reportedly-worth-285-million/",
+"https://technode.com/2026/12/24/zeekr-001-teams-up-with-batman-for-global-limited-edition-package-open-to-all-2027-models/"
 ],
 "SCMP Tech": [
 "https://www.scmp.com/tech/tech-trends/article/3379002/china-needs-legal-framework-robots-embodied-ai-party-journal-says",
@@ -6710,7 +6724,8 @@
 "https://www.scmp.com/business/china-business/article/3379086/tariff-thaw-electric-suvs-spearhead-geelys-foray-canada-amid-chinas-go-global-push",
 "https://www.scmp.com/tech/tech-trends/article/3379127/minimax-teams-four-chinese-chip-software-firms-boost-ai-powered-eda-tools",
 "https://www.scmp.com/tech/tech-trends/article/3379119/5-trends-defining-chinas-ai-industry-2026-and-what-expect-next-year",
-"https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials"
+"https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials",
+"https://www.scmp.com/tech/tech-trends/article/3379181/chinas-robotics-sector-hunts-high-quality-data-fuel-emerging-industrys-growth"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
