@@ -1,2 +1,2 @@
-{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-24T09:00:00+03:00", "started_at": "2026-12-24T08:40:25+03:00", "window_from": "2026-12-24T05:41:00+00:00", "window_to": "2026-12-24T09:40:44+00:00", "planned_sources": 82}
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-24T13:00:00+03:00", "started_at": "2026-12-24T12:40:22+03:00", "window_from": "2026-12-24T05:41:00+00:00", "window_to": "2026-12-24T09:40:44+00:00", "planned_sources": 82}
 {"type": "summary", "status": "partial", "candidates": 22, "included": 22, "unresolved": ["список показан Вану в 12:00 вместе с физикой, химией и космологией; после него нового стоящего нет", "проходы A, B и D не выполнялись", "X не собирается"]}
