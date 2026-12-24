@@ -49,7 +49,20 @@ def plan_rich(post):
     return [("sendRichMessage", {"rich_message": {"markdown": image + "\n\n" + text.strip()}})]
 
 
+def plan_edit(post):
+    """Replace the text of an existing text post in the channel; nothing new is posted."""
+    if set(post) != {"text", "edit_message_id"}:
+        raise ValueError("An edit takes only text and edit_message_id.")
+    message_id = post["edit_message_id"]
+    if type(message_id) is not int or message_id < 1:
+        raise ValueError("edit_message_id must be a positive integer.")
+    (_, params), = plan_post({"text": post["text"]})
+    return [("editMessageText", {"message_id": message_id, **params})]
+
+
 def plan_one(post):
+    if "edit_message_id" in post:
+        return plan_edit(post)
     if post.get("format") == "rich":
         return plan_rich(post)
     return plan_post(post, allow_split=False)
@@ -102,6 +115,15 @@ def selftest():
         except ValueError:
             continue
         raise AssertionError("Invalid rich input accepted.")
+    edit = plan({"text": "**Title**\n\ntext", "edit_message_id": 177})
+    assert edit == [("editMessageText", {"message_id": 177, "text": "<b>Title</b>\n\ntext", "parse_mode": "HTML"})]
+    for bad in [{"text": "a", "edit_message_id": "177"}, {"text": "a", "edit_message_id": True}, {"text": "a", "edit_message_id": 0},
+                {"text": "", "edit_message_id": 177}, {"text": "a", "edit_message_id": 177, "photo_url": photo}]:
+        try:
+            plan(bad)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid edit accepted.")
     print("Science News format tests passed.")
 
 
