@@ -111,7 +111,7 @@ TOPICS = {
     **dict.fromkeys(ROBOT_FEEDS, "robots"),
 }
 SECTION_PATHS = {"/news/announcements", "/news/features"}
-CHANNELS = ["turboproject", "data_secrets"]
+CHANNELS = ["turboproject", "data_secrets", "singularityp0int"]
 GITHUB_ORGS = [
     "openai", "anthropics", "google-deepmind", "google-research", "facebookresearch", "deepseek-ai",
     "QwenLM", "mistralai", "NVIDIA", "microsoft", "huggingface", "thinking-machines-lab",

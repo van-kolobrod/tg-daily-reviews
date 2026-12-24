@@ -85,7 +85,7 @@ E. Независимые испытания и неожиданное пове�
 
 ### СМИ и подборки (B)
 - The Verge AI, TechCrunch AI, MIT Technology Review, N+1, IEEE Spectrum, The Neuron, THE DECODER, AIBriefs.
-- Эталонные Telegram-каналы (добавлены 20 декабря 2026 года по решению пользователя): AI Projects — https://t.me/s/turboproject и Data Secrets — https://t.me/s/data_secrets. Просматривать все посты за интервал; рекламу и мемы пропускать. Пост канала — точка обнаружения, а не источник: каждый сюжет сверять с первичной публикацией и ставить в пост ссылку на неё.
+- Эталонные Telegram-каналы (добавлены 20 декабря 2026 года по решению пользователя): AI Projects — https://t.me/s/turboproject и Data Secrets — https://t.me/s/data_secrets. С 24 декабря 2026 года к ним добавлена «Точка сингулярности» — https://t.me/s/singularityp0int: пользователь назвал её сильным конкурентом. Просматривать все посты за интервал; рекламу и мемы пропускать. Пост канала — точка обнаружения, а не источник: каждый сюжет сверять с первичной публикацией и ставить в пост ссылку на неё.
 
 ### Разработчики и исследования (C)
 - OpenAI, Anthropic, Google DeepMind и Google AI, Mistral, Hugging Face, Meta AI, Microsoft AI, DeepSeek, Qwen, NVIDIA, Perplexity, Яндекс, Сбер, Apple, KAIST, University of Tokyo, MIT News, Thinking Machines Lab, Arm Newsroom.
