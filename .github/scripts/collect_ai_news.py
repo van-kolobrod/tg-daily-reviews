@@ -67,7 +67,6 @@ PAGES = {
     "Palisade Research": ("https://palisaderesearch.org/blog", r"/blog/[\w.-]+"),
     "Apollo Research": ("https://www.apolloresearch.ai/blog", r"/blog/[\w.-]+"),
     "Ai2": ("https://allenai.org/blog", r"/blog/[\w.-]+"),
-    "Sakana AI": ("https://sakana.ai/blog/", r"/[\w.-]+/"),
 }
 # Links to press articles on other sites, without social networks.
 PRESS = r"https://(?!(?:[\w-]+\.)*(?:{own}|linkedin|twitter|x|instagram|facebook|bsky|threads|google|apple)\.)[^/]+/.{{12,}}"
