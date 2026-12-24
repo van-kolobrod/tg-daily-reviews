@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-24",
+  "channel": "@neolitica",
+  "approved": true,
+  "interval_minutes": 60,
+  "items": [
+    {
+      "id": "2026-12-24-toolmaking-language",
+      "event": "Emory Harvard language and Acheulean toolmaking pathways",
+      "source": "https://doi.org/10.1073/pnas.2521802123",
+      "post": {
+        "format": "rich",
+        "text": "**Изготовление каменных орудий и речь могли иметь общие эволюционные корни**\n\nАнтропологи и нейробиологи университетов Эмори и Гарварда несколько месяцев обучали 20 взрослых людей изготовлению ашельских рубил, одновременно отслеживая изменения в их головном мозге с помощью МРТ.\n\nНа начальных этапах обучения изготовление орудий задействовало нервные пути левого полушария, связанные в том числе с обработкой языка. По мере приобретения мастерства происходила перестройка этих связей: навыки обработки камня становились более специализированными и смещались в правое полушарие.\n\nИ построение сложного орудия, и построение осмысленной фразы требуют способности выстраивать последовательности действий, подчинённые общему замыслу. Возможно, в ходе эволюции именно эта универсальная способность стала основой развития двух важнейших человеческих навыков — технологии и речи.\n\n🔗 [PNAS](https://doi.org/10.1073/pnas.2521802123)\n🔗 [Университет Эмори](https://news.emory.edu/features/2026/12/language-toolmaking-share-common-evolutionary-origin)",
+        "photo_url": "https://scx1.b-cdn.net/csz/news/800a/2026/language-and-toolmakin.jpg",
+        "photo_caption": "Фото: Carol Clark / Emory University."
+      },
+      "image_sources": [
+        "https://doi.org/10.1073/pnas.2521802123",
+        "https://news.emory.edu/features/2026/12/language-toolmaking-share-common-evolutionary-origin"
+      ]
+    },
+    {
+      "id": "2026-12-24-gre-filla-sin",
+      "event": "Gre Fılla votive stele of Sin",
+      "source": "https://doi.org/10.47589/adalya.2115447",
+      "post": {
+        "format": "rich",
+        "text": "**Турецкий археолог распознал редкое изображение месопотамского бога Луны**\n\nПри раскопках Гре-Фылла на юго-востоке Турции археологи обнаружили известняковую стелу высотой почти 90 см, вторично использованную в качестве перекрытия могилы. На ней изображено божество, которое исследователь Ахмет Эмирхан Булут идентифицировал как Сина — месопотамского бога Луны.\n\nОпознать его помогли два полумесяца: один расположен под изображением божества, другой поднимается над его плечами. Обычно Сина изображали символически, в виде полумесяца на столбе. Его человекоподобные изображения встречаются исключительно редко.\n\nПо стилистическим особенностям стелу отнесли ко второй половине II века н. э. Примечательно, что один из древнейших богов Месопотамии здесь изображён в архитектурном обрамлении греко-римской традиции. Его культ пережил несколько тысячелетий и продолжал существовать даже в эпоху Римской империи.\n\n🔗 [Adalya](https://doi.org/10.47589/adalya.2115447)\n🔗 [Полный текст исследования](https://dergipark.org.tr/en/download/article-file/6819894)"
+      },
+      "image_sources": [
+        "https://doi.org/10.47589/adalya.2115447",
+        "https://dergipark.org.tr/en/download/article-file/6819894"
+      ],
+      "image_note": "Получить оригинальное фото стелы из рис. 2–3 статьи; либо оригинальная фотография из Arkeonews «First Known Votive Stele of Mesopotamia’s Moon God Found in an Ancient Grave in Türkiye»."
+    },
+    {
+      "id": "2026-12-24-acheulean-handaxe",
+      "event": "Clark and Mirazón Lahr experimental origins of Acheulean handaxe; The Ancients John McNabb handaxe podcast",
+      "source": "https://doi.org/10.1038/s41598-026-80876-5",
+      "post": {
+        "format": "rich",
+        "text": "**Археологи предложили новое объяснение происхождения ашельского рубила**\n\nАшельское рубило было одним из самых долговечных изобретений человечества. Оно появилось около 1,8 млн лет назад и на протяжении сотен тысяч лет оставалось важным элементом материальной культуры наших предков. Однако обстоятельства его возникновения до сих пор остаются предметом дискуссий.\n\nАрхеологи Джеймс Кларк и Марта Мирасон Лар провели эксперимент, сравнив отщепы, полученные при обработке каменных заготовок по олдувайской и раннеашельской технологиям. Выяснилось, что обработка крупных отщепов позволяла получать больше режущей кромки относительно размеров оставшейся заготовки, а изготовление рубила уменьшало некоторые издержки этого процесса.\n\nВозможно, первые рубила были не только самостоятельными орудиями, но и своеобразными запасами каменного сырья, из которых можно было получать другие режущие инструменты. Позднее рубило приобрело и множество собственных функций, включая разделку туш и обработку дерева.\n\nКак возникло это универсальное орудие и что оно рассказывает о мышлении древних людей — тема нового выпуска подкаста The Ancients с археологом Джоном Макнаббом.\n\n🔗 [Scientific Reports](https://doi.org/10.1038/s41598-026-80876-5)\n🔗 [Подкаст The Ancients](https://podcasts.apple.com/us/podcast/the-handaxe-humanitys-greatest-tool/id1520403988?i=1000807883050)"
+      },
+      "image_sources": [
+        "https://doi.org/10.1038/s41598-026-80876-5",
+        "https://podcasts.apple.com/us/podcast/the-handaxe-humanitys-greatest-tool/id1520403988?i=1000807883050"
+      ],
+      "image_note": "Оригинальные рисунки экспериментальных орудий: https://www.nature.com/articles/s41598-026-80876-5_reference.pdf; также оригинальная иллюстрация к выпуску https://historyhit.substack.com/p/the-handaxe-humanitys-greatest-tool-da2ce4fa."
+    },
+    {
+      "id": "2026-12-24-prehistoric-sounds-book",
+      "event": "Les sons perdus de la préhistoire Roubanovitch Kardous",
+      "source": "https://www.hominides.com/livres-et-medias/les-sons-perdus-de-la-prehistoire/",
+      "post": {
+        "format": "rich",
+        "text": "**Французский этномузыковед предлагает услышать звуки первобытного мира**\n\nВо Франции вышла иллюстрированная книга Эдвина Рубановича «Утраченные звуки доисторической эпохи», посвящённая происхождению человеческой музыки.\n\nКостяные флейты возрастом около 40 000 лет, звучащие камни и акустические особенности пещер позволяют исследователям приблизиться к пониманию звукового мира наших предков. Авторы книги дополнили рассказ 15 аудиозаписями и 19 видеоматериалами, доступными по QR-коду. Книга ориентирована на детей от 8 до 12 лет.\n\nКаменный век оставил нам множество свидетельств материальной культуры, но почти ничего от своего звукового наследия. Мы можем воспроизвести звучание некоторых древнейших инструментов, однако мелодии, которые исполняли на них люди ледниковой эпохи, остаются для нас загадкой.\n\n🔗 [Hominides](https://www.hominides.com/livres-et-medias/les-sons-perdus-de-la-prehistoire/)",
+        "photo_url": "https://www.hominides.com/wp-content/uploads/2026/12/les-sons-perdus-de-la-prehistoire-805x1024.jpg",
+        "photo_caption": "Обложка книги «Les sons perdus de la préhistoire»."
+      },
+      "image_sources": [
+        "https://www.hominides.com/livres-et-medias/les-sons-perdus-de-la-prehistoire/"
+      ]
+    },
+    {
+      "id": "2026-12-24-utinoe-boloto",
+      "event": "Utinoe Boloto Mesolithic human landscape changes",
+      "source": "https://www.archaeology39.ru/novosti/novyie-rezultatyi-issledovaniya-prirodnoj-sredyi-mezolita",
+      "post": {
+        "format": "rich",
+        "text": "**Мезолитические охотники Прибалтики меняли окружающий ландшафт**\n\nРоссия, Калининградская область. Исследование отложений Утиного Болота выявило следы человеческой деятельности 10 300–8 600 лет назад: сокращение лесной растительности, пожары и эрозию почвы, связанную с вытаптыванием.\n\nОхотники предпочитали участки обсыхавших берегов, привлекавшие туров, лосей и оленей. Исследователи обнаружили параллели с мезолитом Скандинавии.\n\n🔗 [Археология Калининградской области](https://www.archaeology39.ru/novosti/novyie-rezultatyi-issledovaniya-prirodnoj-sredyi-mezolita)"
+      },
+      "image_sources": [
+        "https://www.archaeology39.ru/novosti/novyie-rezultatyi-issledovaniya-prirodnoj-sredyi-mezolita"
+      ],
+      "image_note": "Нужна оригинальная иллюстрация памятника/исследования с сайта экспедиции, из статьи Documenta Praehistorica (https://journals.uni-lj.si/DocumentaPraehistorica/issue/view/1777) или исходного сообщения https://innovanews.ru/info/news/society/drevnie-oxotniki-pokidali-berega-utinogo-bolota-iz-za-podema-vody/."
+    },
+    {
+      "id": "2026-12-24-pampa-lechuza",
+      "event": "Pampa Lechuza maritime exploitation",
+      "source": "https://www.nature.com/articles/s41598-026-83059-4",
+      "post": {
+        "format": "rich",
+        "text": "**Древнейшие обитатели перуанской пустыни приносили морскую добычу вглубь материка**\n\nНа стоянке Пампа-Лечуса, расположенной примерно в 20 км от современного побережья Тихого океана, обнаружен культурный слой возрастом 12 320 лет.\n\nСреди находок — каменные наконечники пайханского типа, следы очагов, кости морских млекопитающих, рыб и птиц, раковины моллюсков. Уже на исходе ледниковой эпохи люди использовали одновременно ресурсы океана и пустынных оазисов.\n\n🔗 [Scientific Reports](https://www.nature.com/articles/s41598-026-83059-4)"
+      },
+      "image_sources": [
+        "https://www.nature.com/articles/s41598-026-83059-4"
+      ],
+      "image_note": "Извлечь оригинальную фигуру стоянки/артефактов из статьи либо PDF https://www.nature.com/articles/s41598-026-83059-4.pdf."
+    },
+    {
+      "id": "2026-12-24-qinling-refuge",
+      "event": "Qinling stable temperate biomes and hominin occupation",
+      "source": "https://doi.org/10.1073/pnas.2600145123",
+      "post": {
+        "format": "rich",
+        "text": "**В горах Китая древние люди нашли убежище от климатических потрясений**\n\nНовое исследование объясняет длительное присутствие древних людей в районе гор Циньлин. Даже при чередовании ледниковых и межледниковых эпох здесь сохранялись относительно стабильные лесные и луговые ландшафты, а система долин позволяла перемещаться между ними.\n\nЭто отдельное исследование природной среды региона, где ранее были найдены каменные орудия возрастом около 1,5 млн лет.\n\n🔗 [PNAS](https://doi.org/10.1073/pnas.2600145123)\n🔗 [Сообщение исследователей](https://news.sig.ai/cn/article/cmxygxdxz0000d3kfgs25tpd0)",
+        "photo_url": "https://news.sig.ai/cn-images/2026-12/0729f8f4c48e3a499626783ebeaca229.jpg",
+        "photo_caption": "Горный ландшафт Циньлин. Фото Ван Шэцзян / 中国科学报."
+      },
+      "image_sources": [
+        "https://doi.org/10.1073/pnas.2600145123",
+        "https://news.sig.ai/cn/article/cmxygxdxz0000d3kfgs25tpd0"
+      ]
+    },
+    {
+      "id": "2026-12-24-yunhu-ningbo",
+      "event": "Yunhu Ningbo early shell midden",
+      "source": "https://zj.people.com.cn/n2/2026/1205/c186327-41770642.html",
+      "post": {
+        "format": "rich",
+        "text": "**В Китае нашли остатки морского поселения под 37-метровой толщей грунта**\n\nВ окрестностях Нинбо при бурении обнаружили керамику, раковины моллюсков и кости животных. Возраст поселения Юньху предварительно оценивается в 10 000 лет.\n\nНаходка отодвигает известную историю освоения морских ресурсов населением китайского побережья примерно на 2 000 лет. О ней впервые объявили 4 декабря.\n\n🔗 [Жэньминь жибао](https://zj.people.com.cn/n2/2026/1205/c186327-41770642.html)\n🔗 [Museum Daily](https://news.museum.cn/article/0604f5683383461bab0a80daeaf916cf)",
+        "photo_url": "https://static.museum.cn/uploadfile/museumdaily/img/2a369e4a-ebfa-496e-8345-dc3b21964770.png",
+        "photo_caption": "Иллюстрация из сообщения Museum Daily."
+      },
+      "image_sources": [
+        "https://zj.people.com.cn/n2/2026/1205/c186327-41770642.html",
+        "https://news.museum.cn/article/0604f5683383461bab0a80daeaf916cf"
+      ],
+      "image_note": "Перед публикацией подтвердить содержимое фото с сайта Museum Daily; альтернативная оригинальная иллюстрация: https://static.museum.cn/uploadfile/museumdaily/img/7b798894-0b27-43fc-a943-3861b2d0b3ee.png"
+    },
+    {
+      "id": "2026-12-24-pozezina-vinca",
+      "event": "Požežina Vinča rectangular stone structure",
+      "source": "https://rtvnp.rs/2026/12/15/na-lokalitetu-pozezina-otkriveni-ostaci-praistorijskog-naselja/212628",
+      "post": {
+        "format": "rich",
+        "text": "**Археологи обнаружили необычную каменную постройку на поселении культуры Винча**\n\nСербия, Пожежина. Вместо ожидаемых остатков дома из дерева и обмазки исследователи обнаружили прямоугольную конструкцию из крупных необработанных камней.\n\nРядом найдены следы сгоревшего здания и неолитические фигурки. Назначение каменной постройки пока не определено.\n\n🔗 [RTV Novi Pazar](https://rtvnp.rs/2026/12/15/na-lokalitetu-pozezina-otkriveni-ostaci-praistorijskog-naselja/212628)",
+        "photo_url": "https://arkeonews.net/wp-content/uploads/2026/12/Pozezina-Novi-Pazar-1024x768.jpg",
+        "photo_caption": "Фото раскопок: Muzej Ras Novi Pazar."
+      },
+      "image_sources": [
+        "https://rtvnp.rs/2026/12/15/na-lokalitetu-pozezina-otkriveni-ostaci-praistorijskog-naselja/212628"
+      ]
+    },
+    {
+      "id": "2026-12-24-antequera-women",
+      "event": "Antequera women and limited local mobility",
+      "source": "https://doi.org/10.1371/journal.pone.0363262",
+      "post": {
+        "format": "rich",
+        "text": "**Две необычные могилы свидетельствуют о высоком положении женщин среди строителей мегалитов**\n\nИспания, Антекера. Анализ зубных белков подтвердил женский пол людей, удостоенных особых погребений. Для одной женщины построили выдающуюся раннюю мегалитическую гробницу, для другой переоборудовали более древнее коллективное погребальное сооружение.\n\nИзотопный анализ также показал преимущественно местное происхождение исследованных людей и домашнего скота.\n\n🔗 [PLOS ONE](https://doi.org/10.1371/journal.pone.0363262)",
+        "photo_url": "https://imagenes.elpais.com/resizer/v2/YQ42GUK5VRA6RGVU45DR57AVEA.png?auth=d2dfde659152deb003563ff66ebff34b95f765dd5acaa0d4a128ce700da8f537&width=414",
+        "photo_caption": "Реконструкция: Moisés Belilty Molinos / Grupo ATLAS, Universidad de Sevilla."
+      },
+      "image_sources": [
+        "https://doi.org/10.1371/journal.pone.0363262"
+      ],
+      "image_note": "Проверить доступность исходного изображения; альтернатива — оригинальное фото погребения: https://imagenes.elpais.com/resizer/v2/57PPSXSLFFHKNOJLCBRMSUV2AI.JPG?auth=f7d4a12e74cee1b7f2c04033c9f492371b442c704e0c3e568b8c67a057875620&width=414 (Miguel Ángel Blanco de la Rubia), или фигуры из PLOS ONE."
+    },
+    {
+      "id": "2026-12-24-vetlyanka-srubnaya",
+      "event": "Vetlyanka Srubnaya rich female burial, empty timber chamber",
+      "source": "https://450media.ru/rubric/kultura/arheologi-izuchayut-unikalnoe-zahoronenie-zhenschiny-iz-srubnoy-aristokratii-pod-samaroy.html",
+      "post": {
+        "format": "rich",
+        "text": "**Под Самарой исследуют погребение знатной женщины срубной культуры**\n\nВ кургане у Ветлянки обнаружили погребальную камеру женщины 35–40 лет, жившей около 4 000 лет назад. При ней находились золотые украшения, у ног — останки младенца или плода.\n\nНеподалёку археологи раскопали ещё более крупную деревянную камеру, но без останков погребённого — возможно, кенотаф или разграбленную могилу.\n\n🔗 [450media](https://450media.ru/rubric/kultura/arheologi-izuchayut-unikalnoe-zahoronenie-zhenschiny-iz-srubnoy-aristokratii-pod-samaroy.html)",
+        "photo_url": "https://450media.ru/publications/6b256ff9008a98.86314172/1qZ3JOS2YQPBvxn5mJCVB4LDc2LvwoqtrO7mxQv4lT9xvEo_KHi4IaczGs-YO9-gyTk6KtIeNi-wDH_HGIxv2ziNqxMe7g-2Bewd3xaoXbJG06jj1o2XTlUpwq3Qe-G.jpg",
+        "photo_caption": "Фото: Александр Попов / «Археология Русской равнины», 450media."
+      },
+      "image_sources": [
+        "https://450media.ru/rubric/kultura/arheologi-izuchayut-unikalnoe-zahoronenie-zhenschiny-iz-srubnoy-aristokratii-pod-samaroy.html"
+      ],
+      "image_note": "Прямую ссылку сверить с материалом: второе оригинальное фото https://450media.ru/publications/6b256ff900b3c4.18393842/dzblhDtsSBS3H9HM5vSYMHDCDDSd-3V0MAawywaRoKagQ3OuXit3B_CA3rnYCNccSA10QDHOdo72rznTRqG_cbLm-mgka4WT0lnpTVS39oxeAv8ghridw4BwP.jpg."
+    },
+    {
+      "id": "2026-12-24-ojo-guarena",
+      "event": "Ojo Guareña Prince older than belt",
+      "source": "https://archaeologymag.com/2026/12/spains-cave-prince-died-before-his-belt-was-made/",
+      "post": {
+        "format": "rich",
+        "text": "**Испанский пещерный «принц» умер за несколько столетий до изготовления своего пояса**\n\nСкелет молодого мужчины нашли в 1976 году в пещерной системе Охо-Гуаренья. Бронзовая застёжка и богато оформленный пояс поблизости позволили отнести находку к железному веку.\n\nНовая радиоуглеродная датировка помещает смерть человека в поздний бронзовый век, между 1100 и 900 годами до н. э. Прежняя реконструкция его биографии оказалась основана на вещах, которые не обязательно ему принадлежали.\n\n🔗 [Archaeology Magazine](https://archaeologymag.com/2026/12/spains-cave-prince-died-before-his-belt-was-made/)"
+      },
+      "image_sources": [
+        "https://archaeologymag.com/2026/12/spains-cave-prince-died-before-his-belt-was-made/"
+      ],
+      "image_note": "Получить оригинальное архивное фото José Luis Uribarri / De Luis Mariño et al., Complutum 2026 (CC BY 4.0) из статьи или связанной публикации."
+    },
+    {
+      "id": "2026-12-24-mahidpur",
+      "event": "Mahidpur surface survey Chalcolithic pottery",
+      "source": "https://www.freepressjournal.in/indore/ancient-pottery-stone-tools-among-4000-year-old-archaeological-remains-discovered-in-mps-mahidpur",
+      "post": {
+        "format": "rich",
+        "text": "**В Индии выявили следы поселения эпохи энеолита**\n\nВ Махидпуре, штат Мадхья-Прадеш, исследователи обнаружили микролиты и характерные образцы керамики, в том числе культуры Мальва. Возраст наиболее древних материалов предварительно оценивается в 4 000 лет.\n\nНаходки разных эпох свидетельствуют о длительном освоении этой территории.\n\n🔗 [Free Press Journal](https://www.freepressjournal.in/indore/ancient-pottery-stone-tools-among-4000-year-old-archaeological-remains-discovered-in-mps-mahidpur)",
+        "photo_url": "https://media.assettype.com/freepressjournal/2026-12-22/1qcmd2f6/21-Dec-%E2%80%93-Alot-%E2%80%93-remains.jpg?width=1200",
+        "photo_caption": "Фото: Free Press Journal."
+      },
+      "image_sources": [
+        "https://www.freepressjournal.in/indore/ancient-pottery-stone-tools-among-4000-year-old-archaeological-remains-discovered-in-mps-mahidpur"
+      ],
+      "image_note": "Проверить доступность исходного изображения."
+    },
+    {
+      "id": "2026-12-24-tenkasi-urns",
+      "event": "Malaiyadipatti Tenkasi 30 burial urns and extension request",
+      "source": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/22/30-burial-urns-unearthed-at-malaiyadipatti-excavation-site-in-tenkasi",
+      "post": {
+        "format": "rich",
+        "text": "**Индийские археологи обнаружили сразу 30 погребальных урн**\n\nМалаиядипатти, штат Тамилнад. На памятнике, где недавно нашли два древних скелета, раскопали скопление погребальных сосудов, некоторые из которых имеют необычные крючкообразные выступы возле горловины.\n\nВсего на памятнике выявлено уже более 5 000 находок. Археологи запросили продление раскопок ещё на год.\n\n🔗 [The New Indian Express](https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/22/30-burial-urns-unearthed-at-malaiyadipatti-excavation-site-in-tenkasi)\n🔗 [Продление раскопок](https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/23/tamil-nadu-seeks-another-year-for-tenkasi-dig-as-finds-exceed-5k)",
+        "photo_url": "https://cf-images.assettype.com/newindianexpress%2F2026-12-22%2Fbjqg8xrc%2FWhatsApp-Image-2026-12-22-at-9.12.34-AM.jpeg?auto=format%2Ccompress&fit=max&w=480",
+        "photo_caption": "Фото: EPS."
+      },
+      "image_sources": [
+        "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/22/30-burial-urns-unearthed-at-malaiyadipatti-excavation-site-in-tenkasi",
+        "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/23/tamil-nadu-seeks-another-year-for-tenkasi-dig-as-finds-exceed-5k"
+      ],
+      "image_note": "Проверить доступность и релевантность оригинальной фотографии."
+    },
+    {
+      "id": "2026-12-24-bac-ninh-boat",
+      "event": "Ha Man double-hulled boat preliminary radiocarbon dates",
+      "source": "https://www.vietnam.vn/en/thuyen-co-hai-than-o-bac-ninh-co-nien-dai-khoang-the-ky-iiiii-sau-cong-nguyen",
+      "post": {
+        "format": "rich",
+        "text": "**Во Вьетнаме определили возраст древнего двухкорпусного судна**\n\nДва параллельных деревянных корпуса длиной более 16 м каждый обнаружены в провинции Бакнинь. На международной конференции 22 декабря объявили предварительные результаты радиоуглеродного анализа: II–III века н. э.\n\nНаходка может существенно дополнить представления о судостроении древней Юго-Восточной Азии.\n\n🔗 [Vietnam.vn](https://www.vietnam.vn/en/thuyen-co-hai-than-o-bac-ninh-co-nien-dai-khoang-the-ky-iiiii-sau-cong-nguyen)\n🔗 [Конференция](https://www.vietnam.vn/en/phat-hien-moi-ve-thuyen-co-bac-ninh-chuyen-gia-quoc-te-noi-bao-ton-ngay)",
+        "photo_url": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/22/1797924331307_thuyen-co-233jpg-1760715811239.jpeg",
+        "photo_caption": "Фото из сообщения Vietnam.vn."
+      },
+      "image_sources": [
+        "https://www.vietnam.vn/en/thuyen-co-hai-than-o-bac-ninh-co-nien-dai-khoang-the-ky-iiiii-sau-cong-nguyen",
+        "https://www.vietnam.vn/en/phat-hien-moi-ve-thuyen-co-bac-ninh-chuyen-gia-quoc-te-noi-bao-ton-ngay"
+      ],
+      "image_note": "Проверить, что фото именно судна; другое оригинальное фото: https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/22/1797924334126_thuyen-002jpg-1760715828212.jpeg"
+    },
+    {
+      "id": "2026-12-24-moche-priestess",
+      "event": "Moche Burial Ceremony Kneeler warrior to priestess",
+      "source": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/moche-burial-ceremony-revisited-new-iconographic-and-archaeological-perspectives-from-san-jose-de-moro-jequetepeque-valley-peru/7D3FAA3F70BA108A84695BC8BF150BB4",
+      "post": {
+        "format": "rich",
+        "text": "**На керамике цивилизации Моче воин со временем превратился в жрицу**\n\nИсследовав все 18 известных сосудов с изображением погребальной церемонии, археологи проследили изменение одного из её главных персонажей: первоначально это мужчина в воинском облачении, позднее — женщина в ритуальном уборе.\n\nВозможно, изменение отражает рост религиозной и общественной роли жриц в древнем Перу.\n\n🔗 [Latin American Antiquity](https://www.cambridge.org/core/journals/latin-american-antiquity/article/moche-burial-ceremony-revisited-new-iconographic-and-archaeological-perspectives-from-san-jose-de-moro-jequetepeque-valley-peru/7D3FAA3F70BA108A84695BC8BF150BB4)",
+        "photo_url": "https://scx1.b-cdn.net/csz/news/800a/2026/ancient-moche-pottery-1.jpg",
+        "photo_caption": "Изображения сосудов: Castillo Butters & Muro Ynoñán, 2026."
+      },
+      "image_sources": [
+        "https://www.cambridge.org/core/journals/latin-american-antiquity/article/moche-burial-ceremony-revisited-new-iconographic-and-archaeological-perspectives-from-san-jose-de-moro-jequetepeque-valley-peru/7D3FAA3F70BA108A84695BC8BF150BB4"
+      ]
+    }
+  ]
+}
