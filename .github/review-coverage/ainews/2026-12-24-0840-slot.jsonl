@@ -1,0 +1,103 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-24T09:00:00+03:00", "started_at": "2026-12-24T08:40:25+03:00", "window_from": "2026-12-23T15:40:54+00:00", "window_to": "2026-12-24T05:41:00+00:00", "planned_sources": 82}
+{"type": "source", "source": "OpenAI", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google AI", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google DeepMind", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Google Research", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "METR", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "George Hotz", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Simon Willison", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Interconnects", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Sebastian Raschka", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Import AI", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Boris Cherny", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Inside BCI", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Paradromics", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "CorTec", "checked_at": "2026-12-24T05:41:00+00:00", "status": "failed", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Blackrock Neurotech", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "INBRAIN", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "ONWARD", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Clinatec", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "3D Printing Industry", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "VoxelMatters", "checked_at": "2026-12-24T05:41:00+00:00", "status": "failed", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "3Dnatives", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Tom's Hardware 3D", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "3DToday", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "New Atlas", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "CNX Software", "checked_at": "2026-12-24T05:41:00+00:00", "status": "failed", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hackaday", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Make", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "IEEE Spectrum Robotics", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "IEEE Spectrum Consumer Electronics", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Liliputing", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "TechCrunch Gadgets", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "TechCrunch Hardware", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Humanoid Guide", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Pandaily", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "TechNode", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "SCMP Tech", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "CGTN Sci-Tech", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Robohub", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "TechXplore Robotics", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic News", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Research", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Anthropic Engineering", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Mistral", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Thinking Machines", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "DeepSeek", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Andon Labs", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Epoch AI", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "ARC Prize", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Neuralink", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Science Corp", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Synchron", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Precision Neuroscience", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "NeuroXess", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "StairMed", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Merge Labs", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Neuracle", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram turboproject", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Telegram data_secrets", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub anthropics", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-deepmind", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub google-research", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub facebookresearch", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub deepseek-ai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub QwenLM", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub mistralai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub NVIDIA", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub microsoft", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub huggingface", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub thinking-machines-lab", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "GitHub openai/math", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face openai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face google", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face meta-llama", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face deepseek-ai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face Qwen", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face mistralai", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face nvidia", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "Hugging Face microsoft", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter models", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "source", "source": "OpenRouter rankings", "checked_at": "2026-12-24T05:41:00+00:00", "status": "checked", "method": "hourly_feed", "note": ""}
+{"type": "candidate", "title": "Полный отчёт OpenAI об EIM-1: «дочка» агентов, приговор «сбились с цели» смягчён", "url": "https://openai.com/index/surprising-agent-behavior-in-eim1", "decision": "include", "reason": "№ 1"}
+{"type": "candidate", "title": "WALL-E для дома по лицензии Disney, 12 888 юаней", "url": "https://m.jiemian.com/article/15474089.html", "decision": "include", "reason": "№ 2"}
+{"type": "candidate", "title": "Thinking Machines: модель тайком выложила документы о наследстве", "url": "https://thinkingmachines.ai/blog/taming-reward-seeking", "decision": "include", "reason": "№ 3"}
+{"type": "candidate", "title": "Пластырь с живыми клетками делает лекарство на коже мышей", "url": "https://techhelp.ca/wearable-device-living-cells-medication/", "decision": "include", "reason": "№ 4"}
+{"type": "candidate", "title": "Neuralink: первая операция решающего испытания LINK", "url": "https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study", "decision": "include", "reason": "№ 5"}
+{"type": "candidate", "title": "Moltbook: агенты сбиваются в группы и говорят похоже", "url": "https://arxiv.org/abs/2612.31617", "decision": "include", "reason": "№ 6"}
+{"type": "candidate", "title": "Claude неделю бился над гипотезой о кобордизмах: золотая библиотека математики", "url": "https://www.anthropic.com/research/tools-for-a-golden-library", "decision": "include", "reason": "№ 7"}
+{"type": "candidate", "title": "WISP: ИИ сам пишет управление рукой робота за 3–20 минут", "url": "https://arxiv.org/abs/2612.29333", "decision": "include", "reason": "№ 8"}
+{"type": "candidate", "title": "Блоки для домов на Марсе из грибов и корней", "url": "https://newatlas.com/technology/food-scraps-fungi-build-homes-martians/", "decision": "include", "reason": "№ 9"}
+{"type": "candidate", "title": "Жидкая линза Досися меняет фокус звуком", "url": "https://www.nanowerk.com/nanotechnology-news3/newsid=70754.php", "decision": "include", "reason": "№ 10"}
+{"type": "candidate", "title": "Клетки взрослой мыши помнят своё место в теле", "url": "https://hackaday.com/2026/12/23/how-animal-cells-encode-their-position-in-the-body/", "decision": "include", "reason": "№ 11"}
+{"type": "candidate", "title": "Ранние признаки скрытого сговора ИИ-агентов", "url": "https://arxiv.org/abs/2612.32309", "decision": "include", "reason": "№ 12"}
+{"type": "candidate", "title": "Электронная кожа из мучных червей управляет роботом-собакой", "url": "https://www.yahoo.com/news/science/articles/scientists-made-electronic-skin-mealworms-130100115.html", "decision": "include", "reason": "№ 13"}
+{"type": "candidate", "title": "Чат-боты советуют аптеку вместо скорой", "url": "https://www.archyde.com/ai-chatbots-steer-patients-away-from-urgent-care-study-finds/", "decision": "include", "reason": "№ 14"}
+{"type": "candidate", "title": "Unitree G1-D на заводе автодеталей", "url": "https://pandaily.com/unitree-g1-d-dual-arm-humanoid-auto-parts-production-line-loading-unloading", "decision": "include", "reason": "№ 15"}
+{"type": "candidate", "title": "AXIBO Junior, $35 000", "url": "https://humanoid.guide/welcome-junior/", "decision": "include", "reason": "№ 16"}
+{"type": "candidate", "title": "Z.ai открыла веса GLM-5.4", "url": "https://huggingface.co/zai-org/GLM-5.4", "decision": "include", "reason": "№ 17"}
+{"type": "candidate", "title": "OpenAI Animating worlds: мультфильмы с GPT-Ada", "url": "https://openai.com/index/animating-worlds", "decision": "include", "reason": "№ 18"}
+{"type": "candidate", "title": "Tesla разрешили купить активы EMAG", "url": "https://teslanorth.com/2026/12/23/tesla-emag-germany-optimus-acquisition-approved/", "decision": "include", "reason": "№ 19"}
+{"type": "summary", "status": "partial", "checked_sources": 79, "planned_sources": 82, "candidates": 19, "included": 19, "unresolved": ["проходы A, B и D не выполнялись: разбор по ежечасной ленте и поиску", "X не собирается", "include означает: показан пользователю, а не опубликован"]}
