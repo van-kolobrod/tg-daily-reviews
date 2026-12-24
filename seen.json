@@ -2276,7 +2276,9 @@
 "https://t.me/turboproject/5907",
 "https://t.me/turboproject/5908",
 "https://t.me/turboproject/5909",
-"https://t.me/turboproject/5910"
+"https://t.me/turboproject/5910",
+"https://t.me/turboproject/5911",
+"https://t.me/turboproject/5912"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2310,7 +2312,8 @@
 "https://t.me/data_secrets/10615",
 "https://t.me/data_secrets/10616",
 "https://t.me/data_secrets/10617",
-"https://t.me/data_secrets/10622"
+"https://t.me/data_secrets/10622",
+"https://t.me/data_secrets/10623"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -4193,7 +4196,8 @@
 "https://www.voxelmatters.com/shining-3d-to-highlight-metrology-and-einstar-scanners-at-ces-2027/",
 "https://www.voxelmatters.com/airion-uses-am-to-adapt-its-airus-relief-system-for-u-2-pilots/",
 "https://www.voxelmatters.com/u-s-navy-expands-shipboard-additive-manufacturing-capabilities/",
-"https://www.voxelmatters.com/quantum-systems-reaches-11bn-valuation-in-series-d-extension/"
+"https://www.voxelmatters.com/quantum-systems-reaches-11bn-valuation-in-series-d-extension/",
+"https://www.voxelmatters.com/neva-3d-printed-housing-modules-made-100-from-local-materials/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4449,7 +4453,8 @@
 "https://hackaday.com/2026/12/23/merry-christmascene/",
 "https://hackaday.com/2026/12/24/fixture-based-3d-printing-for-no-supports/",
 "https://hackaday.com/2026/12/24/the-voyager-1-spacecraft-returns-science-data-again/",
-"https://hackaday.com/2026/12/24/this-week-in-security-holiday-family-security-litellm-octoprint-signal-proofs/"
+"https://hackaday.com/2026/12/24/this-week-in-security-holiday-family-security-litellm-octoprint-signal-proofs/",
+"https://hackaday.com/2026/12/24/first-stem-project-two-coils-one-transistor-no-soldering/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4463,7 +4468,8 @@
 "https://makezine.com/article/maker-news/11-maker-gifts-for-the-holidays/",
 "https://makezine.com/projects/minimalistic-internet-radio/",
 "https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/",
-"https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/"
+"https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
+"https://makezine.com/projects/1802-animated-face-card-blinks-without-code/"
 ],
 "Merge Labs": [
 "https://www.merge.io/blog#Introducing Merge Labs",
