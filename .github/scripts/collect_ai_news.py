@@ -39,6 +39,15 @@ FEEDS = {
     "Sebastian Raschka": "https://magazine.sebastianraschka.com/feed",
     "Import AI": "https://jack-clark.net/feed/",
     "Boris Cherny": "https://borischerny.com/feed.xml",
+    "One Useful Thing": "https://www.oneusefulthing.org/feed",
+    "Understanding AI": "https://www.understandingai.org/feed",
+    "Zvi Mowshowitz": "https://thezvi.wordpress.com/feed/",
+    "Alignment Forum": "https://www.alignmentforum.org/feed.xml",
+    "The Decoder": "https://the-decoder.com/feed/",
+    "IEEE Spectrum AI": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+    "Microsoft Research": "https://www.microsoft.com/en-us/research/blog/feed/",
+    "AIhub": "https://aihub.org/feed/",
+    "Hacker News 300+": "https://hnrss.org/frontpage?points=300",
 }
 # source: (page, pattern of article paths)
 PAGES = {
@@ -51,6 +60,14 @@ PAGES = {
     "Andon Labs": ("https://andonlabs.com/publications", r"/blog/[\w.-]+"),
     "Epoch AI": ("https://epoch.ai/gradient-updates", r"/gradient-updates/[\w.-]+"),
     "ARC Prize": ("https://arcprize.org/blog", r"/blog/[\w.-]+"),
+    "Anthropic Alignment": ("https://alignment.anthropic.com/", r"/20\d\d/[\w.-]+/?"),
+    "Transformer Circuits": ("https://transformer-circuits.pub/", r"/20\d\d/[\w.-]+/(?:index\.html)?"),
+    "Anthropic Red Team": ("https://www.anthropic.com/research/team/frontier-red-team", r"/research/[\w.-]+"),
+    "Physical Intelligence": ("https://www.pi.website/blog", r"/blog/[\w.-]+"),
+    "Palisade Research": ("https://palisaderesearch.org/blog", r"/blog/[\w.-]+"),
+    "Apollo Research": ("https://www.apolloresearch.ai/blog", r"/blog/[\w.-]+"),
+    "Ai2": ("https://allenai.org/blog", r"/blog/[\w.-]+"),
+    "Sakana AI": ("https://sakana.ai/blog/", r"/[\w.-]+/"),
 }
 # Links to press articles on other sites, without social networks.
 PRESS = r"https://(?!(?:[\w-]+\.)*(?:{own}|linkedin|twitter|x|instagram|facebook|bsky|threads|google|apple)\.)[^/]+/.{{12,}}"
