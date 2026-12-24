@@ -1,0 +1,60 @@
+name: Collect archaeology news
+
+# Discovery only: no Telegram or model tokens.
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/collect-archaeology.yml'
+      - '.github/scripts/collect_archaeology.py'
+      - '.github/scripts/archaeology_sources.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-archaeology
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      FEED: /tmp/archaeology-feed
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/collect_archaeology.py selftest
+      - name: Open the feed branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init -q -b archaeology-feed "$FEED"
+          cd "$FEED"
+          git remote add origin "$remote"
+          code=0; git ls-remote --exit-code --heads origin archaeology-feed || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch -q --depth 1 origin archaeology-feed
+            git reset -q --hard FETCH_HEAD
+          elif [ "$code" != 2 ]; then
+            exit "$code"
+          fi
+          git remote remove origin
+      - run: python3 .github/scripts/collect_archaeology.py collect "$FEED"
+      - name: Save the feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$FEED"
+          git add items.jsonl status.json coverage/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Update archaeology discovery feed"
+          git push -q "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/archaeology-feed
