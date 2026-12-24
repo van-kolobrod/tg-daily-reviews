@@ -18,11 +18,12 @@ import xml.etree.ElementTree as ET
 
 SOURCES = Path(__file__).with_name("archaeology_sources.json")
 AGENT = "RoboreviewArchaeology/1.0 (+https://github.com/van-kolobrod/tg-daily-reviews)"
-CROSSREF_SLOTS = BoundedSemaphore(3)
+CROSSREF_SLOTS = BoundedSemaphore(1)
+SEARCH_SLOTS = BoundedSemaphore(2)
 KEEP = timedelta(days=45)
 NEWS_WINDOW = timedelta(days=7)
 JOURNAL_WINDOW = timedelta(days=30)
-KEYWORDS = re.compile(r"archaeolog|archeolog|prehistor|palaeo|paleo|mesolith|neolith|chalcolith|bronze age|iron age|stone age|ancient (?:dna|genom|human|population|civilization|ancestry|genetic)|hominin|neanderthal|denisovan|lithic|hunter.gatherer|excavation|archéolog|préhistor|prähistor|archäolog|arqueolog|arkeolo|археолог|палеолит|мезолит|неолит|энеолит|древн|考古|발굴|حفريات|पुरातत्व", re.I)
+KEYWORDS = re.compile(r"archaeolog|archeolog|archaeogenet|archaeometric|archaeobotan|archaeozool|archeogenet|prehistor|palaeo|paleo|mesolith|neolith|chalcolith|bronze age|iron age|stone age|ancient (?:dna|genom|human|population|civilization|ancestry|genetic)|hominin|neanderthal|denisovan|lithic|hunter.gatherer|excavation|archéolog|préhistor|prähistor|archäolog|arqueolog|arkeolo|археолог|палеолит|мезолит|неолит|энеолит|древн|раскоп|ископаем|дольмен|курган|артефакт|городищ|петроглиф|考古|発掘|遺跡|발굴|고고학|حفريات|آثار|اكتشاف أثري|पुरातत्व|उत्खनन|khảo cổ|arkeolog|fouill|prehist|Ausgrabung|wykopalisk", re.I)
 ARTICLE = re.compile(r"/(?:articles?|news|blog|actualit[eé]s?|noticias|noticia|nachrichten|presse|press|story|stories|research|releases|novosti|novost|publication|posts?|article-pdf|doi|lot|auction|catalogue|catalog|podcast|episode|watch)(?:/|\.|[-_])|/\d{4}/\d{1,2}/|/science/article/|/10\.\d{4,9}/|/article/view/|/cms/c_\d+/|/n\d+\.html", re.I)
 TRACK = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"}
 NO_TITLE = re.compile(r"^(?:read more|more|latest|news|home|learn more|читать далее|подробнее|новости|главная|view all|all articles|next page|previous page)$", re.I)
@@ -73,6 +74,30 @@ def item(title, url, published=None, **extra):
 
 
 def fetch(url):
+    host = urlsplit(url).hostname
+    if host == "api.crossref.org":
+        with CROSSREF_SLOTS:
+            return rate_limited_fetch(url, 1.2)
+    if host == "news.google.com":
+        with SEARCH_SLOTS:
+            return rate_limited_fetch(url, 0.3)
+    return get(url)
+
+
+def rate_limited_fetch(url, delay):
+    # Honor server throttling with bounded retries and spread requests out.
+    for attempt in range(3):
+        sleep(delay)
+        try:
+            return get(url)
+        except HTTPError as e:
+            if e.code not in (429, 503) or attempt == 2:
+                raise
+            retry = e.headers.get("Retry-After", "")
+            sleep(min(20, max(2 ** (attempt + 1), int(retry) if retry.isdigit() else 0)))
+
+
+def get(url):
     # Only unauthenticated public HTTP resources; cap response size.
     with urlopen(Request(url, headers={"User-Agent": AGENT, "Accept": "*/*"}), timeout=18) as r:
         data = r.read(8_000_001)
@@ -82,7 +107,13 @@ def fetch(url):
 
 
 def parse_feed(body, base):
-    root = ET.fromstring(body)
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        # Some RSS feeds contain unescaped ampersands or invalid control bytes.
+        repaired = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-fA-F]+);)", "&amp;", body)
+        repaired = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", repaired)
+        root = ET.fromstring(repaired)
     tag = lambda node: node.tag.rsplit("}", 1)[-1]
     if tag(root) not in ("rss", "RDF", "feed"):
         raise ValueError("not RSS/Atom")
@@ -144,7 +175,7 @@ class Page(HTMLParser):
                 pass
             self.script = None
 
-    def candidates(self, journal=False):
+    def candidates(self, journal=False, path_pattern=None):
         rows = []
         def visit(obj):
             if isinstance(obj, list):
@@ -172,11 +203,18 @@ class Page(HTMLParser):
             u = urlsplit(url)
             if u.hostname != urlsplit(self.base).hostname:
                 continue
-            if not ARTICLE.search(u.path) and not (journal and ("10." in u.path or "/pii/" in u.path)):
+            if not ARTICLE.search(u.path) and not (journal and ("10." in u.path or "/pii/" in u.path)) and not (path_pattern and re.search(path_pattern, u.path, re.I)):
                 continue
             if canonical(url) == canonical(self.base):
                 continue
-            r = item(title, url, date_kind="unknown")
+            match = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})(?:/|$)", u.path)
+            inferred = None
+            if match:
+                try:
+                    inferred = stamp(datetime(*map(int, match.groups()), tzinfo=timezone.utc))
+                except ValueError:
+                    pass
+            r = item(title, url, inferred, date_kind="path_date" if inferred else "unknown")
             if r:
                 rows.append(r)
         return rows
@@ -204,15 +242,13 @@ def index(source, start, now):
                  "rows": 100, "cursor": cursor,
                  "select": "DOI,title,container-title,published-online,published,issued,published-print,abstract"}
         url = "https://api.crossref.org/journals/" + source["issn"] + "/works?" + urlencode(query)
-        with CROSSREF_SLOTS:
-            try:
-                data = json.loads(fetch(url)[0])["message"]
-            except HTTPError as e:
-                if e.code not in (429, 503):
-                    raise
-                sleep(2)
-                data = json.loads(fetch(url)[0])["message"]
-        records = data["items"]
+        try:
+            data = json.loads(fetch(url)[0])["message"]
+            records = data["items"]
+        except Exception as e:
+            if not scanned:
+                raise
+            return rows, {"status": "partial_error", "scanned": scanned, "error": clean(str(e))[:500]}
         scanned += len(records)
         for record in records:
             titles = record.get("title", [])
@@ -254,10 +290,9 @@ def scan(source, now, prior=None):
     def attempt(kind, url, action):
         try:
             rows, metadata = action()
-            if source.get("broad"):
+            if (source.get("broad") or (group == "A" and kind == "domain_search")) and kind != "crossref":
                 # Preserve Crossref results already matched against abstracts.
-                if kind != "crossref":
-                    rows = [r for r in rows if KEYWORDS.search(r["title"])]
+                rows = [r for r in rows if KEYWORDS.search(r["title"])]
             for row in rows:
                 row["source"] = source["name"]
                 row["group"] = group
@@ -283,7 +318,7 @@ def scan(source, now, prior=None):
             p = Page(actual)
             p.feed(body)
             advertised.extend(p.feeds)
-            rows = p.candidates(group == "A")
+            rows = p.candidates(group == "A", source.get("path_pattern"))
             return rows, {"status": "ok" if rows else "no_parseable_entries"}
         attempt("page", source["page"], page)
         for url in dict.fromkeys(([source["feed"]] if source.get("feed") else []) + advertised[:3]):
@@ -307,14 +342,16 @@ def scan(source, now, prior=None):
                 if domain.endswith(suffix):
                     local, country, words = locale
                     break
-            terms = " (" + words + ")" if group in ("B", "C") else ""
+            terms = " (" + words + ")" if group in ("B", "C", "A") else ""
+            if group == "A":
+                terms += ' "' + source["name"] + '"'
             # Restrict a shared host, such as YouTube, to the source name.
             if domain.endswith("youtube.com"):
                 terms += ' "' + source["name"] + '"'
             url = search_url("site:" + domain + terms + " after:" + str(start.date()), local, country)
             attempt("domain_search", url, lambda: feed(url))
 
-    usable = any(m["status"] == "ok" for m in methods)
+    usable = any(m["status"] == "ok" or (m["status"] in ("truncated", "partial_error") and m.get("count", 0) > 0) for m in methods)
     direct = [m for m in methods if m["method"] in ("page", "feed") and m["status"] == "ok"]
     # Even a successful automated scrape cannot certify the editorial A-D pass.
     status = "partial" if usable else "unavailable"
@@ -347,7 +384,7 @@ def merge(old, new, now):
         if prior:
             if sighting not in prior["sightings"]:
                 prior["sightings"].append(sighting)
-            if prior["published"] is None and row["published"]:
+            if (prior["published"] is None or (prior["date_kind"] == "path_date" and row["date_kind"] != "path_date")) and row["published"]:
                 prior["published"] = row["published"]
                 prior["date_kind"] = row["date_kind"]
             prior["last_seen"] = stamp(now)
@@ -379,7 +416,20 @@ def collect(directory):
             coverage.append(result)
             print(source["group"], source["name"], result["status"], flush=True)
     coverage.sort(key=lambda r: (r["group"], r["name"]))
-    rows, additions = merge(read_jsonl(directory / "items.jsonl"), candidates, now)
+    old = read_jsonl(directory / "items.jsonl")
+    # On upgrade remove only clearly out-of-scope general-source results;
+    # the previous feed commit remains accessible, and genuine alternate
+    # sightings from specialist sources are kept.
+    source_by_name = {s["name"]: s for s in sources}
+    def relevant(row):
+        if KEYWORDS.search(row["title"]):
+            return True
+        return any(s["method"] == "crossref" or
+                   (not source_by_name.get(s["source"], {}).get("broad") and
+                    not (s["group"] == "A" and s["method"] == "domain_search"))
+                   for s in row["sightings"])
+    old = [r for r in old if relevant(r)]
+    rows, additions = merge(old, candidates, now)
     write_jsonl(directory / "items.jsonl", rows)
     report = {"checked_at": stamp(now), "completed_at": stamp(), "status": "partial",
               "sources_total": len(sources), "sources_attempted": len(coverage),
@@ -416,6 +466,8 @@ def selftest():
     p.feed('<link rel="alternate" type="application/rss+xml" href="/rss"><a href="/news/one"><h2>Mesolithic throwing sticks</h2></a><script type="application/ld+json">{"@type":"NewsArticle","headline":"Ancient bone tools","url":"/news/three","datePublished":"2026-12-23"}</script>')
     assert p.feeds == ["https://example.org/rss"]
     assert len(p.candidates()) == 2
+    broken = rss.replace("Mesolithic throwing sticks", "Mesolithic & throwing sticks")
+    assert parse_feed(broken, "https://example.org/")[0]["title"] == "Mesolithic & throwing sticks"
     a, b = parse_feed(rss, "https://example.org/"), parse_feed(atom, "https://example.org/")
     assert a[0]["id"] == "https://example.org/news/one" and b[0]["published"].startswith("2026-12-23")
     for row in a+b+p.candidates():

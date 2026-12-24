@@ -3,19 +3,22 @@
     "name": "Archaeological and Anthropological Sciences",
     "group": "A",
     "page": "https://link.springer.com/journal/12520/articles",
-    "issn": "1866-9557"
+    "issn": "1866-9557",
+    "feed": "https://link.springer.com/search.rss?facet-journal-id=12520"
   },
   {
     "name": "Journal of Archaeological Science",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/journal-of-archaeological-science/articles-in-press",
-    "issn": "0305-4403"
+    "issn": "0305-4403",
+    "feed": "https://rss.sciencedirect.com/publication/science/03054403"
   },
   {
     "name": "Journal of Archaeological Science: Reports",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/journal-of-archaeological-science-reports/articles-in-press",
-    "issn": "2352-409X"
+    "issn": "2352-409X",
+    "feed": "https://rss.sciencedirect.com/publication/science/2352409X"
   },
   {
     "name": "Antiquity",
@@ -27,25 +30,29 @@
     "name": "Journal of Human Evolution",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/journal-of-human-evolution/articles-in-press",
-    "issn": "0047-2484"
+    "issn": "0047-2484",
+    "feed": "https://rss.sciencedirect.com/publication/science/00472484"
   },
   {
     "name": "Journal of Paleolithic Archaeology",
     "group": "A",
     "page": "https://link.springer.com/journal/41982/articles",
-    "issn": "2520-8217"
+    "issn": "2520-8217",
+    "feed": "https://link.springer.com/search.rss?facet-journal-id=41982"
   },
   {
     "name": "Quaternary Science Reviews",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/quaternary-science-reviews/articles-in-press",
-    "issn": "0277-3791"
+    "issn": "0277-3791",
+    "feed": "https://rss.sciencedirect.com/publication/science/02773791"
   },
   {
     "name": "Quaternary International",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/quaternary-international/articles-in-press",
-    "issn": "1040-6182"
+    "issn": "1040-6182",
+    "feed": "https://rss.sciencedirect.com/publication/science/10406182"
   },
   {
     "name": "American Antiquity",
@@ -63,7 +70,8 @@
     "name": "African Archaeological Review",
     "group": "A",
     "page": "https://link.springer.com/journal/10437/articles",
-    "issn": "0263-0338"
+    "issn": "0263-0338",
+    "feed": "https://link.springer.com/search.rss?facet-journal-id=10437"
   },
   {
     "name": "Asian Perspectives",
@@ -99,7 +107,8 @@
     "name": "Archaeological Research in Asia",
     "group": "A",
     "page": "https://www.sciencedirect.com/journal/archaeological-research-in-asia/articles-in-press",
-    "issn": "2352-2267"
+    "issn": "2352-2267",
+    "feed": "https://rss.sciencedirect.com/publication/science/23522267"
   },
   {
     "name": "Journal of Field Archaeology",
@@ -118,21 +127,24 @@
     "group": "A",
     "page": "https://www.nature.com/nature/research-articles",
     "issn": "0028-0836",
-    "broad": true
+    "broad": true,
+    "feed": "https://www.nature.com/nature.rss"
   },
   {
     "name": "Nature Communications",
     "group": "A",
     "page": "https://www.nature.com/ncomms/research-articles",
     "issn": "2041-1723",
-    "broad": true
+    "broad": true,
+    "feed": "https://www.nature.com/ncomms.rss"
   },
   {
     "name": "Scientific Reports",
     "group": "A",
     "page": "https://www.nature.com/srep/research-articles",
     "issn": "2045-2322",
-    "broad": true
+    "broad": true,
+    "feed": "https://www.nature.com/srep.rss"
   },
   {
     "name": "Science",
@@ -179,7 +191,7 @@
   {
     "name": "Российская археология",
     "group": "A",
-    "page": "https://journals.rcsi.science/0869-6063/index/index/ru_RU",
+    "page": "https://archaeolog.ru/el-bib/el-cat/el-periodical/ros-arch",
     "issn": "0869-6063"
   },
   {
@@ -216,22 +228,26 @@
     "name": "N+1",
     "group": "B",
     "page": "https://nplus1.ru/",
-    "feed": "https://nplus1.ru/rss"
+    "feed": "https://nplus1.ru/rss",
+    "broad": true
   },
   {
     "name": "Наука",
     "group": "B",
-    "page": "https://naukatv.ru/"
+    "page": "https://naukatv.ru/",
+    "broad": true
   },
   {
     "name": "Научная Россия",
     "group": "B",
-    "page": "https://scientificrussia.ru/"
+    "page": "https://scientificrussia.ru/",
+    "broad": true
   },
   {
     "name": "Новости РАН",
     "group": "B",
-    "page": "https://new.ras.ru/"
+    "page": "https://new.ras.ru/",
+    "broad": true
   },
   {
     "name": "Archaeology Magazine",
@@ -272,17 +288,20 @@
   {
     "name": "EurekAlert!",
     "group": "B",
-    "page": "https://www.eurekalert.org/"
+    "page": "https://www.eurekalert.org/",
+    "broad": true
   },
   {
     "name": "The Conversation",
     "group": "B",
-    "page": "https://theconversation.com/topics/archaeology-17"
+    "page": "https://theconversation.com/topics/archaeology-17",
+    "broad": true
   },
   {
     "name": "Science in Poland",
     "group": "B",
-    "page": "https://scienceinpoland.pl/en"
+    "page": "https://scienceinpoland.pl/en",
+    "broad": true
   },
   {
     "name": "ИА РАН",
@@ -302,7 +321,8 @@
   {
     "name": "РНФ",
     "group": "C",
-    "page": "https://rscf.ru/"
+    "page": "https://rscf.ru/",
+    "broad": true
   },
   {
     "name": "Inrap",
@@ -312,7 +332,8 @@
   {
     "name": "CNRS",
     "group": "C",
-    "page": "https://www.cnrs.fr/"
+    "page": "https://www.cnrs.fr/",
+    "broad": true
   },
   {
     "name": "DAI",
@@ -332,7 +353,8 @@
   {
     "name": "Smithsonian",
     "group": "C",
-    "page": "https://www.si.edu/"
+    "page": "https://www.si.edu/",
+    "broad": true
   },
   {
     "name": "INAH",
@@ -342,22 +364,26 @@
   {
     "name": "Peru Ministerio de Cultura",
     "group": "C",
-    "page": "https://www.gob.pe/cultura"
+    "page": "https://www.gob.pe/cultura",
+    "broad": true
   },
   {
     "name": "FAPESP Pesquisa",
     "group": "C",
-    "page": "https://revistapesquisa.fapesp.br/"
+    "page": "https://revistapesquisa.fapesp.br/",
+    "broad": true
   },
   {
     "name": "IVPP",
     "group": "C",
-    "page": "https://ivpp.cas.cn/xwdt/zhxw/"
+    "page": "https://ivpp.cas.cn/xwdt/zhxw/",
+    "path_pattern": "/(?:xwdt|kyjz)/.*t\\d+_\\d+\\.html"
   },
   {
     "name": "Chinese Academy of Social Sciences",
     "group": "C",
-    "page": "https://www.cssn.cn/"
+    "page": "https://www.cssn.cn/",
+    "broad": true
   },
   {
     "name": "Nara National Research Institute",
@@ -367,27 +393,31 @@
   {
     "name": "Archaeological Survey of India",
     "group": "C",
-    "page": "https://asi.nic.in/"
+    "page": "https://asi.nic.in/pages/PressReleases"
   },
   {
     "name": "ANU",
     "group": "C",
-    "page": "https://www.anu.edu.au/"
+    "page": "https://www.anu.edu.au/",
+    "broad": true
   },
   {
     "name": "University of Queensland",
     "group": "C",
-    "page": "https://www.uq.edu.au/"
+    "page": "https://www.uq.edu.au/",
+    "broad": true
   },
   {
     "name": "Flinders University",
     "group": "C",
-    "page": "https://www.flinders.edu.au/"
+    "page": "https://www.flinders.edu.au/",
+    "broad": true
   },
   {
     "name": "EXARC",
     "group": "S",
-    "page": "https://exarc.net/"
+    "page": "https://exarc.net/",
+    "path_pattern": "/(?:issue|journal|ark|article|eurorea)/"
   },
   {
     "name": "Hominides",
@@ -450,272 +480,272 @@
     "group": "D",
     "lang": "ru",
     "country": "RU",
-    "query": "археология раскопки находка Россия Кавказ"
+    "query": "(археология OR раскопки OR археологи) (Россия OR Кавказ)"
   },
   {
     "name": "Европа (EN)",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "archaeology excavation discovery Europe"
+    "query": "(archaeology OR excavation) Europe"
   },
   {
     "name": "Франция",
     "group": "D",
     "lang": "fr",
     "country": "FR",
-    "query": "archéologie fouilles découverte préhistoire"
+    "query": "(archéologie OR fouilles OR préhistoire)"
   },
   {
     "name": "Германия",
     "group": "D",
     "lang": "de",
     "country": "DE",
-    "query": "Archäologie Ausgrabung Fund Steinzeit"
+    "query": "(Archäologie OR Ausgrabung OR Steinzeit)"
   },
   {
     "name": "Италия",
     "group": "D",
     "lang": "it",
     "country": "IT",
-    "query": "archeologia scavi scoperta preistoria"
+    "query": "(archeologia OR scavi OR preistoria)"
   },
   {
     "name": "Испания",
     "group": "D",
     "lang": "es",
     "country": "ES",
-    "query": "arqueología excavación hallazgo prehistoria"
+    "query": "(arqueología OR excavación OR prehistoria)"
   },
   {
     "name": "Польша",
     "group": "D",
     "lang": "pl",
     "country": "PL",
-    "query": "archeologia wykopaliska odkrycie"
+    "query": "(archeologia OR wykopaliska OR prehistoria)"
   },
   {
     "name": "США и Канада",
     "group": "D",
     "lang": "en",
     "country": "US",
-    "query": "archaeology excavation discovery United States Canada"
+    "query": "(archaeology OR excavation) (\"United States\" OR Canada OR American)"
   },
   {
     "name": "Мексика и Центральная Америка",
     "group": "D",
     "lang": "es",
     "country": "MX",
-    "query": "arqueología hallazgo excavación México Centroamérica"
+    "query": "(arqueología OR arqueológico OR excavación) (México OR Guatemala OR Honduras OR Centroamérica)"
   },
   {
     "name": "Южная Америка",
     "group": "D",
     "lang": "es",
     "country": "PE",
-    "query": "arqueología hallazgo Perú Andes Sudamérica"
+    "query": "(arqueología OR arqueológico OR excavación) (Perú OR Andes OR Argentina OR Chile OR Colombia)"
   },
   {
     "name": "Бразилия",
     "group": "D",
     "lang": "pt",
     "country": "BR",
-    "query": "arqueologia descobertas escavações Brasil"
+    "query": "(arqueologia OR arqueológico OR escavação)"
   },
   {
     "name": "Северная Африка",
     "group": "D",
     "lang": "ar",
     "country": "EG",
-    "query": "اكتشاف أثري حفريات آثار مصر شمال أفريقيا"
+    "query": "(آثار OR اكتشاف أثري OR حفريات) (مصر OR المغرب OR تونس OR الجزائر)"
   },
   {
     "name": "Субсахарская Африка",
     "group": "D",
     "lang": "en",
     "country": "ZA",
-    "query": "archaeology discovery excavation Africa ancient"
+    "query": "(archaeology OR archaeological OR palaeoanthropology) Africa"
   },
   {
     "name": "Ближний Восток",
     "group": "D",
     "lang": "ar",
     "country": "SA",
-    "query": "اكتشاف أثري حفريات آثار الشرق الأوسط"
+    "query": "(اكتشاف أثري OR حفريات OR آثار)"
   },
   {
     "name": "Турция",
     "group": "D",
     "lang": "tr",
     "country": "TR",
-    "query": "arkeoloji kazı keşif tarih öncesi"
+    "query": "(arkeoloji OR arkeolojik OR kazı OR tarih öncesi)"
   },
   {
     "name": "Израиль",
     "group": "D",
     "lang": "he",
     "country": "IL",
-    "query": "ארכיאולוגיה תגלית חפירות"
+    "query": "(ארכיאולוגיה OR ארכיאולוגי OR חפירות)"
   },
   {
     "name": "Центральная Азия",
     "group": "D",
     "lang": "ru",
     "country": "KZ",
-    "query": "археология раскопки находки Казахстан Узбекистан Центральная Азия"
+    "query": "(археология OR археологи OR раскопки) (Казахстан OR Узбекистан OR Кыргызстан OR Таджикистан OR Туркменистан)"
   },
   {
     "name": "Индия",
     "group": "D",
     "lang": "hi",
     "country": "IN",
-    "query": "पुरातत्व उत्खनन खोज प्राचीन भारत"
+    "query": "(पुरातत्व OR पुरातात्विक OR उत्खनन)"
   },
   {
     "name": "Южная Азия",
     "group": "D",
     "lang": "en",
     "country": "IN",
-    "query": "archaeology excavation discovery South Asia Pakistan India Sri Lanka"
+    "query": "(archaeology OR archaeological OR excavation) (India OR Pakistan OR Bangladesh OR Sri Lanka)"
   },
   {
     "name": "Китай",
     "group": "D",
     "lang": "zh-CN",
     "country": "CN",
-    "query": "考古 发掘 发现 新石器 旧石器"
+    "query": "(考古 OR 考古发现 OR 旧石器 OR 新石器)"
   },
   {
     "name": "Корея",
     "group": "D",
     "lang": "ko",
     "country": "KR",
-    "query": "고고학 발굴 유적 발견"
+    "query": "(고고학 OR 발굴 OR 유적)"
   },
   {
     "name": "Япония",
     "group": "D",
     "lang": "ja",
     "country": "JP",
-    "query": "考古学 発掘 遺跡 発見"
+    "query": "(考古学 OR 発掘 OR 遺跡)"
   },
   {
     "name": "Юго-Восточная Азия",
     "group": "D",
     "lang": "id",
     "country": "ID",
-    "query": "arkeologi penemuan penggalian Asia Tenggara"
+    "query": "(arkeologi OR arkeolog OR penggalian)"
   },
   {
     "name": "Вьетнам",
     "group": "D",
     "lang": "vi",
     "country": "VN",
-    "query": "khảo cổ phát hiện khai quật"
+    "query": "(khảo cổ OR khai quật OR di tích)"
   },
   {
     "name": "Австралия и Океания",
     "group": "D",
     "lang": "en",
     "country": "AU",
-    "query": "archaeology discovery excavation Australia Oceania"
+    "query": "(archaeology OR archaeological OR excavation) (Australia OR Oceania OR Pacific)"
   },
   {
     "name": "Палеолит",
     "group": "D",
     "lang": "en",
     "country": "US",
-    "query": "Palaeolithic Paleolithic archaeology discovery"
+    "query": "(Palaeolithic OR Paleolithic OR Neanderthal OR Denisovan) archaeology"
   },
   {
     "name": "Мезолит",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "Mesolithic archaeology discovery"
+    "query": "Mesolithic (archaeology OR discovery OR research)"
   },
   {
     "name": "Неолит",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "Neolithic archaeology discovery"
+    "query": "Neolithic (archaeology OR discovery OR research)"
   },
   {
     "name": "Энеолит",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "Chalcolithic Copper Age archaeology discovery"
+    "query": "(Chalcolithic OR Eneolithic OR \"Copper Age\") archaeology"
   },
   {
     "name": "Бронзовый век",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "Bronze Age archaeology discovery"
+    "query": "\"Bronze Age\" (archaeology OR discovery)"
   },
   {
     "name": "Ранний железный век",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "Early Iron Age archaeology discovery"
+    "query": "\"Iron Age\" (archaeology OR discovery)"
   },
   {
     "name": "Древняя ДНК",
     "group": "D",
     "lang": "en",
     "country": "US",
-    "query": "ancient DNA archaeology population ancient genome"
+    "query": "(\"ancient DNA\" OR archaeogenetics OR paleogenomics)"
   },
   {
     "name": "Технологии каменного века",
     "group": "D",
     "lang": "en",
     "country": "GB",
-    "query": "experimental archaeology lithic stone tools prehistoric technology"
+    "query": "(\"experimental archaeology\" OR flintknapping OR \"stone tools\" OR lithic)"
   },
   {
     "name": "Марокко",
     "group": "D",
     "lang": "fr",
     "country": "MA",
-    "query": "archéologie fouilles découverte Maroc"
+    "query": "(archéologie OR fouilles OR préhistoire) Maroc"
   },
   {
     "name": "Египет",
     "group": "D",
     "lang": "ar",
     "country": "EG",
-    "query": "اكتشاف أثري حفائر مصر"
+    "query": "(اكتشاف أثري OR حفائر OR آثار) مصر"
   },
   {
     "name": "Кения и Эфиопия",
     "group": "D",
     "lang": "en",
     "country": "KE",
-    "query": "archaeology palaeoanthropology discovery Kenya Ethiopia"
+    "query": "(archaeology OR palaeoanthropology OR hominin) (Kenya OR Ethiopia)"
   },
   {
     "name": "Казахстан",
     "group": "D",
     "lang": "kk",
     "country": "KZ",
-    "query": "археология қазба жаңа табылған"
+    "query": "(археология OR археологиялық OR қазба)"
   },
   {
     "name": "Иран",
     "group": "D",
     "lang": "fa",
     "country": "IR",
-    "query": "باستان شناسی کشف کاوش"
+    "query": "(باستان شناسی OR باستان‌شناسی OR کاوش)"
   },
   {
     "name": "Таиланд",
     "group": "D",
     "lang": "th",
     "country": "TH",
-    "query": "โบราณคดี ขุดค้น การค้นพบ"
+    "query": "(โบราณคดี OR ขุดค้น OR โบราณสถาน)"
   }
 ]
