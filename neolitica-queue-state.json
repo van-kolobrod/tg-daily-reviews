@@ -5,5 +5,11 @@
     "telegram": "https://t.me/neolitica/2727",
     "receipt": ".github/neolitica-receipts/2026-12-24-toolmaking-language.json",
     "run_id": "51605516638"
+  },
+  "2026-12-24-gre-filla-sin": {
+    "status": "published",
+    "message_id": 2728,
+    "telegram": "https://t.me/neolitica/2728",
+    "run_id": "51642167059"
   }
 }
