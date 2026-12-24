@@ -240,9 +240,16 @@ def search_url(query, lang="en", country="US"):
         "q": query, "hl": lang, "gl": country, "ceid": country + ":" + lang.split("-")[0]})
 
 
-def scan(source, now):
+def scan(source, now, prior=None):
     group = source["group"]
     start = now - (JOURNAL_WINDOW if group == "A" else NEWS_WINDOW)
+    prior = prior or {}
+    # Keep the old attempted boundary through total outages, with a 48h
+    # overlap on recovery. This is acquisition, not editorial coverage.
+    if prior.get("status") == "unavailable":
+        old_start = parse_date(prior.get("window_from"))
+        if old_start:
+            start = min(start, old_start)
     results, methods = [], []
     def attempt(kind, url, action):
         try:
@@ -255,6 +262,7 @@ def scan(source, now):
                 row["source"] = source["name"]
                 row["group"] = group
                 row["method"] = kind
+                row["window_from"] = stamp(start)
                 results.append(row)
             methods.append({"method": kind, "url": url, "count": len(rows), **metadata})
         except Exception as e:
@@ -332,7 +340,7 @@ def merge(old, new, now):
         ident = row["id"]
         d = parse_date(row["published"])
         window = JOURNAL_WINDOW if row["group"] == "A" else NEWS_WINDOW
-        if d and (d < now - window or d > now + timedelta(days=1)):
+        if d and (d < (parse_date(row.get("window_from")) or now - window) or d > now + timedelta(days=1)):
             continue
         sighting = {"source": row["source"], "group": row["group"], "method": row["method"]}
         prior = by_id.get(ident)
@@ -356,8 +364,10 @@ def collect(directory):
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc)
     coverage, candidates = [], []
+    last = directory / "status.json"
+    previous = {r["name"]: r for r in json.loads(last.read_text(encoding="utf-8"))["sources"]} if last.exists() else {}
     with ThreadPoolExecutor(max_workers=12) as pool:
-        tasks = {pool.submit(scan, s, now): s for s in sources}
+        tasks = {pool.submit(scan, s, now, previous.get(s["name"])): s for s in sources}
         for f in as_completed(tasks):
             source = tasks[f]
             try:
@@ -435,6 +445,8 @@ def selftest():
     with patch(__name__ + ".fetch", side_effect=OSError("fixture blocked")):
         found, outcome = scan({"name":"fixture", "group":"D", "query":"test", "lang":"en", "country":"US"}, now)
         assert not found and outcome["status"] == "unavailable"
+        found, recovered = scan({"name":"fixture", "group":"D", "query":"test", "lang":"en", "country":"US"}, now, {"status":"unavailable", "window_from":"2026-11-01T00:00:00+00:00"})
+        assert recovered["window_from"].startswith("2026-11-01")
     # Crossref may return the same cursor; a short page signals completion.
     rec = {"DOI":"10.1234/foo", "title":["Stone tools"], "published-online":{"date-parts":[[2026,12,23]]}}
     with patch(__name__ + ".fetch", side_effect=[
