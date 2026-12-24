@@ -2140,7 +2140,8 @@
 "https://thinkingmachines.ai/news/inkling-2-mini",
 "https://thinkingmachines.ai/news/inkling-2-small",
 "https://thinkingmachines.ai/news/introducing-inkling",
-"https://thinkingmachines.ai/news/inkling-interaction"
+"https://thinkingmachines.ai/news/inkling-interaction",
+"https://thinkingmachines.ai/blog/taming-reward-seeking"
 ],
 "DeepSeek": [
 "https://api-docs.deepseek.com/news/news261214"
@@ -2601,7 +2602,8 @@
 "https://github.com/microsoft/amplifier-client-web",
 "https://github.com/microsoft/XBOX-Unity-NetRumble",
 "https://github.com/microsoft/hve-scenario-zava-cold-chain",
-"https://github.com/microsoft/reviewing-fast-and-slow-data"
+"https://github.com/microsoft/reviewing-fast-and-slow-data",
+"https://github.com/microsoft/FrontierConsultancy"
 ],
 "GitHub huggingface": [
 "https://github.com/huggingface/smol-swarm",
@@ -2644,7 +2646,8 @@
 "https://github.com/thinking-machines-lab/manifolds",
 "https://github.com/thinking-machines-lab/batch_invariant_ops",
 "https://github.com/thinking-machines-lab/tinker-cookbook",
-"https://github.com/thinking-machines-lab/tinker"
+"https://github.com/thinking-machines-lab/tinker",
+"https://github.com/thinking-machines-lab/alignment-evals"
 ],
 "GitHub openai/math": [
 "https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2",
@@ -3391,7 +3394,8 @@
 "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
 "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
 "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
-"https://simonwillison.net/2026/Dec/23/boris-cherny/"
+"https://simonwillison.net/2026/Dec/23/boris-cherny/",
+"https://simonwillison.net/2026/Dec/23/datasette-edit/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -3861,7 +3865,8 @@
 "https://neuralink.com/updates/pager-plays-mindpong",
 "https://www.youtube.com/watch?v=DVvmgjBL74w",
 "https://www.jmir.org/2019/10/e16194/",
-"https://www.youtube.com/watch?v=r-vbh3t7WVI"
+"https://www.youtube.com/watch?v=r-vbh3t7WVI",
+"https://neuralink.com/updates/neuralink-completes-first-surgery-of-link-pivotal-study"
 ],
 "Science Corp": [
 "https://science.xyz/news/biohybrid-parkinsons",
@@ -4179,7 +4184,8 @@
 "https://www.3dnatives.com/en/amt-dyemansion-07122026/",
 "https://www.3dnatives.com/en/artec-jet-norway-07122026/",
 "https://www.3dnatives.com/en/aminsider-vulcanforms-garrett-hawkins-aminsider-22122026/",
-"https://www.3dnatives.com/en/3d-biosensor-dengue/"
+"https://www.3dnatives.com/en/3d-biosensor-dengue/",
+"https://www.3dnatives.com/en/the-ten-food-3d-printers-you-should-know-in-2024-161220214/"
 ],
 "Tom's Hardware 3D": [
 "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
@@ -4397,7 +4403,9 @@
 "https://hackaday.com/2026/12/23/a-flying-whale-some-strings-attached/",
 "https://hackaday.com/2026/12/23/beating-minecraft-via-llm/",
 "https://hackaday.com/2026/12/23/floss-weekly-episode-886-you-got-bruced/",
-"https://hackaday.com/2026/12/23/2026-supercon-talks-thin-films-for-science/"
+"https://hackaday.com/2026/12/23/2026-supercon-talks-thin-films-for-science/",
+"https://hackaday.com/2026/12/23/overengineering-a-router-to-show-off-to-friends/",
+"https://hackaday.com/2026/12/23/the-pregnancy-test-actually-is-positive-for-doom-this-time/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",

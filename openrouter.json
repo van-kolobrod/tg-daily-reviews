@@ -1,69 +1,69 @@
 {
  "latest": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "models_listed": 20,
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 130957923430535,
-    "share": 51.0
+    "tokens": 124249722158687,
+    "share": 50.7
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 39490429676883,
-    "share": 15.4
+    "tokens": 37061682456811,
+    "share": 15.1
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 11484542843389,
-    "share": 4.5
+    "tokens": 11388429388893,
+    "share": 4.6
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 8095814090745,
-    "share": 3.1
+    "tokens": 7870279386935,
+    "share": 3.2
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 8022645920922,
+    "tokens": 7514453625361,
     "share": 3.1
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 7727535673946,
+    "tokens": 7373451374034,
     "share": 3.0
    },
    {
     "model": "tencent/hy4-flash-20261116",
-    "tokens": 6268674679137,
-    "share": 2.4
+    "tokens": 6515788170238,
+    "share": 2.7
    },
    {
     "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 5585584181125,
-    "share": 2.2
+    "tokens": 6141986251783,
+    "share": 2.5
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 4712871398628,
-    "share": 1.8
+    "tokens": 4841874179576,
+    "share": 2.0
    },
    {
     "model": "nvidia/nemotron-3.5-super-vl-20261015",
-    "tokens": 4256851654421,
+    "tokens": 4102359234747,
     "share": 1.7
    }
   ],
   "vendors": {
-   "deepseek": 70.8,
-   "anthropic": 5.6,
-   "z-ai": 5.3,
+   "deepseek": 70.4,
+   "anthropic": 5.5,
+   "z-ai": 5.1,
    "openai": 4.2,
-   "typesafe": 2.7,
-   "nvidia": 2.6,
-   "tencent": 2.4,
-   "meta": 2.2,
-   "moonshotai": 1.8,
+   "tencent": 2.7,
+   "typesafe": 2.5,
+   "meta": 2.5,
+   "moonshotai": 2.0,
+   "nvidia": 1.7,
    "google": 1.3
   }
  },
