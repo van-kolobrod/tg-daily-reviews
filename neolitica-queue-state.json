@@ -11,5 +11,9 @@
     "message_id": 2728,
     "telegram": "https://t.me/neolitica/2728",
     "run_id": "51642167059"
+  },
+  "2026-12-24-acheulean-handaxe": {
+    "status": "blocked",
+    "reason": "Original experimental figure PDF inaccessible; History Hit episode page accessible but no verifiable direct thematic image URL; no receipt or outbox branch found."
   }
 }
