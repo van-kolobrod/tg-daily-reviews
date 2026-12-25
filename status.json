@@ -1,597 +1,598 @@
 {
- "checked_at": "2026-12-25T18:33:48+00:00",
- "new_items": 4,
+ "checked_at": "2026-12-25T19:33:41+00:00",
+ "new_items": 3,
  "sources": {
   "OpenAI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 1492
   },
   "Google AI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Google DeepMind": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 100
   },
   "Google Research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 100
   },
   "Hugging Face": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 100
   },
   "METR": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 118
   },
   "George Hotz": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Simon Willison": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "Interconnects": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Sebastian Raschka": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Import AI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Boris Cherny": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "One Useful Thing": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Understanding AI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Zvi Mowshowitz": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Alignment Forum": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "The Decoder": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "IEEE Spectrum AI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "Microsoft Research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "AIhub": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "Hacker News 300+": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
-   "seen": 9
+   "seen": 5
   },
   "Inside BCI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 320
   },
   "Paradromics": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "CorTec": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 9
   },
   "Blackrock Neurotech": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "INBRAIN": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 21
   },
   "ONWARD": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Clinatec": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "3D Printing Industry": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "VoxelMatters": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "3Dnatives": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 12
   },
   "Tom's Hardware 3D": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 50
   },
   "3DToday": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "New Atlas": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 60
   },
   "CNX Software": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 32
   },
   "Hackaday": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 7
   },
   "Make": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "IEEE Spectrum Robotics": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "IEEE Spectrum Consumer Electronics": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "Liliputing": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "TechCrunch Gadgets": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 17
   },
   "TechCrunch Hardware": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Humanoid Guide": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Pandaily": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "TechNode": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 2000
   },
   "SCMP Tech": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 50
   },
   "CGTN Sci-Tech": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 50
   },
   "Robohub": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 75
   },
   "TechXplore Robotics": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "Anthropic News": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 26
   },
   "Anthropic Research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 21
   },
   "Anthropic Engineering": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 24
   },
   "Mistral": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 102
   },
   "Thinking Machines": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 13
   },
   "DeepSeek": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 1
   },
   "Andon Labs": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Epoch AI": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "ARC Prize": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 39
   },
   "Anthropic Alignment": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 24
   },
   "Transformer Circuits": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 54
   },
   "Anthropic Red Team": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 24
   },
   "Physical Intelligence": {
    "ok": false,
    "error": "HTTPError: HTTP Error 429: Too Many Requests",
-   "failures": 37
+   "failures": 38
   },
   "Palisade Research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 14
   },
   "Apollo Research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 17
   },
   "Ai2": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 9
   },
   "Neuralink": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 56
   },
   "Science Corp": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 40
   },
   "Synchron": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 136
   },
   "Precision Neuroscience": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 16
   },
   "NeuroXess": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 6
   },
   "StairMed": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 3
   },
   "Merge Labs": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 5
   },
   "Neuracle": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2026-12-25T18:33:48+00:00",
-   "failures": 0,
-   "seen": 31
+   "failures": 1,
+   "seen": 31,
+   "error": "no answer in 150 s"
   },
   "Telegram turboproject": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Telegram data_secrets": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 10
   },
   "Telegram singularityp0int": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 19
   },
   "GitHub openai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 29
   },
   "GitHub anthropics": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 26
   },
   "GitHub google-deepmind": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub google-research": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub facebookresearch": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub deepseek-ai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub QwenLM": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub mistralai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 18
   },
   "GitHub NVIDIA": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 30
   },
   "GitHub microsoft": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 25
   },
   "GitHub huggingface": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 28
   },
   "GitHub thinking-machines-lab": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 11
   },
   "GitHub openai/math": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face openai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face google": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face meta-llama": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face deepseek-ai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face Qwen": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face mistralai": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face nvidia": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "Hugging Face microsoft": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 20
   },
   "OpenRouter models": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0,
    "seen": 490
   },
   "OpenRouter rankings": {
    "ok": true,
-   "last_ok": "2026-12-25T18:33:48+00:00",
+   "last_ok": "2026-12-25T19:33:41+00:00",
    "failures": 0
   }
  }
