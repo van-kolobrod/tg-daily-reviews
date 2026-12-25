@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-25T13:00:00+03:00", "started_at": "2026-12-25T12:40:20+03:00", "window_from": "2026-12-25T05:41:02+00:00", "window_to": "2026-12-25T09:40:44+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 18, "included": 18, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылись Physical Intelligence и Neuracle"]}
