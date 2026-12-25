@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-25T13:50:51+00:00",
-  "completed_at": "2026-12-25T14:00:08+00:00",
+  "checked_at": "2026-12-25T19:50:36+00:00",
+  "completed_at": "2026-12-25T20:01:27+00:00",
   "status": "partial",
   "sources_total": 117,
   "sources_attempted": 117,
   "sources_unavailable": 0,
-  "new_candidates": 244,
-  "retained_candidates": 5325,
+  "new_candidates": 161,
+  "retained_candidates": 5486,
   "sources": [
     {
       "name": "African Archaeological Review",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -42,9 +42,9 @@
       "name": "American Antiquity",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -73,9 +73,9 @@
       "name": "Antiquity",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -104,9 +104,9 @@
       "name": "Archaeological Research in Asia",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -135,9 +135,9 @@
       "name": "Archaeological and Anthropological Sciences",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -165,9 +165,9 @@
       "name": "Archaeometry",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -189,9 +189,9 @@
       "name": "Asian Perspectives",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -219,9 +219,9 @@
       "name": "Australian Archaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -243,9 +243,9 @@
       "name": "Cell",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -267,9 +267,9 @@
       "name": "Current Biology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -291,9 +291,9 @@
       "name": "European Journal of Archaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -322,9 +322,9 @@
       "name": "International Journal of Osteoarchaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -346,9 +346,9 @@
       "name": "Journal of Archaeological Science",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -377,9 +377,9 @@
       "name": "Journal of Archaeological Science: Reports",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -408,9 +408,9 @@
       "name": "Journal of Field Archaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -432,9 +432,9 @@
       "name": "Journal of Human Evolution",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -463,9 +463,9 @@
       "name": "Journal of Paleolithic Archaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -493,9 +493,9 @@
       "name": "Latin American Antiquity",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -524,9 +524,9 @@
       "name": "Nature",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -554,9 +554,9 @@
       "name": "Nature Communications",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -584,9 +584,9 @@
       "name": "PLOS ONE",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -598,9 +598,9 @@
         {
           "method": "crossref",
           "url": "https://api.crossref.org/journals/1932-6203/works",
-          "count": 1,
+          "count": 14,
           "status": "ok",
-          "scanned": 198
+          "scanned": 1243
         }
       ]
     },
@@ -608,9 +608,9 @@
       "name": "PNAS",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -632,9 +632,9 @@
       "name": "Quaternary International",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -663,9 +663,9 @@
       "name": "Quaternary Science Reviews",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -677,7 +677,7 @@
         {
           "method": "feed",
           "url": "https://rss.sciencedirect.com/publication/science/02773791",
-          "count": 21,
+          "count": 23,
           "status": "ok",
           "oldest_dated": null
         },
@@ -694,9 +694,9 @@
       "name": "Science",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -718,9 +718,9 @@
       "name": "Science Advances",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -742,9 +742,9 @@
       "name": "Scientific Reports",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -762,9 +762,16 @@
         {
           "method": "crossref",
           "url": "https://api.crossref.org/journals/2045-2322/works",
+          "count": 13,
+          "status": "truncated",
+          "scanned": 2000
+        },
+        {
+          "method": "domain_search",
+          "url": "https://news.google.com/rss/search?q=site%3Awww.nature.com+%28archaeology+OR+excavation+OR+prehistoric%29+%22Scientific+Reports%22+after%3A2026-11-25&hl=en&gl=US&ceid=US%3Aen",
           "count": 7,
           "status": "ok",
-          "scanned": 1099
+          "oldest_dated": "2026-11-26T08:00:00+00:00"
         }
       ]
     },
@@ -772,9 +779,9 @@
       "name": "Stratum plus",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -803,9 +810,9 @@
       "name": "World Archaeology",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -827,9 +834,9 @@
       "name": "Археология, этнография и антропология Евразии",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -851,9 +858,9 @@
       "name": "КСИА",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -889,9 +896,9 @@
       "name": "МАИАСП",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -913,9 +920,9 @@
       "name": "Поволжская археология",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -943,9 +950,9 @@
       "name": "Российская археология",
       "group": "A",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-11-25T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-11-25T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -967,9 +974,9 @@
       "name": "Archaeology Magazine",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1005,15 +1012,15 @@
       "name": "Arkeonews",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
           "method": "page",
           "url": "https://arkeonews.net/",
-          "count": 6,
+          "count": 5,
           "status": "ok"
         },
         {
@@ -1025,9 +1032,8 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Aarkeonews.net+%28archaeology+OR+excavation+OR+prehistoric%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 31,
-          "status": "ok",
-          "oldest_dated": "2026-08-04T00:18:24+00:00"
+          "status": "error",
+          "error": ""
         }
       ]
     },
@@ -1035,9 +1041,9 @@
       "name": "EurekAlert!",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1059,9 +1065,9 @@
       "name": "HeritageDaily",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1089,9 +1095,9 @@
       "name": "Live Science",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1112,12 +1118,12 @@
           "url": "https://www.livescience.com/feeds.xml",
           "count": 50,
           "status": "ok",
-          "oldest_dated": "2026-12-17T15:00:00+00:00"
+          "oldest_dated": "2026-12-17T18:54:19+00:00"
         },
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Awww.livescience.com+%28archaeology+OR+excavation+OR+prehistoric%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 45,
+          "count": 49,
           "status": "ok",
           "oldest_dated": "2026-12-18T11:00:00+00:00"
         }
@@ -1127,9 +1133,9 @@
       "name": "N+1",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1143,7 +1149,7 @@
           "url": "https://nplus1.ru/rss",
           "count": 0,
           "status": "ok",
-          "oldest_dated": "2026-12-24T13:25:00+00:00"
+          "oldest_dated": "2026-12-24T16:23:00+00:00"
         },
         {
           "method": "domain_search",
@@ -1158,9 +1164,9 @@
       "name": "Phys.org",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1203,9 +1209,9 @@
       "name": "Science in Poland",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1227,9 +1233,9 @@
       "name": "ScienceDaily",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1258,9 +1264,9 @@
       "name": "The Conversation",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1289,23 +1295,23 @@
       "name": "Наука",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
           "method": "page",
           "url": "https://naukatv.ru/",
-          "count": 68,
+          "count": 61,
           "status": "ok"
         },
         {
           "method": "feed",
           "url": "https://naukatv.ru/rss",
-          "count": 2,
+          "count": 1,
           "status": "ok",
-          "oldest_dated": "2026-12-03T14:15:40+00:00"
+          "oldest_dated": "2026-12-12T06:00:41+00:00"
         },
         {
           "method": "domain_search",
@@ -1320,30 +1326,29 @@
       "name": "Научная Россия",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
           "method": "page",
           "url": "https://scientificrussia.ru/",
-          "count": 1,
+          "count": 4,
           "status": "ok"
         },
         {
           "method": "feed",
           "url": "https://scientificrussia.ru/rss",
-          "count": 0,
+          "count": 1,
           "status": "ok",
           "oldest_dated": "2017-09-22T07:40:00+00:00"
         },
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Ascientificrussia.ru+%28%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+OR+%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%BF%D0%BA%D0%B8+OR+%D0%BF%D0%B0%D0%BB%D0%B5%D0%BE%D0%BB%D0%B8%D1%82%29+after%3A2026-12-18&hl=ru&gl=RU&ceid=RU%3Aru",
-          "count": 0,
-          "status": "ok",
-          "oldest_dated": "2026-12-18T09:03:46+00:00"
+          "status": "error",
+          "error": ""
         }
       ]
     },
@@ -1351,16 +1356,16 @@
       "name": "Новости РАН",
       "group": "B",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "page",
           "url": "https://new.ras.ru/",
           "status": "error",
-          "error": "HTTP Error 403: Forbidden"
+          "error": ""
         },
         {
           "method": "domain_search",
@@ -1375,9 +1380,9 @@
       "name": "ANU",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1399,9 +1404,9 @@
       "name": "Archaeological Survey of India",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1423,9 +1428,9 @@
       "name": "CNRS",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1447,9 +1452,9 @@
       "name": "Chinese Academy of Social Sciences",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1471,9 +1476,9 @@
       "name": "DAI",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1485,7 +1490,7 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Awww.dainst.org+%28archaeology+OR+excavation+OR+prehistoric%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 16,
+          "count": 15,
           "status": "ok",
           "oldest_dated": "2026-12-18T14:26:24+00:00"
         }
@@ -1495,9 +1500,9 @@
       "name": "FAPESP Pesquisa",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1519,9 +1524,9 @@
       "name": "Flinders University",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1543,9 +1548,9 @@
       "name": "Historic England",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1557,9 +1562,9 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Ahistoricengland.org.uk+%28archaeology+OR+excavation+OR+prehistoric%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 41,
+          "count": 38,
           "status": "ok",
-          "oldest_dated": "2015-12-20T18:22:22+00:00"
+          "oldest_dated": "2015-10-09T17:43:34+00:00"
         }
       ]
     },
@@ -1567,9 +1572,9 @@
       "name": "INAH",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1595,7 +1600,7 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Awww.inah.gob.mx+%28arqueolog%C3%ADa+OR+excavaci%C3%B3n+OR+hallazgo%29+after%3A2026-12-18&hl=es&gl=MX&ceid=MX%3Aes",
-          "count": 7,
+          "count": 8,
           "status": "ok",
           "oldest_dated": "2026-09-17T20:53:41+00:00"
         }
@@ -1605,9 +1610,9 @@
       "name": "IVPP",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1629,9 +1634,9 @@
       "name": "Inrap",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1653,9 +1658,9 @@
       "name": "Max Planck Institute of Geoanthropology",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1677,9 +1682,9 @@
       "name": "Nara National Research Institute",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1691,7 +1696,7 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Awww.nabunken.go.jp+%28%E8%80%83%E5%8F%A4%E5%AD%A6+OR+%E7%99%BA%E6%8E%98+OR+%E9%81%BA%E8%B7%A1%29+after%3A2026-12-18&hl=ja&gl=JP&ceid=JP%3Aja",
-          "count": 11,
+          "count": 9,
           "status": "ok",
           "oldest_dated": "2021-03-23T04:42:39+00:00"
         }
@@ -1701,9 +1706,9 @@
       "name": "Peru Ministerio de Cultura",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1725,9 +1730,9 @@
       "name": "Smithsonian",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1749,9 +1754,9 @@
       "name": "University of Queensland",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1773,9 +1778,9 @@
       "name": "ИА РАН",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1797,9 +1802,9 @@
       "name": "ИАЭТ СО РАН",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1824,7 +1829,7 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Aarchaeology.nsc.ru+%28%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+OR+%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%BF%D0%BA%D0%B8+OR+%D0%BF%D0%B0%D0%BB%D0%B5%D0%BE%D0%BB%D0%B8%D1%82%29+after%3A2026-12-18&hl=ru&gl=RU&ceid=RU%3Aru",
-          "count": 2,
+          "count": 3,
           "status": "ok",
           "oldest_dated": "2026-12-25T04:18:13+00:00"
         }
@@ -1834,9 +1839,9 @@
       "name": "ИИМК РАН",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1858,9 +1863,9 @@
       "name": "РНФ",
       "group": "C",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -1882,15 +1887,15 @@
       "name": "Австралия и Океания",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+archaeological+OR+excavation%29+%28Australia+OR+Oceania+OR+Pacific%29+after%3A2026-12-18&hl=en&gl=AU&ceid=AU%3Aen",
-          "count": 41,
+          "count": 46,
           "status": "ok",
           "oldest_dated": "2026-11-11T23:51:20+00:00"
         }
@@ -1900,9 +1905,9 @@
       "name": "Ближний Восток",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1918,9 +1923,9 @@
       "name": "Бразилия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1936,9 +1941,9 @@
       "name": "Бронзовый век",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -1954,15 +1959,15 @@
       "name": "Вьетнам",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28kh%E1%BA%A3o+c%E1%BB%95+OR+khai+qu%E1%BA%ADt+OR+di+t%C3%ADch%29+after%3A2026-12-18&hl=vi&gl=VN&ceid=VN%3Avi",
-          "count": 47,
+          "count": 46,
           "status": "ok",
           "oldest_dated": "2026-12-18T10:07:18+00:00"
         }
@@ -1972,15 +1977,15 @@
       "name": "Германия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28Arch%C3%A4ologie+OR+Ausgrabung+OR+Steinzeit%29+after%3A2026-12-18&hl=de&gl=DE&ceid=DE%3Ade",
-          "count": 52,
+          "count": 53,
           "status": "ok",
           "oldest_dated": "2022-11-15T10:07:59+00:00"
         }
@@ -1990,15 +1995,15 @@
       "name": "Древняя ДНК",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%22ancient+DNA%22+OR+archaeogenetics+OR+paleogenomics%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 15,
+          "count": 14,
           "status": "ok",
           "oldest_dated": "2026-12-18T17:09:00+00:00"
         }
@@ -2008,15 +2013,15 @@
       "name": "Европа (EN)",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+excavation%29+Europe+after%3A2026-12-18&hl=en&gl=GB&ceid=GB%3Aen",
-          "count": 44,
+          "count": 45,
           "status": "ok",
           "oldest_dated": "2018-06-23T10:04:16+00:00"
         }
@@ -2026,9 +2031,9 @@
       "name": "Египет",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2044,15 +2049,15 @@
       "name": "Израиль",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%D7%90%D7%A8%D7%9B%D7%99%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94+OR+%D7%90%D7%A8%D7%9B%D7%99%D7%90%D7%95%D7%9C%D7%95%D7%92%D7%99+OR+%D7%97%D7%A4%D7%99%D7%A8%D7%95%D7%AA%29+after%3A2026-12-18&hl=he&gl=IL&ceid=IL%3Ahe",
-          "count": 62,
+          "count": 64,
           "status": "ok",
           "oldest_dated": "2026-12-18T12:50:53+00:00"
         }
@@ -2062,9 +2067,9 @@
       "name": "Индия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2080,9 +2085,9 @@
       "name": "Иран",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2098,17 +2103,17 @@
       "name": "Испания",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arqueolog%C3%ADa+OR+excavaci%C3%B3n+OR+prehistoria%29+after%3A2026-12-18&hl=es&gl=ES&ceid=ES%3Aes",
-          "count": 82,
+          "count": 88,
           "status": "ok",
-          "oldest_dated": "2026-12-10T12:38:12+00:00"
+          "oldest_dated": "2026-09-14T09:24:21+00:00"
         }
       ]
     },
@@ -2116,9 +2121,9 @@
       "name": "Италия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2126,7 +2131,7 @@
           "url": "https://news.google.com/rss/search?q=%28archeologia+OR+scavi+OR+preistoria%29+after%3A2026-12-18&hl=it&gl=IT&ceid=IT%3Ait",
           "count": 100,
           "status": "ok",
-          "oldest_dated": "2026-12-01T15:54:45+00:00"
+          "oldest_dated": "2026-12-18T08:00:00+00:00"
         }
       ]
     },
@@ -2134,15 +2139,15 @@
       "name": "Казахстан",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+OR+%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%D0%BB%D1%8B%D2%9B+OR+%D2%9B%D0%B0%D0%B7%D0%B1%D0%B0%29+after%3A2026-12-18&hl=kk&gl=KZ&ceid=KZ%3Akk",
-          "count": 62,
+          "count": 60,
           "status": "ok",
           "oldest_dated": "2026-12-18T08:33:23+00:00"
         }
@@ -2152,17 +2157,17 @@
       "name": "Кения и Эфиопия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+palaeoanthropology+OR+hominin%29+%28Kenya+OR+Ethiopia%29+after%3A2026-12-18&hl=en&gl=KE&ceid=KE%3Aen",
-          "count": 16,
+          "count": 15,
           "status": "ok",
-          "oldest_dated": "2026-12-14T13:39:59+00:00"
+          "oldest_dated": "2021-09-18T14:51:08+00:00"
         }
       ]
     },
@@ -2170,9 +2175,9 @@
       "name": "Китай",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2180,7 +2185,7 @@
           "url": "https://news.google.com/rss/search?q=%28%E8%80%83%E5%8F%A4+OR+%E8%80%83%E5%8F%A4%E5%8F%91%E7%8E%B0+OR+%E6%97%A7%E7%9F%B3%E5%99%A8+OR+%E6%96%B0%E7%9F%B3%E5%99%A8%29+after%3A2026-12-18&hl=zh-CN&gl=CN&ceid=CN%3Azh",
           "count": 100,
           "status": "ok",
-          "oldest_dated": "2026-12-18T08:00:00+00:00"
+          "oldest_dated": "2026-12-18T08:42:46+00:00"
         }
       ]
     },
@@ -2188,9 +2193,9 @@
       "name": "Корея",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2206,15 +2211,15 @@
       "name": "Марокко",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arch%C3%A9ologie+OR+fouilles+OR+pr%C3%A9histoire%29+Maroc+after%3A2026-12-18&hl=fr&gl=MA&ceid=MA%3Afr",
-          "count": 4,
+          "count": 5,
           "status": "ok",
           "oldest_dated": "2026-12-21T19:37:04+00:00"
         }
@@ -2224,15 +2229,15 @@
       "name": "Мезолит",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=Mesolithic+%28archaeology+OR+discovery+OR+research%29+after%3A2026-12-18&hl=en&gl=GB&ceid=GB%3Aen",
-          "count": 8,
+          "count": 9,
           "status": "ok",
           "oldest_dated": "2026-12-18T14:20:03+00:00"
         }
@@ -2242,15 +2247,15 @@
       "name": "Мексика и Центральная Америка",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arqueolog%C3%ADa+OR+arqueol%C3%B3gico+OR+excavaci%C3%B3n%29+%28M%C3%A9xico+OR+Guatemala+OR+Honduras+OR+Centroam%C3%A9rica%29+after%3A2026-12-18&hl=es&gl=MX&ceid=MX%3Aes",
-          "count": 61,
+          "count": 62,
           "status": "ok",
           "oldest_dated": "2026-12-18T09:00:00+00:00"
         }
@@ -2260,15 +2265,15 @@
       "name": "Неолит",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=Neolithic+%28archaeology+OR+discovery+OR+research%29+after%3A2026-12-18&hl=en&gl=GB&ceid=GB%3Aen",
-          "count": 41,
+          "count": 43,
           "status": "ok",
           "oldest_dated": "2016-01-15T17:58:22+00:00"
         }
@@ -2278,9 +2283,9 @@
       "name": "Палеолит",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2288,7 +2293,7 @@
           "url": "https://news.google.com/rss/search?q=%28Palaeolithic+OR+Paleolithic+OR+Neanderthal+OR+Denisovan%29+archaeology+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
           "count": 45,
           "status": "ok",
-          "oldest_dated": "2018-06-23T09:45:46+00:00"
+          "oldest_dated": "2018-06-23T17:06:30+00:00"
         }
       ]
     },
@@ -2296,15 +2301,15 @@
       "name": "Польша",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archeologia+OR+wykopaliska+OR+prehistoria%29+after%3A2026-12-18&hl=pl&gl=PL&ceid=PL%3Apl",
-          "count": 57,
+          "count": 55,
           "status": "ok",
           "oldest_dated": "2026-12-18T08:10:43+00:00"
         }
@@ -2314,15 +2319,15 @@
       "name": "Ранний железный век",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%22Iron+Age%22+%28archaeology+OR+discovery%29+after%3A2026-12-18&hl=en&gl=GB&ceid=GB%3Aen",
-          "count": 43,
+          "count": 44,
           "status": "ok",
           "oldest_dated": "2018-06-23T20:00:54+00:00"
         }
@@ -2332,15 +2337,15 @@
       "name": "Россия и Кавказ",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+OR+%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%BF%D0%BA%D0%B8+OR+%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%29+%28%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F+OR+%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%29+after%3A2026-12-18&hl=ru&gl=RU&ceid=RU%3Aru",
-          "count": 54,
+          "count": 49,
           "status": "ok",
           "oldest_dated": "2026-12-18T10:10:29+00:00"
         }
@@ -2350,15 +2355,15 @@
       "name": "США и Канада",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+excavation%29+%28%22United+States%22+OR+Canada+OR+American%29+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 55,
+          "count": 56,
           "status": "ok",
           "oldest_dated": "2018-06-23T18:27:50+00:00"
         }
@@ -2368,9 +2373,9 @@
       "name": "Северная Африка",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2386,17 +2391,17 @@
       "name": "Субсахарская Африка",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+archaeological+OR+palaeoanthropology%29+Africa+after%3A2026-12-18&hl=en&gl=ZA&ceid=ZA%3Aen",
-          "count": 59,
+          "count": 60,
           "status": "ok",
-          "oldest_dated": "2026-12-18T08:00:00+00:00"
+          "oldest_dated": "2026-12-18T08:40:58+00:00"
         }
       ]
     },
@@ -2404,17 +2409,17 @@
       "name": "Таиланд",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%E0%B9%82%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%93%E0%B8%84%E0%B8%94%E0%B8%B5+OR+%E0%B8%82%E0%B8%B8%E0%B8%94%E0%B8%84%E0%B9%89%E0%B8%99+OR+%E0%B9%82%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%93%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%29+after%3A2026-12-18&hl=th&gl=TH&ceid=TH%3Ath",
-          "count": 62,
+          "count": 63,
           "status": "ok",
-          "oldest_dated": "2026-12-08T07:45:04+00:00"
+          "oldest_dated": "2026-12-19T08:00:00+00:00"
         }
       ]
     },
@@ -2422,9 +2427,9 @@
       "name": "Технологии каменного века",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2440,15 +2445,15 @@
       "name": "Турция",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arkeoloji+OR+arkeolojik+OR+kaz%C4%B1+OR+tarih+%C3%B6ncesi%29+after%3A2026-12-18&hl=tr&gl=TR&ceid=TR%3Atr",
-          "count": 53,
+          "count": 51,
           "status": "ok",
           "oldest_dated": "2020-05-21T21:19:39+00:00"
         }
@@ -2458,15 +2463,15 @@
       "name": "Франция",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arch%C3%A9ologie+OR+fouilles+OR+pr%C3%A9histoire%29+after%3A2026-12-18&hl=fr&gl=FR&ceid=FR%3Afr",
-          "count": 95,
+          "count": 97,
           "status": "ok",
           "oldest_dated": "2026-01-13T19:05:51+00:00"
         }
@@ -2476,15 +2481,15 @@
       "name": "Центральная Азия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F+OR+%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8+OR+%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%BF%D0%BA%D0%B8%29+%28%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD+OR+%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD+OR+%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD+OR+%D0%A2%D0%B0%D0%B4%D0%B6%D0%B8%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD+OR+%D0%A2%D1%83%D1%80%D0%BA%D0%BC%D0%B5%D0%BD%D0%B8%D1%81%D1%82%D0%B0%D0%BD%29+after%3A2026-12-18&hl=ru&gl=KZ&ceid=KZ%3Aru",
-          "count": 50,
+          "count": 49,
           "status": "ok",
           "oldest_dated": "2026-12-18T09:59:00+00:00"
         }
@@ -2494,9 +2499,9 @@
       "name": "Энеолит",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2512,15 +2517,15 @@
       "name": "Юго-Восточная Азия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arkeologi+OR+arkeolog+OR+penggalian%29+after%3A2026-12-18&hl=id&gl=ID&ceid=ID%3Aid",
-          "count": 73,
+          "count": 72,
           "status": "ok",
           "oldest_dated": "2026-12-19T01:57:48+00:00"
         }
@@ -2530,17 +2535,17 @@
       "name": "Южная Азия",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28archaeology+OR+archaeological+OR+excavation%29+%28India+OR+Pakistan+OR+Bangladesh+OR+Sri+Lanka%29+after%3A2026-12-18&hl=en&gl=IN&ceid=IN%3Aen",
-          "count": 56,
+          "count": 58,
           "status": "ok",
-          "oldest_dated": "2026-06-25T22:38:08+00:00"
+          "oldest_dated": "1970-01-01T00:00:00+00:00"
         }
       ]
     },
@@ -2548,17 +2553,17 @@
       "name": "Южная Америка",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
           "method": "regional_search",
           "url": "https://news.google.com/rss/search?q=%28arqueolog%C3%ADa+OR+arqueol%C3%B3gico+OR+excavaci%C3%B3n%29+%28Per%C3%BA+OR+Andes+OR+Argentina+OR+Chile+OR+Colombia%29+after%3A2026-12-18&hl=es&gl=PE&ceid=PE%3Aes",
-          "count": 69,
+          "count": 70,
           "status": "ok",
-          "oldest_dated": "2019-01-22T22:32:52+00:00"
+          "oldest_dated": "2026-10-30T23:09:52+00:00"
         }
       ]
     },
@@ -2566,9 +2571,9 @@
       "name": "Япония",
       "group": "D",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": false,
       "methods": [
         {
@@ -2584,9 +2589,9 @@
       "name": "Archaeology News Report",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2615,9 +2620,9 @@
       "name": "Ben Kilner",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2638,7 +2643,7 @@
           "url": "https://news.google.com/rss/search?q=site%3Awww.youtube.com+%22Ben+Kilner%22+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
           "count": 100,
           "status": "ok",
-          "oldest_dated": "2026-12-18T09:45:36+00:00"
+          "oldest_dated": "2026-12-18T10:00:20+00:00"
         }
       ]
     },
@@ -2646,9 +2651,9 @@
       "name": "Donny Dust",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2667,7 +2672,7 @@
         {
           "method": "domain_search",
           "url": "https://news.google.com/rss/search?q=site%3Awww.youtube.com+%22Donny+Dust%22+after%3A2026-12-18&hl=en&gl=US&ceid=US%3Aen",
-          "count": 24,
+          "count": 27,
           "status": "ok",
           "oldest_dated": "2026-12-18T13:26:21+00:00"
         }
@@ -2677,9 +2682,9 @@
       "name": "EXARC",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2701,9 +2706,9 @@
       "name": "Heterodox Prehistory",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2731,9 +2736,9 @@
       "name": "Hominides",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2769,9 +2774,9 @@
       "name": "Karl Lee",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2807,9 +2812,9 @@
       "name": "Primitive Technology",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2838,9 +2843,9 @@
       "name": "The Ancients",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2862,9 +2867,9 @@
       "name": "TimeLine Auctions",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
@@ -2886,9 +2891,9 @@
       "name": "TraceoLab",
       "group": "S",
       "status": "partial",
-      "checked_at": "2026-12-25T13:50:51+00:00",
-      "window_from": "2026-12-18T13:50:51+00:00",
-      "window_to": "2026-12-25T13:50:51+00:00",
+      "checked_at": "2026-12-25T19:50:36+00:00",
+      "window_from": "2026-12-18T19:50:36+00:00",
+      "window_to": "2026-12-25T19:50:36+00:00",
       "direct_available": true,
       "methods": [
         {
