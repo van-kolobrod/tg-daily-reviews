@@ -1,1 +1,1 @@
-{"status": "sending", "count": 1, "message_ids": [221], "items": [{"index": 1, "status": "published", "message_id": 221}], "run_id": "51775629436"}
+{"status": "published", "count": 1, "message_ids": [221], "items": [{"index": 1, "status": "published", "message_id": 221}], "run_id": "51775629436"}
