@@ -2285,7 +2285,9 @@
 "https://t.me/turboproject/5916",
 "https://t.me/turboproject/5917",
 "https://t.me/turboproject/5918",
-"https://t.me/turboproject/5919"
+"https://t.me/turboproject/5919",
+"https://t.me/turboproject/5920",
+"https://t.me/turboproject/5921"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2321,7 +2323,8 @@
 "https://t.me/data_secrets/10617",
 "https://t.me/data_secrets/10622",
 "https://t.me/data_secrets/10623",
-"https://t.me/data_secrets/10624"
+"https://t.me/data_secrets/10624",
+"https://t.me/data_secrets/10625"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -3419,7 +3422,8 @@
 "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
 "https://simonwillison.net/2026/Dec/23/boris-cherny/",
 "https://simonwillison.net/2026/Dec/23/datasette-edit/",
-"https://simonwillison.net/2026/Dec/24/dbshare-town/"
+"https://simonwillison.net/2026/Dec/24/dbshare-town/",
+"https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4318,7 +4322,8 @@
 "https://3dtoday.ru/blogs/fedrateop/3d-pecat-i-raketomodelizm-ot-slaisera-do-neba",
 "https://3dtoday.ru/blogs/bruskov/yolocnaya-igruska-s-krylyami-na-petlyax-kak-ya-podbiral-zazory-ctoby-vsyo-pecatalos-srazu-sobrannym",
 "https://3dtoday.ru/blogs/kaiwas/blender-ne-cad-nedostatocnaya-tocnost-tak-li-eto",
-"https://3dtoday.ru/blogs/planeta3d/specialisty-yufu-razrabotali-kompozit-na-osnove-abs-s-keramiceskimi-dobavkami"
+"https://3dtoday.ru/blogs/planeta3d/specialisty-yufu-razrabotali-kompozit-na-osnove-abs-s-keramiceskimi-dobavkami",
+"https://3dtoday.ru/blogs/planeta3d/cat-odk-obucit-prizerov-cempionata-3d-profi"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
