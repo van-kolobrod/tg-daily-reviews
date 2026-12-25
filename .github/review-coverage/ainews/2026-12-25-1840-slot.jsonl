@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-25T19:00:00+03:00", "started_at": "2026-12-25T18:40:40+03:00", "window_from": "2026-12-25T09:40:44+00:00", "window_to": "2026-12-25T15:41:02+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 22, "included": 19, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылся Physical Intelligence"], "duplicates": ["суд в Амстердаме и очки Meta (/185)", "третий палец Кембриджа (24.12)", "Kimi K3.2 Flash (data_secrets 22.12)"]}
