@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-25T09:00:00+03:00", "started_at": "2026-12-25T08:40:33+03:00", "window_from": "2026-12-24T15:48:48+00:00", "window_to": "2026-12-25T05:41:02+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 19, "included": 19, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылись Physical Intelligence и Neuracle", "The Verge закрыт для чтения, сюжеты сверены по другим изданиям"]}
