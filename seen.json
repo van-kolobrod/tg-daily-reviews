@@ -3374,7 +3374,8 @@
 "https://openrouter.ai/anthropic/claude-sonnet-5.6:batch",
 "https://openrouter.ai/scaledown/toolcall-fast",
 "https://openrouter.ai/google/gemini-nano-banana-3:batch",
-"https://openrouter.ai/tencent/hy4.1-flash"
+"https://openrouter.ai/tencent/hy4.1-flash",
+"https://openrouter.ai/moonshotai/kimi-k3.2-flash"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4498,7 +4499,8 @@
 "https://hackaday.com/2026/12/24/extracting-time-from-broadcast-tv/",
 "https://hackaday.com/2026/12/24/clamshell-ibook-g3-gets-display-upgrade/",
 "https://hackaday.com/2026/12/25/experimental-demonstration-of-electron-photon-entanglement/",
-"https://hackaday.com/2026/12/25/mass-ively-skeumorphic-interface-makes-digital-music-fun-again/"
+"https://hackaday.com/2026/12/25/mass-ively-skeumorphic-interface-makes-digital-music-fun-again/",
+"https://hackaday.com/2026/12/25/egg-boy-color-was-designed-to-crack-a-smile-no-matter-the-size/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -7208,7 +7210,8 @@
 "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
 "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text/",
 "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",
-"https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/"
+"https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/",
+"https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
