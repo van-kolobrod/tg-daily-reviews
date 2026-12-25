@@ -5,7 +5,7 @@
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 110281246803138,
+    "tokens": 110281248110096,
     "share": 49.1
    },
    {
@@ -50,7 +50,7 @@
    },
    {
     "model": "nvidia/nemotron-3.5-super-vl-20261015",
-    "tokens": 3991994061595,
+    "tokens": 3991994612426,
     "share": 1.8
    }
   ],
