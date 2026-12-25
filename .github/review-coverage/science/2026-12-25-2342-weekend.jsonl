@@ -1,0 +1,16 @@
+{"type": "run", "rubric": "science", "kind": "manual-auto", "started_at": "2026-12-25T23:42:00+03:00", "topics": ["physics", "chemistry", "biology", "medicine"]}
+{"type": "source", "name": "sciencedaily physics", "status": "checked"}
+{"type": "source", "name": "sciencedaily chemistry", "status": "checked"}
+{"type": "source", "name": "sciencedaily health", "status": "checked"}
+{"type": "source", "name": "sciencedaily biology", "status": "checked"}
+{"type": "source", "name": "scinexx news", "status": "checked"}
+{"type": "source", "name": "scinexx medizin", "status": "checked"}
+{"type": "source", "name": "scinexx biowissen", "status": "checked"}
+{"type": "source", "name": "pro-physik", "status": "checked"}
+{"type": "source", "name": "newatlas science", "status": "checked"}
+{"type": "source", "name": "newatlas health", "status": "checked"}
+{"type": "source", "name": "sciencealert latest", "status": "checked"}
+{"type": "source", "name": "sciencealert health", "status": "checked"}
+{"type": "source", "name": "nanowerk", "status": "checked"}
+{"type": "source", "name": "eurekalert browse", "status": "stale_copy"}
+{"type": "summary", "status": "partial", "candidates": 27, "included": 9, "unresolved": ["журналы Nature и Science напрямую не открылись", "Crossref не проверялся", "проходы A и D не полные"], "duplicates": ["RIKEN: пластик из CO2 (20.12)", "временные кристаллы (23.12)", "лазеры из рыбки (23.12)"]}
