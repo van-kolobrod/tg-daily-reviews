@@ -3388,7 +3388,9 @@
 "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
 "https://openrouter.ai/tencent/hy4.1-flash:tee",
 "https://openrouter.ai/qwen/qwen3-coder-next:tee",
-"https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507:tee"
+"https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507:tee",
+"https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct:tee",
+"https://openrouter.ai/mistralai/mistral-nemo:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4544,7 +4546,8 @@
 "https://hackaday.com/2026/12/25/sunset-vibes-with-a-camper-van-night-light/",
 "https://hackaday.com/2026/12/26/investigating-the-purpose-of-vertical-pupils-in-nocturnal-mammals/",
 "https://hackaday.com/2026/12/26/improving-atari-video-output-by-several-decades/",
-"https://hackaday.com/2026/12/26/hiding-doom-inside-a-gif-of-doom-is-pretty-dope/"
+"https://hackaday.com/2026/12/26/hiding-doom-inside-a-gif-of-doom-is-pretty-dope/",
+"https://hackaday.com/2026/12/26/excuse-me-while-i-boot-my-font/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -7262,7 +7265,8 @@
 "https://thezvi.wordpress.com/2026/12/17/ai-199-lighting-a-fire/",
 "https://thezvi.wordpress.com/2026/12/16/dario-amodei-downplays-misalignment-and-existential-ai-risks/",
 "https://thezvi.wordpress.com/2026/12/15/almost-everybody-likes-astra-6-3/",
-"https://thezvi.wordpress.com/2026/12/25/metr-at-anthropic-the-control-report/"
+"https://thezvi.wordpress.com/2026/12/25/metr-at-anthropic-the-control-report/",
+"https://thezvi.wordpress.com/2026/12/26/metr-at-anthropic-the-misalignment-report/"
 ],
 "Alignment Forum": [
 "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
