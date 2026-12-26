@@ -3390,7 +3390,8 @@
 "https://openrouter.ai/qwen/qwen3-coder-next:tee",
 "https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507:tee",
 "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct:tee",
-"https://openrouter.ai/mistralai/mistral-nemo:tee"
+"https://openrouter.ai/mistralai/mistral-nemo:tee",
+"https://openrouter.ai/openai/gpt-oss-120b:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -7422,7 +7423,8 @@
 "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
 "https://news.ycombinator.com/item?id=51061881",
 "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-"https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/"
+"https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+"https://namios.dev/#"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
