@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-26T09:00:00+03:00", "started_at": "2026-12-26T08:40:26+03:00", "window_from": "2026-12-25T15:41:02+00:00", "window_to": "2026-12-26T05:40:48+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 25, "included": 16, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылся Physical Intelligence"], "duplicates": ["OpenAI Skydive (22.12)", "X-Humanoid TianYi (22.12)"]}
