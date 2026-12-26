@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-26T13:00:00+03:00", "started_at": "2026-12-26T12:40:20+03:00", "window_from": "2026-12-26T05:40:48+00:00", "window_to": "2026-12-26T09:40:43+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 35, "included": 13, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылся Physical Intelligence"], "duplicates": ["Claude Opus и данные Proteo-R2 (вышло 26.12)", "IS-MAN (23.12)"]}
