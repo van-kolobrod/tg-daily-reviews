@@ -5,7 +5,7 @@
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 106712196069983,
+    "tokens": 106712196171048,
     "share": 48.9
    },
    {
@@ -25,7 +25,7 @@
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 6597653185853,
+    "tokens": 6597655030943,
     "share": 3.0
    },
    {
@@ -45,7 +45,7 @@
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 5093266273741,
+    "tokens": 5093266332301,
     "share": 2.3
    },
    {
