@@ -2296,7 +2296,8 @@
 "https://t.me/turboproject/5927",
 "https://t.me/turboproject/5928",
 "https://t.me/turboproject/5929",
-"https://t.me/turboproject/5930"
+"https://t.me/turboproject/5930",
+"https://t.me/turboproject/5931"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3385,7 +3386,9 @@
 "https://openrouter.ai/google/gemini-nano-banana-3:batch",
 "https://openrouter.ai/tencent/hy4.1-flash",
 "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
-"https://openrouter.ai/tencent/hy4.1-flash:tee"
+"https://openrouter.ai/tencent/hy4.1-flash:tee",
+"https://openrouter.ai/qwen/qwen3-coder-next:tee",
+"https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4311,7 +4314,8 @@
 "https://www.tomshardware.com/3d-printing/state-of-california-sues-3d-printer-filament-company-polymaker-for-promoting-ghost-guns-by-marketing-to-3d-printed-gun-community-state-alleges-company-turns-harmless-pla-filament-into-a-regulated-firearm-precursor-part",
 "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
 "https://www.tomshardware.com/3d-printing/3d-printer-running-doom-3-at-30-fps-is-a-different-kind-of-3dbenchy-snapmakers-arm-mali-g52-gpu-powers-built-in-480-x-320-display-quake-iii-and-diablo-also-playable-via-usb-controller",
-"https://www.tomshardware.com/3d-printing/score-a-bambu-lab-3d-printer-before-the-year-is-out-with-these-holiday-sale-discounts-starting-from-usd199-popular-models-like-the-p1s-and-a1-mini-on-sale-with-up-to-35-percent-off-consumables-while-stock-lasts"
+"https://www.tomshardware.com/3d-printing/score-a-bambu-lab-3d-printer-before-the-year-is-out-with-these-holiday-sale-discounts-starting-from-usd199-popular-models-like-the-p1s-and-a1-mini-on-sale-with-up-to-35-percent-off-consumables-while-stock-lasts",
+"https://www.tomshardware.com/3d-printing/morpho-uv-desktop-3d-printer-review-bigger-vibrant-prints-with-less-odor"
 ],
 "3DToday": [
 "https://3dtoday.ru/blogs/planeta3d/kazanskie-onkologi-primenili-3d-pecatnyi-endoprotez-novogo-tipa",
@@ -4448,7 +4452,8 @@
 "https://newatlas.com/tiny-houses/ingenious-interiors-2026-roundup/",
 "https://newatlas.com/cancer/pill-flush-radioactive-metals-first-trial/",
 "https://newatlas.com/automotive/alpine-armoring-condort-pickup-truck/",
-"https://newatlas.com/architecture/mvrdv-sun-rock-taipower-complete/"
+"https://newatlas.com/architecture/mvrdv-sun-rock-taipower-complete/",
+"https://newatlas.com/tiny-houses/top-10-tiny-houses-2026/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
