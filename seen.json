@@ -2292,7 +2292,8 @@
 "https://t.me/turboproject/5923",
 "https://t.me/turboproject/5924",
 "https://t.me/turboproject/5925",
-"https://t.me/turboproject/5926"
+"https://t.me/turboproject/5926",
+"https://t.me/turboproject/5927"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3379,7 +3380,8 @@
 "https://openrouter.ai/scaledown/toolcall-fast",
 "https://openrouter.ai/google/gemini-nano-banana-3:batch",
 "https://openrouter.ai/tencent/hy4.1-flash",
-"https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+"https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+"https://openrouter.ai/tencent/hy4.1-flash:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -3433,7 +3435,8 @@
 "https://simonwillison.net/2026/Dec/23/datasette-edit/",
 "https://simonwillison.net/2026/Dec/24/dbshare-town/",
 "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
-"https://simonwillison.net/2026/Dec/25/pelican-brass-band/"
+"https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+"https://simonwillison.net/2026/Dec/26/sholto-douglas/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
