@@ -5,12 +5,12 @@
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 110227314271838,
+    "tokens": 110227319366779,
     "share": 49.6
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 29578713485628,
+    "tokens": 29578714477589,
     "share": 13.3
    },
    {
@@ -20,17 +20,17 @@
    },
    {
     "model": "tencent/hy4.1-flash-20261224",
-    "tokens": 9635954882032,
+    "tokens": 9635954920416,
     "share": 4.3
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 7385069496080,
+    "tokens": 7385070822495,
     "share": 3.3
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 6539243070320,
+    "tokens": 6539245581102,
     "share": 2.9
    },
    {
@@ -40,12 +40,12 @@
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 5222134290119,
+    "tokens": 5222135541453,
     "share": 2.4
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 5160087857947,
+    "tokens": 5160088103136,
     "share": 2.3
    },
    {
