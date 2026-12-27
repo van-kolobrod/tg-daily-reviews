@@ -3391,7 +3391,8 @@
 "https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507:tee",
 "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct:tee",
 "https://openrouter.ai/mistralai/mistral-nemo:tee",
-"https://openrouter.ai/openai/gpt-oss-120b:tee"
+"https://openrouter.ai/openai/gpt-oss-120b:tee",
+"https://openrouter.ai/deepseek/deepseek-v3.2:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4245,7 +4246,8 @@
 "https://www.voxelmatters.com/spacemd-bioprints-vascular-tissue-aboard-the-international-space-station/",
 "https://www.voxelmatters.com/2026-a-year-of-voxelmatters-hardware-materials-reviews/",
 "https://www.voxelmatters.com/eos-the-additive-og-of-oil-gas/",
-"https://www.voxelmatters.com/aeip-receives-u-s-patent-for-its-vtpm-thermoplastic-am-architecture/"
+"https://www.voxelmatters.com/aeip-receives-u-s-patent-for-its-vtpm-thermoplastic-am-architecture/",
+"https://www.voxelmatters.com/u-s-navy-commands-team-up-to-3d-print-18-fittings-for-aircraft-carrier/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4457,7 +4459,8 @@
 "https://newatlas.com/automotive/alpine-armoring-condort-pickup-truck/",
 "https://newatlas.com/architecture/mvrdv-sun-rock-taipower-complete/",
 "https://newatlas.com/tiny-houses/top-10-tiny-houses-2026/",
-"https://newatlas.com/consumer-tech/maono-p2-review-audio-interface-recording-streaming/"
+"https://newatlas.com/consumer-tech/maono-p2-review-audio-interface-recording-streaming/",
+"https://newatlas.com/technology/aviation-trick-helps-coin-copter-lift/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4550,7 +4553,8 @@
 "https://hackaday.com/2026/12/26/improving-atari-video-output-by-several-decades/",
 "https://hackaday.com/2026/12/26/hiding-doom-inside-a-gif-of-doom-is-pretty-dope/",
 "https://hackaday.com/2026/12/26/excuse-me-while-i-boot-my-font/",
-"https://hackaday.com/2026/12/26/open-source-modern-vehicle-tracking/"
+"https://hackaday.com/2026/12/26/open-source-modern-vehicle-tracking/",
+"https://hackaday.com/2026/12/26/vape-breathes-new-life-as-metronome/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",

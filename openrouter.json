@@ -1,70 +1,70 @@
 {
  "latest": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "models_listed": 20,
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 106712196171048,
-    "share": 48.9
+    "tokens": 110227314271838,
+    "share": 49.6
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 31445285672030,
-    "share": 14.4
+    "tokens": 29578713485628,
+    "share": 13.3
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 10952781838733,
-    "share": 5.0
+    "tokens": 10705571779879,
+    "share": 4.8
+   },
+   {
+    "model": "tencent/hy4.1-flash-20261224",
+    "tokens": 9635954882032,
+    "share": 4.3
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 7282893961378,
+    "tokens": 7385069496080,
     "share": 3.3
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 6597655030943,
-    "share": 3.0
+    "tokens": 6539243070320,
+    "share": 2.9
    },
    {
     "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 6359569486608,
+    "tokens": 6477328426112,
     "share": 2.9
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 5848239011929,
-    "share": 2.7
-   },
-   {
-    "model": "tencent/hy4.1-flash-20261224",
-    "tokens": 5500547293779,
-    "share": 2.5
+    "tokens": 5222134290119,
+    "share": 2.4
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 5093266332301,
+    "tokens": 5160087857947,
     "share": 2.3
    },
    {
     "model": "tencent/hy4-flash-20261116",
-    "tokens": 4893343513276,
-    "share": 2.2
+    "tokens": 4167548256434,
+    "share": 1.9
    }
   ],
   "vendors": {
-   "deepseek": 68.3,
-   "anthropic": 5.0,
-   "tencent": 4.8,
-   "z-ai": 4.1,
+   "deepseek": 67.8,
+   "tencent": 6.2,
+   "z-ai": 4.0,
+   "anthropic": 3.6,
    "openai": 3.3,
    "meta": 2.9,
-   "typesafe": 2.5,
    "moonshotai": 2.3,
+   "typesafe": 2.2,
    "minimax": 2.2,
-   "nvidia": 1.8
+   "nvidia": 1.7
   }
  },
  "reported": {
