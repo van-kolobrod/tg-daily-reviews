@@ -2297,7 +2297,10 @@
 "https://t.me/turboproject/5928",
 "https://t.me/turboproject/5929",
 "https://t.me/turboproject/5930",
-"https://t.me/turboproject/5931"
+"https://t.me/turboproject/5931",
+"https://t.me/turboproject/5932",
+"https://t.me/turboproject/5933",
+"https://t.me/turboproject/5934"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3392,7 +3395,8 @@
 "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct:tee",
 "https://openrouter.ai/mistralai/mistral-nemo:tee",
 "https://openrouter.ai/openai/gpt-oss-120b:tee",
-"https://openrouter.ai/deepseek/deepseek-v3.2:tee"
+"https://openrouter.ai/deepseek/deepseek-v3.2:tee",
+"https://openrouter.ai/meta/muse-glimmer-1.5:tee"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -4505,7 +4509,8 @@
 "https://www.cnx-software.com/2026/12/24/cix-p1-soc-gets-faster-llm-inference-improved-hardware-video-decoding-encoding-performance/",
 "https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/",
 "https://www.cnx-software.com/2026/12/24/avalue-ripac-1039-an-intel-n150-mini-pos-terminal-with-dual-display-built-in-thermal-printer/",
-"https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/"
+"https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/",
+"https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
