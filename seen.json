@@ -2302,7 +2302,8 @@
 "https://t.me/turboproject/5933",
 "https://t.me/turboproject/5934",
 "https://t.me/turboproject/5935",
-"https://t.me/turboproject/5936"
+"https://t.me/turboproject/5936",
+"https://t.me/turboproject/5937"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2713,7 +2714,9 @@
 "https://github.com/openai/math/commit/1581d4cbdd69a0faf34b2089614fe2a814316a6a",
 "https://github.com/openai/math/commit/2710f995ca1a469f236fda466400926d4a80cf4a",
 "https://github.com/openai/math/commit/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
-"https://github.com/openai/math/commit/301488868beec11bfd897168433b0a64f5258559"
+"https://github.com/openai/math/commit/301488868beec11bfd897168433b0a64f5258559",
+"https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15",
+"https://github.com/openai/math/commit/5fb5af031f96140e0879663415a68e2969072960"
 ],
 "Hugging Face openai": [
 "https://huggingface.co/openai/privacy-filter",
@@ -4375,7 +4378,10 @@
 "https://3dtoday.ru/blogs/planeta3d/anthropic-zapustila-servis-3d-modelirovaniya-s-pomoshhyu-iskusstvennogo-intellekta",
 "https://3dtoday.ru/blogs/imamus/parametriceskii-kalibr-otverstii-sest-zazorov-dlya-fdm-pecati",
 "https://3dtoday.ru/blogs/kaiwas/freecad-kak-sredstvo-programmirovaniya-geometrii",
-"https://3dtoday.ru/we-print/svetyashhiisya-abs"
+"https://3dtoday.ru/we-print/svetyashhiisya-abs",
+"https://3dtoday.ru/blogs/factory3d/serdce-kotoroe-ne-prosto-dekor-magnitnaya-ramka-s-syurprizom",
+"https://3dtoday.ru/blogs/ksenom/printquote-3d-120-narezka-cerez-slaiser-pryamo-v-programme-i-presety-printerov",
+"https://3dtoday.ru/we-print/dve-figurki-odin-podarok-ot-cvetnoi-modeli-do-pecatnyx-detalei"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -7445,7 +7451,8 @@
 "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
 "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
 "https://namios.dev/#",
-"https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology"
+"https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+"https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
