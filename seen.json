@@ -2682,7 +2682,8 @@
 "https://github.com/huggingface/open-tts-leaderboard",
 "https://github.com/huggingface/wiz-image-action",
 "https://github.com/huggingface/relore",
-"https://github.com/huggingface/open-defense"
+"https://github.com/huggingface/open-defense",
+"https://github.com/huggingface/hf-gist"
 ],
 "GitHub thinking-machines-lab": [
 "https://github.com/thinking-machines-lab/tinkerbench",
@@ -7496,7 +7497,8 @@
 "https://roughlyhere.com/",
 "https://eprint.iacr.org/2026/3595",
 "https://www.nippon.com/en/articles/-/58275",
-"https://asahilinux.org/2026/12/progress-report-7-4/"
+"https://asahilinux.org/2026/12/progress-report-7-4/",
+"https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
