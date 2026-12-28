@@ -4496,7 +4496,8 @@
 "https://newatlas.com/automotive/denza-nurburgring-record/",
 "https://newatlas.com/bicycles/top-10-bicycle-innovations-2026/",
 "https://newatlas.com/architecture/top-10-skyscrapers-2026/",
-"https://newatlas.com/wearables/georgia-tech-eim-wearable-sensor-muscle-fiber/"
+"https://newatlas.com/wearables/georgia-tech-eim-wearable-sensor-muscle-fiber/",
+"https://newatlas.com/energy/new-electrodes-halide-ion-batteries/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4541,7 +4542,8 @@
 "https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/",
 "https://www.cnx-software.com/2026/12/24/avalue-ripac-1039-an-intel-n150-mini-pos-terminal-with-dual-display-built-in-thermal-printer/",
 "https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/",
-"https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/"
+"https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/",
+"https://www.cnx-software.com/2026/12/28/congatec-conga-pc300-a-pico-itx-wildcat-lake-sbc-for-industrial-automation-hmi-and-edge-computing/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4598,7 +4600,8 @@
 "https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/",
 "https://hackaday.com/2026/12/27/building-a-rover-to-explore-a-collapsed-tunnel/",
 "https://hackaday.com/2026/12/27/how-computers-align-3d-scans-with-iterative-closest-point/",
-"https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/"
+"https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/",
+"https://hackaday.com/2026/12/27/watching-the-geminids-by-radio/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -7508,7 +7511,8 @@
 "http://chunkofcoal.com/posts/gpu-json/",
 "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
 "https://news.ycombinator.com/item?id=51073273",
-"https://sylvestre.dev/blog/human-mouse-movement"
+"https://sylvestre.dev/blog/human-mouse-movement",
+"https://tinyapps.org/"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
