@@ -71,6 +71,8 @@ def mark(text, event, message_id):
     if len(rows) != 1:
         raise SystemExit(f"событие найдено в журнале {len(rows)} раз, нужно ровно 1")
     row = json.loads(lines[rows[0]])
+    if row.get("delivery") == "telegram_native":
+        raise SystemExit("пост уже стоит в отложенных сообщениях Telegram: второй раз не отправляй")
     row.update(status="published", approved_by_user=True, telegram=CHANNEL + str(message_id))
     lines[rows[0]] = json.dumps(row, ensure_ascii=False)
     return "\n".join(lines)
@@ -174,7 +176,8 @@ def selftest():
     log = '{"event": "Вода на Луне", "status": "approved"}\n{"event": "Марс", "status": "found"}\n'
     row = json.loads(mark(log, "Вода", 7).split("\n")[0])
     assert row["status"] == "published" and row["telegram"].endswith("/7")
-    for bad in ("а", "Венера"):
+    log += '{"event": "Титан", "delivery": "telegram_native"}\n'
+    for bad in ("а", "Венера", "Титан"):
         try:
             mark(log, bad, 1)
         except SystemExit:
