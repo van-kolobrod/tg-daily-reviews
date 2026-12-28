@@ -2360,7 +2360,8 @@
 "https://t.me/data_secrets/10635",
 "https://t.me/data_secrets/10636",
 "https://t.me/data_secrets/10637",
-"https://t.me/data_secrets/10638"
+"https://t.me/data_secrets/10638",
+"https://t.me/data_secrets/10639"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2893,7 +2894,8 @@
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
-"https://huggingface.co/nvidia/ADEPT"
+"https://huggingface.co/nvidia/ADEPT",
+"https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF"
 ],
 "Hugging Face microsoft": [
 "https://huggingface.co/microsoft/moge-2-vitb-normal",
@@ -4880,7 +4882,8 @@
 "https://humanoid.guide/ubtech-robot-production-reaches-5000-with-a-walker-s3/",
 "https://humanoid.guide/welcome-nori-a3/",
 "https://humanoid.guide/bmws-figure-03-test-ended-by-early-october-at-spartanburg/",
-"https://humanoid.guide/welcome-r2d3/"
+"https://humanoid.guide/welcome-r2d3/",
+"https://humanoid.guide/welcome-menteebot-v3-1/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -7475,7 +7478,8 @@
 "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/",
 "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
 "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
-"https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/"
+"https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+"https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
@@ -7616,7 +7620,8 @@
 "https://ivysly.com/blog/i-give-up-on-games",
 "https://www.openssh.org/releasenotes.html",
 "https://somebodygpt.com/",
-"https://www.sciencedaily.com/releases/2026/12/261220203223.htm"
+"https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+"https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
