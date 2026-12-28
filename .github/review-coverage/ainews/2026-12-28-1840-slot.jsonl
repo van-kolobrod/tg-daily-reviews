@@ -1,0 +1,2 @@
+{"type": "run", "rubric": "ainews", "kind": "slot", "slot": "2026-12-28T19:00:00+03:00", "started_at": "2026-12-28T18:40:32+03:00", "window_from": "2026-12-28T09:40:55+00:00", "window_to": "2026-12-28T15:40:58+00:00", "planned_sources": 82}
+{"type": "summary", "status": "partial", "candidates": 45, "included": 21, "unresolved": ["проходы A, B и D не выполнялись", "X не собирается", "не открылся Physical Intelligence"], "duplicates": ["Figure: 400 роботов моют посуду (23.12)", "Umber Finch (28.12)", "шутки GPT (27.12)"]}
