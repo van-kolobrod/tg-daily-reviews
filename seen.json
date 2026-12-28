@@ -2351,7 +2351,8 @@
 "https://t.me/data_secrets/10625",
 "https://t.me/data_secrets/10626",
 "https://t.me/data_secrets/10627",
-"https://t.me/data_secrets/10631"
+"https://t.me/data_secrets/10631",
+"https://t.me/data_secrets/10634"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -4271,7 +4272,8 @@
 "https://www.voxelmatters.com/aeip-receives-u-s-patent-for-its-vtpm-thermoplastic-am-architecture/",
 "https://www.voxelmatters.com/u-s-navy-commands-team-up-to-3d-print-18-fittings-for-aircraft-carrier/",
 "https://www.voxelmatters.com/metal-am-not-just-for-the-impossible-parts/",
-"https://www.voxelmatters.com/astro-america-wins-army-helicopter-parts-sub-contract/"
+"https://www.voxelmatters.com/astro-america-wins-army-helicopter-parts-sub-contract/",
+"https://www.voxelmatters.com/caracol-has-the-key-to-agile-manufacturing/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4549,7 +4551,8 @@
 "https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/",
 "https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/",
 "https://www.cnx-software.com/2026/12/28/congatec-conga-pc300-a-pico-itx-wildcat-lake-sbc-for-industrial-automation-hmi-and-edge-computing/",
-"https://www.cnx-software.com/2026/12/28/ketibry-transforms-your-smartphone-into-a-mini-laptop-with-a-64-key-bluetooth-keyboard/"
+"https://www.cnx-software.com/2026/12/28/ketibry-transforms-your-smartphone-into-a-mini-laptop-with-a-64-key-bluetooth-keyboard/",
+"https://www.cnx-software.com/2026/12/28/biostar-biwcl-iht-an-industrial-grade-wildcat-lake-thin-mini-itx-motherboard-with-dual-2-5gbe-six-com-ports/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4609,7 +4612,8 @@
 "https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/",
 "https://hackaday.com/2026/12/27/watching-the-geminids-by-radio/",
 "https://hackaday.com/2026/12/27/hackaday-links-december-27-2026/",
-"https://hackaday.com/2026/12/27/floptini-usb-floppy-controller-on-a-pico-2/"
+"https://hackaday.com/2026/12/27/floptini-usb-floppy-controller-on-a-pico-2/",
+"https://hackaday.com/2026/12/28/reverse-engineering-an-ultra-optimized-panel-voltage-meter/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -7022,7 +7026,8 @@
 "https://www.scmp.com/business/article/3379455/hong-kong-offices-certified-digital-connectivity-command-49-rental-premium-colliers",
 "https://www.scmp.com/tech/big-tech/article/3379441/after-turbulent-2026-global-ai-booms-reality-check-2027-memory-money-and-megawatts",
 "https://www.scmp.com/opinion/world-opinion/article/3379438/chinas-rise-tech-power-can-make-america-stronger",
-"https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations"
+"https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations",
+"https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -7158,7 +7163,15 @@
 "https://news.cgtn.com/news/2026-12-26/Robots-building-robots-X-ray-science-and-space-exploration-1TbtDa3X8Y0/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2026-12-27/CMG-to-unveil-new-AI-technologies-for-media-and-broadcasting-1Td7lqr7V1C/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2026-12-27/What-China-s-200-billionth-parcel-reveals-about-its-computing-push-1Td4zMjk0wM/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
-"https://news.cgtn.com/news/2026-12-26/China-Southern-Airlines-receives-its-14th-C919-aircraft-1TbWgK5lQas/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
+"https://news.cgtn.com/news/2026-12-26/China-Southern-Airlines-receives-its-14th-C919-aircraft-1TbWgK5lQas/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-27/AI-giants-purchases-destruction-of-millions-of-books-raise-concerns-1TdnMD8RhCg/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/China-launches-nonstop-high-speed-trains-between-Shanghai-and-Beijing-1TeGDrwlRba/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/ISS-astronauts-complete-second-spacewalk-for-pump-module-replacement-1TeH1ntgGBO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/China-s-top-legislature-mulls-draft-AI-law-1TeK8UwMjHa/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/Wind-solar-plants-start-operation-in-Yalong-River-clean-energy-base-1TeJ138c9LW/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-27/China-s-daily-token-usage-tops-1-2-quadrillion-1Tdvzwvkw92/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/Tech-Review-2026-AI-accelerates-into-production-and-everyday-life-1TdSksIHrZC/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2026-12-28/El-Ni-o-linked-rains-leave-101-dead-affect-over-372-000-in-Ecuador-1TeChZqqcP6/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
 ],
 "Robohub": [
 "https://robohub.org/human-stories-behind-the-robot-the-human-doubt-behind-intelligent-robots/",
@@ -7417,7 +7430,8 @@
 "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/",
 "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
 "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/",
-"https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
+"https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/",
+"https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
