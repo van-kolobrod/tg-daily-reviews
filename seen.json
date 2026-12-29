@@ -1514,7 +1514,9 @@
 "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
 "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
 "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+"https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+"https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+"https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
 ],
 "Google DeepMind": [
 "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
@@ -2323,7 +2325,13 @@
 "https://t.me/turboproject/5952",
 "https://t.me/turboproject/5953",
 "https://t.me/turboproject/5954",
-"https://t.me/turboproject/5955"
+"https://t.me/turboproject/5955",
+"https://t.me/turboproject/5956",
+"https://t.me/turboproject/5957",
+"https://t.me/turboproject/5958",
+"https://t.me/turboproject/5959",
+"https://t.me/turboproject/5960",
+"https://t.me/turboproject/5961"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2371,7 +2379,9 @@
 "https://t.me/data_secrets/10638",
 "https://t.me/data_secrets/10639",
 "https://t.me/data_secrets/10640",
-"https://t.me/data_secrets/10643"
+"https://t.me/data_secrets/10643",
+"https://t.me/data_secrets/10644",
+"https://t.me/data_secrets/10645"
 ],
 "GitHub openai": [
 "https://github.com/openai/jillclimb",
@@ -2533,7 +2543,8 @@
 "https://github.com/facebookresearch/cowtracker2",
 "https://github.com/facebookresearch/LinearSpec",
 "https://github.com/facebookresearch/stem-fission",
-"https://github.com/facebookresearch/sphere-t2i"
+"https://github.com/facebookresearch/sphere-t2i",
+"https://github.com/facebookresearch/BodyTypeLocomotionDatabase"
 ],
 "GitHub deepseek-ai": [
 "https://github.com/deepseek-ai/chat-demo",
@@ -3494,7 +3505,8 @@
 "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
 "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
 "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-"https://simonwillison.net/2026/Dec/27/git-repos-static/"
+"https://simonwillison.net/2026/Dec/27/git-repos-static/",
+"https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4311,7 +4323,10 @@
 "https://www.voxelmatters.com/continuum-powders-to-advance-argos-toward-production-in-2027-after-2026-powder-output-gains/",
 "https://www.voxelmatters.com/munich-subway-stations-being-maintained-with-3d-printed-spare-parts/",
 "https://www.voxelmatters.com/aarhus-university-3d-prints-swimming-frog-robot-driven-by-artificial-muscles/",
-"https://www.voxelmatters.com/pharmather-receives-fda-rare-pediatric-disease-designation/"
+"https://www.voxelmatters.com/pharmather-receives-fda-rare-pediatric-disease-designation/",
+"https://www.voxelmatters.com/yale-study-links-3d-printed-guides-to-more-accurate-kneecap-surgery/",
+"https://www.voxelmatters.com/2026-a-new-era-of-multi-color-3d-printing-is-here/",
+"https://www.voxelmatters.com/discmam-project-cuts-repair-time-by-about-64-in-laser-ded-demo/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4457,7 +4472,10 @@
 "https://3dtoday.ru/blogs/rula/susilka-xorosaya-ekran-malenkii-sdelal-bolsoi",
 "https://3dtoday.ru/we-print/toydoomcik-novogodnii",
 "https://3dtoday.ru/blogs/planeta3d/predlozen-novyi-sposob-poluceniya-metalliceskix-poroskov",
-"https://3dtoday.ru/we-print/koza-simvol-nastupayushhego-goda"
+"https://3dtoday.ru/we-print/koza-simvol-nastupayushhego-goda",
+"https://3dtoday.ru/blogs/3dart-comp/modelirovanie-cad-razmery-fotografii",
+"https://3dtoday.ru/blogs/3dvision-su/videoobzor-creality-sparkx-i7-udobno-no-est-nyuansy",
+"https://3dtoday.ru/blogs/g13-mitim/promaxnulsya-rovno-v-10-raz-kak-ya-otskaniroval-soglasoval-i-napecatal-ne-tu-prostavku"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4562,7 +4580,9 @@
 "https://newatlas.com/biology/heart-short-term-memory/",
 "https://newatlas.com/architecture/mold-architects-perma-serifos/",
 "https://newatlas.com/biology/reason-fungi-turn-insects-into-zombies/",
-"https://newatlas.com/3d-printing/3d-metal-printer-skips-lasers-studio3e8-mesa1-kickstarter/"
+"https://newatlas.com/3d-printing/3d-metal-printer-skips-lasers-studio3e8-mesa1-kickstarter/",
+"https://newatlas.com/marine/hydrophilis-rebreather-scuba-system/",
+"https://newatlas.com/energy/power-line-heat-shedding-coating/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4614,7 +4634,8 @@
 "https://www.cnx-software.com/2026/12/28/raytron-ranks-no-1-worldwide-in-microbolometer-shipments-for-the-second-consecutive-year/",
 "https://www.cnx-software.com/2026/12/29/wireless-tag-wt32s31-86s-an-86-type-smart-home-control-panel-with-esp32-s31-3-95-inch-touchscreen-poe-and-rs485/",
 "https://www.cnx-software.com/2026/12/29/rockchip-rk3588-gets-more-open-source-windows-11-gpu-vpu-drivers/",
-"https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/"
+"https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/",
+"https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4685,7 +4706,9 @@
 "https://hackaday.com/2026/12/28/40c3-liberating-distance-measurement-on-the-esp32-c3/",
 "https://hackaday.com/2026/12/29/a-muon-was-detected-to-ring-this-bell/",
 "https://hackaday.com/2026/12/29/windows-on-arm-try-98-on-apple-silicon/",
-"https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/"
+"https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/",
+"https://hackaday.com/2026/12/29/software-upgrades-for-diy-goes-stations/",
+"https://hackaday.com/2026/12/29/a-usb-wifi-driver-for-android-userspace/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4929,7 +4952,11 @@
 "https://humanoid.guide/agibot-unveils-nora-humanoid-for-entertainment-and-retail/",
 "https://humanoid.guide/welcome-kuavo-4pro/",
 "https://humanoid.guide/south-korea-issues-humanoid-safety-guide-for-shared-workplaces/",
-"https://humanoid.guide/welcome-robee-m/"
+"https://humanoid.guide/welcome-robee-m/",
+"https://humanoid.guide/1x-ships-first-neo-humanoids-to-friends-and-family-in-bay-area/",
+"https://humanoid.guide/humanoid-robot-maker-1x-says-deliveries-have-started/",
+"https://humanoid.guide/welcome-xman-l1/",
+"https://humanoid.guide/welcome-spaceo-m1-v2/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -7139,7 +7166,8 @@
 "https://www.scmp.com/plus/economy/china-economy/article/3378492/scmp-plus-year-review-2026-artificial-intelligence",
 "https://www.scmp.com/business/climate-and-energy/article/3379639/tianqi-lithium-raises-albemarle-supply-cap-china-battles-battery-industry-overcapacity",
 "https://www.scmp.com/business/banking-finance/article/3379556/why-hong-kongs-ipo-market-thrived-2026-even-hang-seng-index-tumbled",
-"https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round"
+"https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round",
+"https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -7509,7 +7537,8 @@
 "https://thezvi.wordpress.com/2026/12/25/metr-at-anthropic-the-control-report/",
 "https://thezvi.wordpress.com/2026/12/26/metr-at-anthropic-the-misalignment-report/",
 "https://thezvi.wordpress.com/2026/12/27/ode-to-a-wedding/",
-"https://thezvi.wordpress.com/2026/12/28/claude-opus-5-6-is-capable-but-troubled/"
+"https://thezvi.wordpress.com/2026/12/28/claude-opus-5-6-is-capable-but-troubled/",
+"https://thezvi.wordpress.com/2026/12/29/monthly-roundup-49-december-2026/"
 ],
 "Alignment Forum": [
 "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
@@ -7567,7 +7596,10 @@
 "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/",
 "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
 "https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/",
-"https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
+"https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/",
+"https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
+"https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+"https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
@@ -7601,7 +7633,8 @@
 "https://content.knowledgehub.wiley.com/5g-nr-ntn-design-and-test-challenges-for-satellite-connected-iot/",
 "https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models",
 "https://spectrum.ieee.org/analog-ai-chips",
-"https://spectrum.ieee.org/neuromorphic-gadgets"
+"https://spectrum.ieee.org/neuromorphic-gadgets",
+"https://spectrum.ieee.org/top-ai-news-2026"
 ],
 "Microsoft Research": [
 "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
@@ -7720,7 +7753,14 @@
 "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
 "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
 "https://openuncensored.com",
-"https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+"https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+"https://osano.ai/words/anthropic-is-evil",
+"https://380kv.eu/",
+"https://github.com/simeronAI/marlin",
+"https://twitter.com/dennisivy11/status/2137618379943084101",
+"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+"https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+"https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
