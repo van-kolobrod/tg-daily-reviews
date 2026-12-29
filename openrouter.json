@@ -1,69 +1,69 @@
 {
  "latest": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "models_listed": 20,
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 117710863759360,
-    "share": 50.7
+    "tokens": 124544876197200,
+    "share": 51.9
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 29134040298661,
-    "share": 12.6
+    "tokens": 27552178488770,
+    "share": 11.5
    },
    {
     "model": "tencent/hy4.1-flash-20261224",
-    "tokens": 13892253605303,
-    "share": 6.0
+    "tokens": 18199937789071,
+    "share": 7.6
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 10377275902004,
-    "share": 4.5
+    "tokens": 9951186738890,
+    "share": 4.1
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 7688855613461,
-    "share": 3.3
+    "tokens": 7536421418161,
+    "share": 3.1
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 6519329518955,
-    "share": 2.8
+    "tokens": 6586907711655,
+    "share": 2.7
    },
    {
     "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 6506001847929,
-    "share": 2.8
+    "tokens": 6321676721237,
+    "share": 2.6
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 5195881970081,
-    "share": 2.2
+    "tokens": 5670580267856,
+    "share": 2.4
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 4977604922353,
-    "share": 2.1
+    "tokens": 4576089039166,
+    "share": 1.9
    },
    {
     "model": "nvidia/nemotron-3.5-super-vl-20261015",
-    "tokens": 3561377213855,
-    "share": 1.5
+    "tokens": 3412008359046,
+    "share": 1.4
    }
   ],
   "vendors": {
-   "deepseek": 67.8,
-   "tencent": 7.5,
-   "z-ai": 3.8,
-   "anthropic": 3.4,
-   "openai": 3.3,
-   "meta": 2.8,
-   "moonshotai": 2.2,
+   "deepseek": 67.5,
+   "tencent": 8.6,
+   "z-ai": 3.7,
+   "openai": 3.1,
+   "anthropic": 3.1,
+   "meta": 2.6,
+   "moonshotai": 2.4,
    "minimax": 2.1,
-   "nvidia": 1.5,
+   "nvidia": 1.4,
    "mistralai": 1.3
   }
  },

@@ -2485,7 +2485,8 @@
 "https://github.com/google-research/tabfm",
 "https://github.com/google-research/opengrm",
 "https://github.com/google-research/tpu-hpc",
-"https://github.com/google-research/t2j-bench"
+"https://github.com/google-research/t2j-bench",
+"https://github.com/google-research/wocr"
 ],
 "GitHub facebookresearch": [
 "https://github.com/facebookresearch/RoLT",
@@ -2639,7 +2640,8 @@
 "https://github.com/NVIDIA/cuPotential",
 "https://github.com/NVIDIA/hyperflare-inference",
 "https://github.com/NVIDIA/cudaq-pulse",
-"https://github.com/NVIDIA/meld"
+"https://github.com/NVIDIA/meld",
+"https://github.com/NVIDIA/HyperFlare-Server"
 ],
 "GitHub microsoft": [
 "https://github.com/microsoft/customer-innovation",
@@ -4311,7 +4313,8 @@
 "https://www.3dnatives.com/en/aminsider-vulcanforms-garrett-hawkins-aminsider-22122026/",
 "https://www.3dnatives.com/en/3d-biosensor-dengue/",
 "https://www.3dnatives.com/en/the-ten-food-3d-printers-you-should-know-in-2024-161220214/",
-"https://www.3dnatives.com/en/oenofil-the-3d-printing-filament-that-gives-winemaking-leftovers-a-second-life/"
+"https://www.3dnatives.com/en/oenofil-the-3d-printing-filament-that-gives-winemaking-leftovers-a-second-life/",
+"https://www.3dnatives.com/en/stl-files-29122026/"
 ],
 "Tom's Hardware 3D": [
 "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
@@ -4535,7 +4538,10 @@
 "https://newatlas.com/robotics/third-thumb-robotic-fmri-cambridge-prosthetics/",
 "https://newatlas.com/aging/garlic-compound-strengthens-muscles-age/",
 "https://newatlas.com/physics/ancient-energy-may-have-permitted-time-travel/",
-"https://newatlas.com/automotive/horse-powertrain-f20-hybrid-drive-unit/"
+"https://newatlas.com/automotive/horse-powertrain-f20-hybrid-drive-unit/",
+"https://newatlas.com/robotics/meridian-gps-free-navigation-system-robots/",
+"https://newatlas.com/biology/heart-short-term-memory/",
+"https://newatlas.com/architecture/mold-architects-perma-serifos/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4584,7 +4590,9 @@
 "https://www.cnx-software.com/2026/12/28/congatec-conga-pc300-a-pico-itx-wildcat-lake-sbc-for-industrial-automation-hmi-and-edge-computing/",
 "https://www.cnx-software.com/2026/12/28/ketibry-transforms-your-smartphone-into-a-mini-laptop-with-a-64-key-bluetooth-keyboard/",
 "https://www.cnx-software.com/2026/12/28/biostar-biwcl-iht-an-industrial-grade-wildcat-lake-thin-mini-itx-motherboard-with-dual-2-5gbe-six-com-ports/",
-"https://www.cnx-software.com/2026/12/28/raytron-ranks-no-1-worldwide-in-microbolometer-shipments-for-the-second-consecutive-year/"
+"https://www.cnx-software.com/2026/12/28/raytron-ranks-no-1-worldwide-in-microbolometer-shipments-for-the-second-consecutive-year/",
+"https://www.cnx-software.com/2026/12/29/wireless-tag-wt32s31-86s-an-86-type-smart-home-control-panel-with-esp32-s31-3-95-inch-touchscreen-poe-and-rs485/",
+"https://www.cnx-software.com/2026/12/29/rockchip-rk3588-gets-more-open-source-windows-11-gpu-vpu-drivers/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4650,7 +4658,9 @@
 "https://hackaday.com/2026/12/28/the-noise-reduction-systems-that-addressed-audio-tapes-flaws/",
 "https://hackaday.com/2026/12/28/building-a-shape-shifting-vtol-quadcopter/",
 "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
-"https://hackaday.com/2026/12/28/firing-a-marx-generator-with-a-laser-triggered-spark-gap/"
+"https://hackaday.com/2026/12/28/firing-a-marx-generator-with-a-laser-triggered-spark-gap/",
+"https://hackaday.com/2026/12/28/measuring-20-nanometer-displacements-with-an-opto-interrupter/",
+"https://hackaday.com/2026/12/28/40c3-liberating-distance-measurement-on-the-esp32-c3/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4956,7 +4966,10 @@
 "https://pandaily.com/hymson-micro-led-wafer-non-contact-el-inspection-equipment",
 "https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms",
 "https://pandaily.com/cverc-warns-trojan-targets-windows-ai-development-environments",
-"https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model"
+"https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model",
+"https://pandaily.com/ant-digital-technologies-dt-ocr-1-0-document-parsing-model",
+"https://pandaily.com/tencent-hunyuan-hypa-physical-agent-hy4-hypa-robot-control",
+"https://pandaily.com/baidu-kunlunxin-space-computing-radiation-resistant-chip-joint-validation"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -7074,7 +7087,11 @@
 "https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links",
 "https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs",
 "https://www.scmp.com/tech/policy/article/3379577/us-chip-bills-real-danger-china-little-known-maintenance-ban",
-"https://www.scmp.com/tech/tech-war/article/3379576/inside-new-us-chip-bill-what-it-targets-how-china-might-retaliate-and-whats-next"
+"https://www.scmp.com/tech/tech-war/article/3379576/inside-new-us-chip-bill-what-it-targets-how-china-might-retaliate-and-whats-next",
+"https://www.scmp.com/native/tech/topics/technological-game-changers/article/3379059/one-box-telecoms-breakthrough-researchers-mountain-climb",
+"https://www.scmp.com/business/markets/article/3379611/chip-designer-alkaidsemi-doubles-hong-kong-debut-kunlun-new-energy-reverses-gains",
+"https://www.scmp.com/tech/tech-war/article/3379553/year-review-milestones-defined-chinas-chip-self-sufficiency-drive-2026",
+"https://www.scmp.com/business/china-business/article/3378319/wu-qings-2027-challenge-keeping-china-stocks-afloat-after-state-rescue"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -7632,7 +7649,11 @@
 "https://github.com/fournarin/claymation",
 "https://lava.security/blog/ansible-galaxy-compromise",
 "https://de-claude.net/",
-"https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
+"https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+"https://edison-land.github.io/fraude/?lang=en",
+"https://github.com/LayoutXML/Umber-Finch-check",
+"https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+"https://publicdomainreview.org/features/entering-the-public-domain/2027/"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
