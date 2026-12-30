@@ -2347,7 +2347,9 @@
 "https://t.me/turboproject/5980",
 "https://t.me/turboproject/5981",
 "https://t.me/turboproject/5982",
-"https://t.me/turboproject/5983"
+"https://t.me/turboproject/5983",
+"https://t.me/turboproject/5984",
+"https://t.me/turboproject/5985"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2711,7 +2713,9 @@
 "https://github.com/microsoft/XBOX-Unity-NetRumble",
 "https://github.com/microsoft/hve-scenario-zava-cold-chain",
 "https://github.com/microsoft/reviewing-fast-and-slow-data",
-"https://github.com/microsoft/FrontierConsultancy"
+"https://github.com/microsoft/FrontierConsultancy",
+"https://github.com/microsoft/MoGe-4D",
+"https://github.com/microsoft/TRELLIS.3"
 ],
 "GitHub huggingface": [
 "https://github.com/huggingface/smol-swarm",
@@ -2961,7 +2965,8 @@
 "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B-ONNX-WebGPU",
 "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
 "https://huggingface.co/microsoft/Mage-VL-Cowork",
-"https://huggingface.co/microsoft/Sentiment-Analysis-7B"
+"https://huggingface.co/microsoft/Sentiment-Analysis-7B",
+"https://huggingface.co/microsoft/MoGe-4D"
 ],
 "OpenRouter models": [
 "https://openrouter.ai/openai/gpt-6.2-cyber",
@@ -4319,7 +4324,8 @@
 "https://3dprintingindustry.com/news/ruhr-university-cuts-energy-use-in-steel-3d-printing-by-up-to-60-290859/",
 "https://3dprintingindustry.com/news/thinkmetal-secures-723000-to-advance-metal-3d-printing-290865/",
 "https://3dprintingindustry.com/news/penn-state-model-predicts-metal-3d-printed-part-failure-290871/",
-"https://3dprintingindustry.com/news/washu-to-study-metal-3d-printing-physics-aboard-iss-290875/"
+"https://3dprintingindustry.com/news/washu-to-study-metal-3d-printing-physics-aboard-iss-290875/",
+"https://3dprintingindustry.com/news/airion-reworks-u-2-pilot-relief-system-in-two-weeks-with-3d-printing-290772/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4381,7 +4387,8 @@
 "https://www.3dnatives.com/en/3d-biosensor-dengue/",
 "https://www.3dnatives.com/en/the-ten-food-3d-printers-you-should-know-in-2024-161220214/",
 "https://www.3dnatives.com/en/oenofil-the-3d-printing-filament-that-gives-winemaking-leftovers-a-second-life/",
-"https://www.3dnatives.com/en/stl-files-29122026/"
+"https://www.3dnatives.com/en/stl-files-29122026/",
+"https://www.3dnatives.com/en/epfl-self-healing-polymers-30122026/"
 ],
 "Tom's Hardware 3D": [
 "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
@@ -4438,7 +4445,8 @@
 "https://www.tomshardware.com/3d-printing/3d-printer-running-doom-3-at-30-fps-is-a-different-kind-of-3dbenchy-snapmakers-arm-mali-g52-gpu-powers-built-in-480-x-320-display-quake-iii-and-diablo-also-playable-via-usb-controller",
 "https://www.tomshardware.com/3d-printing/score-a-bambu-lab-3d-printer-before-the-year-is-out-with-these-holiday-sale-discounts-starting-from-usd199-popular-models-like-the-p1s-and-a1-mini-on-sale-with-up-to-35-percent-off-consumables-while-stock-lasts",
 "https://www.tomshardware.com/3d-printing/morpho-uv-desktop-3d-printer-review-bigger-vibrant-prints-with-less-odor",
-"https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains"
+"https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
+"https://www.tomshardware.com/tech-industry/drones/australian-engineer-takes-451-mph-drone-speed-world-record-with-3d-printed-bullet-shaped-quadcopter-acclaimed-drone-pilot-teamed-up-with-bambu-lab-to-secure-the-printers-and-funding-needed-to-realize-his-winning-design"
 ],
 "3DToday": [
 "https://3dtoday.ru/blogs/planeta3d/kazanskie-onkologi-primenili-3d-pecatnyi-endoprotez-novogo-tipa",
@@ -4628,7 +4636,9 @@
 "https://newatlas.com/space-systems/spacex-lunarlink-605-satellite-system-fcc-application/",
 "https://newatlas.com/medical-devices/fda-rsafety-concerns-home-led-face-masks/",
 "https://newatlas.com/rvs-motorhomes/14-best-tiny-campers-2026/",
-"https://newatlas.com/mobile-technology/commodore-callback-8020-review/"
+"https://newatlas.com/mobile-technology/commodore-callback-8020-review/",
+"https://newatlas.com/medical-tech/smart-glasses-facial-paralysis/",
+"https://newatlas.com/knives-multitools/titaner-ratchet-card-pocket-screwdriver/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4765,7 +4775,8 @@
 "https://hackaday.com/2026/12/30/three-years-of-looking-up-visualized/",
 "https://hackaday.com/2026/12/30/even-a-pile-of-matchboxes-can-learn/",
 "https://hackaday.com/2026/12/30/make-a-mini-mechanic-manikin/",
-"https://hackaday.com/2026/12/30/nes-snes-controllers-can-work-on-apple-ii-no-hardware-mods-needed/"
+"https://hackaday.com/2026/12/30/nes-snes-controllers-can-work-on-apple-ii-no-hardware-mods-needed/",
+"https://hackaday.com/2026/12/30/can-you-imagine-a-more-exciting-ps2-game-than-windows-nt/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5020,7 +5031,8 @@
 "https://humanoid.guide/welcome-lumen-u1/",
 "https://humanoid.guide/welcome-zwhand-b21/",
 "https://humanoid.guide/zeroth-produces-and-delivers-its-5000th-m1-humanoid-robot/",
-"https://humanoid.guide/welcome-xman-f1/"
+"https://humanoid.guide/welcome-xman-f1/",
+"https://humanoid.guide/welcome-ultradroid/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -7507,7 +7519,8 @@
 "https://robohub.org/robocup2026-humanoid-league-knockout-stages/",
 "https://robohub.org/robots-in-society-business-and-culture-december-2026/",
 "https://robohub.org/happy-holidays-robot-videos/",
-"https://robohub.org/robotics-roadmaps-from-around-the-world-spotlight-of-the-month-european-union/"
+"https://robohub.org/robotics-roadmaps-from-around-the-world-spotlight-of-the-month-european-union/",
+"https://robohub.org/robotic-lab-sets-up-and-runs-optics-experiments-on-demand/"
 ],
 "TechXplore Robotics": [
 "https://techxplore.com/news/2026-12-ultrafast-kinodynamic-opportunities-robotics.html",
@@ -7585,7 +7598,9 @@
 "https://t.me/singularityp0int/8765",
 "https://t.me/singularityp0int/8766",
 "https://t.me/singularityp0int/8768",
-"https://t.me/singularityp0int/8769"
+"https://t.me/singularityp0int/8769",
+"https://t.me/singularityp0int/8771",
+"https://t.me/singularityp0int/8772"
 ],
 "One Useful Thing": [
 "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
@@ -7646,7 +7661,8 @@
 "https://thezvi.wordpress.com/2026/12/26/metr-at-anthropic-the-misalignment-report/",
 "https://thezvi.wordpress.com/2026/12/27/ode-to-a-wedding/",
 "https://thezvi.wordpress.com/2026/12/28/claude-opus-5-6-is-capable-but-troubled/",
-"https://thezvi.wordpress.com/2026/12/29/monthly-roundup-49-december-2026/"
+"https://thezvi.wordpress.com/2026/12/29/monthly-roundup-49-december-2026/",
+"https://thezvi.wordpress.com/2026/12/30/anthropic-and-alignment/"
 ],
 "Alignment Forum": [
 "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
@@ -7712,7 +7728,10 @@
 "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
 "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
 "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
-"https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/"
+"https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+"https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/",
+"https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+"https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
@@ -7884,7 +7903,13 @@
 "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
 "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
 "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
-"https://news.ycombinator.com/item?id=51090202"
+"https://news.ycombinator.com/item?id=51090202",
+"https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+"https://ladybird.org/posts/windows-alpha/",
+"https://www.jonathanlhuang.com/llms/",
+"https://github.com/xraymemory/shrooms.md",
+"https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
+"https://www.adriankrebs.ch/blog/holiday-shutdowns/"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
