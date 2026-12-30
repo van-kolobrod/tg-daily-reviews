@@ -2334,7 +2334,8 @@
 "https://t.me/turboproject/5961",
 "https://t.me/turboproject/5962",
 "https://t.me/turboproject/5963",
-"https://t.me/turboproject/5970"
+"https://t.me/turboproject/5970",
+"https://t.me/turboproject/5971"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -4589,7 +4590,11 @@
 "https://newatlas.com/3d-printing/3d-metal-printer-skips-lasers-studio3e8-mesa1-kickstarter/",
 "https://newatlas.com/marine/hydrophilis-rebreather-scuba-system/",
 "https://newatlas.com/energy/power-line-heat-shedding-coating/",
-"https://newatlas.com/science/lego-combinations-mathematics/"
+"https://newatlas.com/science/lego-combinations-mathematics/",
+"https://newatlas.com/aging/anti-aging-breakthroughs-2026/",
+"https://newatlas.com/space-systems/spacex-lunarlink-605-satellite-system-fcc-application/",
+"https://newatlas.com/medical-devices/fda-rsafety-concerns-home-led-face-masks/",
+"https://newatlas.com/rvs-motorhomes/14-best-tiny-campers-2026/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4642,7 +4647,9 @@
 "https://www.cnx-software.com/2026/12/29/wireless-tag-wt32s31-86s-an-86-type-smart-home-control-panel-with-esp32-s31-3-95-inch-touchscreen-poe-and-rs485/",
 "https://www.cnx-software.com/2026/12/29/rockchip-rk3588-gets-more-open-source-windows-11-gpu-vpu-drivers/",
 "https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/",
-"https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/"
+"https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/",
+"https://www.cnx-software.com/2026/12/30/run-windows-95-freedos-dos-games-and-more-on-esp32-p4-pc-board-with-espc386-x86-emulator/",
+"https://www.cnx-software.com/2026/12/30/open-source-wi-fi-halow-router-firmware-targets-heltec-rc32-68-and-xiao-esp32s3-platforms/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4717,7 +4724,9 @@
 "https://hackaday.com/2026/12/29/software-upgrades-for-diy-goes-stations/",
 "https://hackaday.com/2026/12/29/a-usb-wifi-driver-for-android-userspace/",
 "https://hackaday.com/2026/12/29/40c3-key-knowledge-in-lockpicking/",
-"https://hackaday.com/2026/12/29/how-to-detect-microwave-popcorn-pops-reliably/"
+"https://hackaday.com/2026/12/29/how-to-detect-microwave-popcorn-pops-reliably/",
+"https://hackaday.com/2026/12/29/read-hackaday-on-retrocampus-bbs/",
+"https://hackaday.com/2026/12/29/analog-robot-tracks-gathers-light/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -4965,7 +4974,8 @@
 "https://humanoid.guide/1x-ships-first-neo-humanoids-to-friends-and-family-in-bay-area/",
 "https://humanoid.guide/humanoid-robot-maker-1x-says-deliveries-have-started/",
 "https://humanoid.guide/welcome-xman-l1/",
-"https://humanoid.guide/welcome-spaceo-m1-v2/"
+"https://humanoid.guide/welcome-spaceo-m1-v2/",
+"https://humanoid.guide/welcome-lumen-u1/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -5035,7 +5045,15 @@
 "https://pandaily.com/ant-digital-technologies-dt-ocr-1-0-document-parsing-model",
 "https://pandaily.com/tencent-hunyuan-hypa-physical-agent-hy4-hypa-robot-control",
 "https://pandaily.com/baidu-kunlunxin-space-computing-radiation-resistant-chip-joint-validation",
-"https://pandaily.com/why-lynook-put-a-small-town-on-your-desk"
+"https://pandaily.com/why-lynook-put-a-small-town-on-your-desk",
+"https://pandaily.com/solvan-space-flexible-solar-wing-in-orbit-repeatable-deployment-test",
+"https://pandaily.com/deepin-27-official-release-fashion-mode-ai-assistant",
+"https://pandaily.com/ai2-robotics-alphabrain-2-embodied-model-hour-scale-memory",
+"https://pandaily.com/xiaomi-robotics-2-embodied-model-20-hour-factory-run",
+"https://pandaily.com/zeroth-m1-consumer-humanoid-robot-5000-unit-mass-production-delivery",
+"https://pandaily.com/bytedance-seed-seedworld-world-model-programmable-control-launch",
+"https://pandaily.com/moore-threads-musa-6-gpu-compute-suite-windows-wsl-support",
+"https://pandaily.com/huawei-openpangu-five-ascend-engineering-technical-reports-open-source"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -7081,7 +7099,18 @@
 "https://technode.com/2026/12/29/tencent-adapts-claude-code-and-codex-frameworks-to-control-robots/",
 "https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/",
 "https://technode.com/2026/12/29/bytedances-microdrama-app-pinedrama-reaches-50-million-monthly-users-in-under-a-year/",
-"https://technode.com/2026/12/29/deepseek-accounts-for-more-than-half-of-all-ai-token-usage-on-openrouter/"
+"https://technode.com/2026/12/29/deepseek-accounts-for-more-than-half-of-all-ai-token-usage-on-openrouter/",
+"https://technode.com/2026/12/30/lenovos-leaked-six-in-one-thinkbook-concept-doubles-as-a-dual-monitor-workstation/",
+"https://technode.com/2026/12/30/agibot-unveils-humanoid-robot-nora-that-can-play-piano-and-perform-over-30-facial-expressions/",
+"https://technode.com/2026/12/30/byd-launches-record-breaking-denza-z-electric-supercar-at-80600/",
+"https://technode.com/2026/12/30/open-source-project-brings-huaweis-harmonyos-7-to-android-phones-without-rooting/",
+"https://technode.com/2026/12/30/horizon-robotics-overtakes-nvidia-in-chinas-advanced-driver-assistance-chip-market/",
+"https://technode.com/2026/12/30/huawei-expects-annual-revenue-to-surpass-150-billion-for-the-first-time/",
+"https://technode.com/2026/12/30/bytedances-seedworld-lets-users-draw-motion-paths-to-control-ai-generated-worlds/",
+"https://technode.com/2026/12/30/deepseek-suffers-three-service-disruptions-in-a-single-day/",
+"https://technode.com/2026/12/30/moonshot-ai-brings-kimi-into-drug-discovery-with-new-life-sciences-toolkit/",
+"https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/",
+"https://technode.com/2026/12/30/openais-skydive-has-a-chinese-challenger-is-talking-the-new-clicking/"
 ],
 "SCMP Tech": [
 "https://www.scmp.com/tech/tech-trends/article/3379002/china-needs-legal-framework-robots-embodied-ai-party-journal-says",
@@ -7180,7 +7209,13 @@
 "https://www.scmp.com/opinion/china-opinion/article/3379449/america-weaponised-interdependence-china-may-return-favour",
 "https://www.scmp.com/business/banking-finance/article/3379684/how-hedge-funds-and-quant-firms-may-fuel-hong-kongs-two-speed-office-recovery-2027",
 "https://www.scmp.com/tech/tech-war/article/3379638/muddled-middle-us-ai-chip-dilemma-restrict-chinas-rise-or-keep-selling-it",
-"https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach"
+"https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+"https://www.scmp.com/business/banking-finance/article/3379776/ai-vs-ai-hong-kong-plans-cyber-defence-trials-financial-security-threats-grow",
+"https://www.scmp.com/tech/policy/article/3379785/china-races-contain-widening-ai-cyberattacks-businesses-struggle-keep-pace",
+"https://www.scmp.com/business/article/3379752/hong-kongs-fine-ex-hkma-chiefs-fintech-start-thwarts-firms-stablecoin-ambitions",
+"https://www.scmp.com/news/world/united-states-canada/article/3379757/meta-ai-chief-wang-apologises-language-after-humans-are-so-stupid-leak",
+"https://www.scmp.com/tech/article/3379754/annual-letter-huawei-vows-bet-big-ai-computing-infrastructure-next-year",
+"https://www.scmp.com/business/markets/article/3379745/mainland-chinese-chip-firms-cva-and-xtx-surge-debut-hong-kong-wraps-ipo-calendar"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -7776,7 +7811,10 @@
 "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
 "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
 "https://wakefield.co/research/glibc-local-privilege-escalation",
-"https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html"
+"https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
+"https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+"https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+"https://news.ycombinator.com/item?id=51109767"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
