@@ -1826,7 +1826,8 @@
 "https://huggingface.co/blog/ibm-granite/granite-4-2",
 "https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing",
 "https://huggingface.co/blog/gradio-workflow-guide",
-"https://huggingface.co/blog/pwc-search"
+"https://huggingface.co/blog/pwc-search",
+"https://huggingface.co/blog/agentic-resource-discovery"
 ],
 "METR": [
 "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
@@ -2355,7 +2356,9 @@
 "https://t.me/turboproject/5988",
 "https://t.me/turboproject/5989",
 "https://t.me/turboproject/5990",
-"https://t.me/turboproject/5991"
+"https://t.me/turboproject/5991",
+"https://t.me/turboproject/5992",
+"https://t.me/turboproject/5993"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -2793,7 +2796,9 @@
 "https://github.com/openai/math/commit/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
 "https://github.com/openai/math/commit/301488868beec11bfd897168433b0a64f5258559",
 "https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15",
-"https://github.com/openai/math/commit/5fb5af031f96140e0879663415a68e2969072960"
+"https://github.com/openai/math/commit/5fb5af031f96140e0879663415a68e2969072960",
+"https://github.com/openai/math/commit/a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+"https://github.com/openai/math/commit/c2ab1aacf3956511db957253dc2a81f987ce529a"
 ],
 "Hugging Face openai": [
 "https://huggingface.co/openai/privacy-filter",
@@ -3544,7 +3549,8 @@
 "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
 "https://simonwillison.net/2026/Dec/30/jarvis/",
 "https://simonwillison.net/2026/Dec/30/amos-wenger/",
-"https://simonwillison.net/2026/Dec/30/helen-toner/"
+"https://simonwillison.net/2026/Dec/30/helen-toner/",
+"https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4416,7 +4422,8 @@
 "https://www.3dnatives.com/en/oenofil-the-3d-printing-filament-that-gives-winemaking-leftovers-a-second-life/",
 "https://www.3dnatives.com/en/stl-files-29122026/",
 "https://www.3dnatives.com/en/epfl-self-healing-polymers-30122026/",
-"https://www.3dnatives.com/en/3d-printing-industry-gun-legislation-31122026/"
+"https://www.3dnatives.com/en/3d-printing-industry-gun-legislation-31122026/",
+"https://www.3dnatives.com/en/10-free-modeling-software-210720204/"
 ],
 "Tom's Hardware 3D": [
 "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
@@ -4557,7 +4564,9 @@
 "https://3dtoday.ru/blogs/planeta3d/cat-zapustil-master-klassy-po-3d-pecati-dlya-sotrudnikov-netexniceskix-podrazdelenii",
 "https://3dtoday.ru/blogs/g13-mitim/skopiruite-krysku-kak-ya-skaniroval-germetik-i-iskal-pod-nim-detal",
 "https://3dtoday.ru/blogs/anton3dprint/elegoo-matte-pla-na-ender-3-v3-se-napecatal-temperaturnuyu-basnyu-i-pomenyal-temperaturu",
-"https://3dtoday.ru/blogs/dansit/pervyi-kuplennyi-filament-priselpindodo"
+"https://3dtoday.ru/blogs/dansit/pervyi-kuplennyi-filament-priselpindodo",
+"https://3dtoday.ru/blogs/aleks/s-novym-godomm",
+"https://3dtoday.ru/blogs/administrator/s-novym-godom-druzya-spasibo-cto-sozdayote-etot-proekt-vmeste-s-nami"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4680,7 +4689,8 @@
 "https://newatlas.com/motorcycles/lamborghini-design-90-sale/",
 "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
 "https://newatlas.com/diet-nutrition/diet-nutrition-2026/",
-"https://newatlas.com/military/first-submarine-reactor-dismantling/"
+"https://newatlas.com/military/first-submarine-reactor-dismantling/",
+"https://newatlas.com/knives-multitools/gripngo-pro-pocket-ratchet-screwdriver/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4828,7 +4838,8 @@
 "https://hackaday.com/2026/12/30/unboxing-and-booting-an-untouched-nearly-unknown-pc-from-1983/",
 "https://hackaday.com/2026/12/31/christmas-tree-evades-cat-uses-its-motors-to-travel-the-world/",
 "https://hackaday.com/2026/12/31/paper-cup-holds-a-tune/",
-"https://hackaday.com/2026/12/31/found-on-a-cd-the-source-for-microsoft-windows-3-1/"
+"https://hackaday.com/2026/12/31/found-on-a-cd-the-source-for-microsoft-windows-3-1/",
+"https://hackaday.com/2026/12/31/hey-claude-make-this-abandoned-hardware-useful-again/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5088,7 +5099,9 @@
 "https://humanoid.guide/xiaomi-humanoids-fold-3294-boxes-in-20-hours-company-says/",
 "https://humanoid.guide/welcome-l1-2/",
 "https://humanoid.guide/welcome-xiao-wei/",
-"https://humanoid.guide/humanoid-robot-monitors-pipac-after-clinicians-leave-the-room/"
+"https://humanoid.guide/humanoid-robot-monitors-pipac-after-clinicians-leave-the-room/",
+"https://humanoid.guide/tesla-says-optimus-gen-3-demo-ran-without-remote-control/",
+"https://humanoid.guide/welcome-rohand-ap003/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -8018,7 +8031,10 @@
 "https://news.ycombinator.com/item?id=51131916",
 "https://news.ycombinator.com/item?id=51130763",
 "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-"https://computerplease.dev/"
+"https://computerplease.dev/",
+"https://spacexsi.com/news/grok-5",
+"https://river.ai/river-1-base",
+"https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
