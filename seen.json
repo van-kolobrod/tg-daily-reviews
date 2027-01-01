@@ -2957,7 +2957,8 @@
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
 "https://huggingface.co/nvidia/ADEPT",
-"https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF"
+"https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+"https://huggingface.co/nvidia/ASTER"
 ],
 "Hugging Face microsoft": [
 "https://huggingface.co/microsoft/moge-2-vitb-normal",
@@ -3550,7 +3551,9 @@
 "https://simonwillison.net/2026/Dec/30/jarvis/",
 "https://simonwillison.net/2026/Dec/30/amos-wenger/",
 "https://simonwillison.net/2026/Dec/30/helen-toner/",
-"https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+"https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+"https://simonwillison.net/2027/Jan/1/ben-collins/",
+"https://simonwillison.net/2026/Dec/31/unkernel/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4690,7 +4693,8 @@
 "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
 "https://newatlas.com/diet-nutrition/diet-nutrition-2026/",
 "https://newatlas.com/military/first-submarine-reactor-dismantling/",
-"https://newatlas.com/knives-multitools/gripngo-pro-pocket-ratchet-screwdriver/"
+"https://newatlas.com/knives-multitools/gripngo-pro-pocket-ratchet-screwdriver/",
+"https://newatlas.com/architecture/2026-amazing-buildings/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4839,7 +4843,9 @@
 "https://hackaday.com/2026/12/31/christmas-tree-evades-cat-uses-its-motors-to-travel-the-world/",
 "https://hackaday.com/2026/12/31/paper-cup-holds-a-tune/",
 "https://hackaday.com/2026/12/31/found-on-a-cd-the-source-for-microsoft-windows-3-1/",
-"https://hackaday.com/2026/12/31/hey-claude-make-this-abandoned-hardware-useful-again/"
+"https://hackaday.com/2026/12/31/hey-claude-make-this-abandoned-hardware-useful-again/",
+"https://hackaday.com/2026/12/31/nanobots-on-the-brain/",
+"https://hackaday.com/2026/12/31/a-look-inside-the-esp32-s3s-multi-die-package/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5187,7 +5193,10 @@
 "https://pandaily.com/huawei-openjiuwen-jiuwenrouter-model-routing-benchmark-results",
 "https://pandaily.com/vitai-robotics-vt-tacglove-visuotactile-data-collection-glove",
 "https://pandaily.com/amap-abot-sim-0-embodied-simulation-platform-3d-assets",
-"https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release"
+"https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
+"https://pandaily.com/ada-space-star-compute-group-04-nine-computing-satellites-rollout",
+"https://pandaily.com/galbot-rua-robodojo-agent-track-top-success-rate",
+"https://pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -7369,7 +7378,8 @@
 "https://www.scmp.com/tech/tech-war/article/3379910/good-news-coming-china-teases-chip-gains-zai-amid-tightening-us-curbs",
 "https://www.scmp.com/economy/policy/article/3379890/cash-king-again-ai-cyberattacks-give-physical-money-new-lease-life",
 "https://www.scmp.com/tech/tech-trends/article/3379974/rice-electronics-faces-mixed-fortunes-2027-ai-server-demand-grows",
-"https://www.scmp.com/tech/tech-trends/article/3379964/china-issues-second-urgent-alert-three-days-over-ai-hackers-draining-corporate-accounts"
+"https://www.scmp.com/tech/tech-trends/article/3379964/china-issues-second-urgent-alert-three-days-over-ai-hackers-draining-corporate-accounts",
+"https://www.scmp.com/tech/big-tech/article/3379653/capex-trend-will-chinese-tech-giants-keep-going-their-massive-ai-spending-2027"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -8034,7 +8044,9 @@
 "https://computerplease.dev/",
 "https://spacexsi.com/news/grok-5",
 "https://river.ai/river-1-base",
-"https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html"
+"https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html",
+"https://news.ycombinator.com/item?id=51139671",
+"https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
