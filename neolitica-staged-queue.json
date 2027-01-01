@@ -1,0 +1,172 @@
+{
+  "date": "2027-01-02",
+  "channel": "@neolitica",
+  "approved": true,
+  "interval_minutes": 60,
+  "items": [
+    {
+      "id": "2027-01-02-arch-review-01",
+      "review_number": 1,
+      "event": "Sayburç early Neolithic domestic building with snake remains",
+      "source": "https://dergipark.org.tr/en/pub/tubaar/article/2070583",
+      "scheduled_msk": "2027-01-02T08:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "<img src=\"https://arkeonews.net/wp-content/uploads/2027/01/BBSayburc-1024x684.png\"/>\n\n<img src=\"https://arkeonews.net/wp-content/uploads/2027/01/Sayburc-Figure-7-Animal-Remains-1024x682.png\"/>\n\nАрхив раскопок Сайбурча / Kezban Tok.\n\n**В неолитическом жилище в Сайбурче обнаружили признаки употребления змей в пищу**\n\nОколо 10 500 лет назад на юго-востоке современной Турции существовало поселение Сайбурч, входившее в тот же культурный мир, что и Гёбекли-Тепе.\n\nАрхеолог Кезбан Ток исследовала интерьер древнего жилища площадью 22 квадратных метра. В центре помещения стояла Т-образная каменная колонна с изображением рук и пояса человека, вдоль стен располагались каменные скамьи, а у очага обнаружили обожжённые кости змей и птиц, рыбьи кости и фрагменты яичной скорлупы. Не исключено, что змеи входили в рацион обитателей дома.\n\nОсобенно интересно присутствие антропоморфной колонны в обычном жилом помещении. Каменные изваяния, подобные знаменитым столбам Гёбекли-Тепе, могли быть не только атрибутами святилищ, но и частью повседневной жизни людей раннего неолита.\n\n🔗 [Исследование в TÜBA-AR](https://dergipark.org.tr/en/pub/tubaar/article/2070583)"
+      },
+      "image_urls": [
+        "https://arkeonews.net/wp-content/uploads/2027/01/BBSayburc-1024x684.png",
+        "https://arkeonews.net/wp-content/uploads/2027/01/Sayburc-Figure-7-Animal-Remains-1024x682.png"
+      ],
+      "image_sources": [
+        "https://dergipark.org.tr/en/pub/tubaar/article/2070583"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-03",
+      "review_number": 3,
+      "event": "Kökten cave Palaeolithic occupation near Fatsa",
+      "source": "https://dergipark.org.tr/tr/pub/anatolia/article/2122532",
+      "scheduled_msk": "2027-01-02T09:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "**На черноморском побережье Турции обнаружили следы людей ледниковой эпохи**\n\nАрхеологи Анкарского университета под руководством Метина Картала провели раскопки в пещере Кёктен возле города Фатса, на южном побережье Чёрного моря.\n\nСреди находок оказались каменные изделия, изготовленные с применением леваллуазской техники, характерной для среднего палеолита, а также свидетельства пластинчатой технологии, распространённой в верхнем палеолите.\n\nВозраст части находок предварительно оценивается более чем в 20 тысяч лет. Если это подтвердится результатами лабораторного датирования, пещера позволит существенно дополнить историю освоения южного побережья Чёрного моря людьми ледниковой эпохи.\n\n🔗 [Отчёт Анкарского университета](https://dergipark.org.tr/tr/pub/anatolia/article/2122532)\n\n🔗 [Сообщение муниципалитета Фатсы](https://fatsa.bel.tr/haber/fatsa-nin-tarihi-yeniden-yazilabilir)",
+        "photo_url": "https://fatsa.bel.tr/upload/news/fatsa-nin-tarihi-yeniden-yazilabilir/fatsa-nin-tarihi-yeniden-yazilabilir_7280.jpeg",
+        "photo_caption": "Муниципалитет Фатсы."
+      },
+      "image_urls": [
+        "https://fatsa.bel.tr/upload/news/fatsa-nin-tarihi-yeniden-yazilabilir/fatsa-nin-tarihi-yeniden-yazilabilir_7280.jpeg"
+      ],
+      "image_sources": [
+        "https://dergipark.org.tr/tr/pub/anatolia/article/2122532"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-04",
+      "review_number": 4,
+      "event": "Ushkanik Angara petroglyph reinterpreted as steppe bison",
+      "source": "https://sciup.org/zver-s-ostrova-ushkanikkombinirovanie-algoritmov-vizualizacii-geometrii-dlja-143186448",
+      "scheduled_msk": "2027-01-02T10:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "**Археологи распознали степного бизона на древнем петроглифе с Ангары**\n\nВ 1937 году на острове Ушканик обнаружили наскальный рисунок, который первоначально приняли за изображение лосихи. Позднее исследователи предположили, что перед ними шерстистый носорог.\n\nРоссийские археологи создали трёхмерную модель камня на основе более тысячи фотографий и с помощью компьютерных алгоритмов восстановили плохо различимые линии. На камне оказалось изображение животного длиной 1,61 метра и высотой 88 сантиметров, по своим пропорциям и форме спины напоминающего степного бизона.\n\nСтепной бизон исчез в Приангарье около 9 тысяч лет назад. Если новая интерпретация верна, перед нами может быть древнейший сохранившийся наскальный рисунок Восточной Сибири.\n\n🔗 [Краткие сообщения Института археологии РАН](https://sciup.org/zver-s-ostrova-ushkanikkombinirovanie-algoritmov-vizualizacii-geometrii-dlja-143186448)",
+        "photo_url": "https://sciup.org/file/image/143186448/706633.jpg",
+        "photo_caption": "Краткие сообщения Института археологии РАН."
+      },
+      "image_urls": [
+        "https://sciup.org/file/image/143186448/706633.jpg"
+      ],
+      "image_sources": [
+        "https://sciup.org/zver-s-ostrova-ushkanikkombinirovanie-algoritmov-vizualizacii-geometrii-dlja-143186448"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-05",
+      "review_number": 5,
+      "event": "Chernoozerye II Late Paleolithic needle case and needle straightening",
+      "source": "https://sciup.org/fragmenty-kostjanogo-igolnika-so-stojanki-finalnogo-paleolita-chernoozere-ii-143186467",
+      "scheduled_msk": "2027-01-02T11:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "<img src=\"https://sciup.org/file/image/143186467/706752.jpg\"/>\n\n<img src=\"https://sciup.org/file/image/143186467/706755.jpg\"/>\n\nКраткие сообщения Института археологии РАН.\n\n**Палеолитический игольник оказался ещё и приспособлением для подправки игл**\n\nНа стоянке Черноозерье II в Омской области российские археологи обнаружили четыре фрагмента изделия, изготовленного около 12 тысяч лет назад из трубчатой кости, предположительно заячьей.\n\nДревний мастер превратил кость в полую трубочку и украсил её рядами крестообразных знаков. Исследование внутренней поверхности выявило следы, которые могли возникнуть при подправке острых концов костяных игл. Эксперименты с аналогичными изделиями подтвердили такую возможность.\n\nТаким образом, игольник палеолитического человека мог служить одновременно футляром для хранения швейных принадлежностей и инструментом для поддержания их в рабочем состоянии.\n\n🔗 [Краткие сообщения Института археологии РАН](https://sciup.org/fragmenty-kostjanogo-igolnika-so-stojanki-finalnogo-paleolita-chernoozere-ii-143186467)"
+      },
+      "image_urls": [
+        "https://sciup.org/file/image/143186467/706752.jpg",
+        "https://sciup.org/file/image/143186467/706755.jpg"
+      ],
+      "image_sources": [
+        "https://sciup.org/fragmenty-kostjanogo-igolnika-so-stojanki-finalnogo-paleolita-chernoozere-ii-143186467"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-06",
+      "review_number": 6,
+      "event": "El Mazo and El Toral III Mesolithic flake and shell use-wear Asturias",
+      "source": "https://doi.org/10.1016/j.jas.2026.106738",
+      "scheduled_msk": "2027-01-02T12:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "<img src=\"https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr6.jpg\"/>\n\n<img src=\"https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr9.jpg\"/>\n\n<img src=\"https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr7.jpg\"/>\n\nJournal of Archaeological Science (CC BY).\n\n**Испанские археологи обнаружили недооценённую часть инструментария мезолитических охотников**\n\nНа стоянках Эль-Масо и Эль-Тораль III в Астурии исследователи изучили следы износа каменных отщепов и раковин моллюсков, оставленных прибрежными охотниками-собирателями мезолита.\n\nВыяснилось, что даже отщепы без дополнительной обработки использовались как режущие и скоблящие инструменты. Раковинами мидий и морских блюдечек преимущественно обрабатывали растительные волокна, а каменными орудиями — кость, минеральные материалы и мягкие животные ткани.\n\nПривычное представление об инструментарии людей каменного века, основанное на тщательно обработанных каменных изделиях, оказывается неполным. Часть орудий могла выглядеть для археологов как обыкновенный мусор.\n\n🔗 [Journal of Archaeological Science](https://doi.org/10.1016/j.jas.2026.106738)"
+      },
+      "image_urls": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr6.jpg",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr9.jpg",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002682-gr7.jpg"
+      ],
+      "image_sources": [
+        "https://doi.org/10.1016/j.jas.2026.106738"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-07",
+      "review_number": 7,
+      "event": "Yeoseodo Korean Neolithic bone points as bow fishing arrows",
+      "source": "https://doi.org/10.1016/j.jasrep.2026.106177",
+      "scheduled_msk": "2027-01-02T13:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "**Корейский археолог предположил, что рыболовы эпохи неолита использовали луки**\n\nНа острове Ёсодо у южного побережья Корейского полуострова археологи обнаружили большую коллекцию костяных наконечников, традиционно интерпретировавшихся как части гарпунов.\n\nИсследователь Тэхун Чан изучил форму, пропорции и характер повреждений 107 таких изделий. По его мнению, они могли быть не только наконечниками ручных гарпунов, но и элементами особых рыболовных стрел, выпускавшихся из лука.\n\nЕсли эта интерпретация подтвердится, арсенал неолитических рыболовов Кореи окажется ещё более разнообразным: наряду с сетями, крючками и гарпунами они могли применять специализированное метательное оружие.\n\n🔗 [Journal of Archaeological Science: Reports](https://doi.org/10.1016/j.jasrep.2026.106177)"
+      },
+      "image_urls": [],
+      "image_sources": [
+        "https://doi.org/10.1016/j.jasrep.2026.106177",
+        "https://www.mmk.or.kr/_public/uploadFiles/board_data/exhibition/TG7KS8N6DY5UO8GUKY65.pdf#page=69"
+      ],
+      "image_note": "Иллюстрация костяных наконечников Ёсодо: музейный каталог, рис. 2, PDF стр. 69 (печатная 133); сайт временно недоступен. Найти прямую оригинальную фигуру статьи или музея."
+    },
+    {
+      "id": "2027-01-02-arch-review-08",
+      "review_number": 8,
+      "event": "Tepecik-Çiftlik plastered skulls mineral pigments and recipes",
+      "source": "https://doi.org/10.1016/j.jasrep.2026.106193",
+      "scheduled_msk": "2027-01-02T14:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "**В неолитической Анатолии лица умерших восстанавливали и раскрашивали минеральными красками**\n\nОколо 6500 года до н. э. жители поселения Тепеджик-Чифтлик создавали необычные ритуальные предметы: человеческие черепа, покрытые обмазкой, придававшей им подобие живого лица.\n\nХимический анализ позволил определить состав материалов. Для получения красного цвета использовали киноварь, синего — азурит. Исследователи выявили три различных рецепта обмазки: на основе извести, глины и кварца. Приготовление известковых составов требовало высокотемпературного обжига.\n\nРазнообразие рецептов позволяет предположить, что даже внутри одного неолитического поселения существовали разные школы изготовления ритуальных предметов.\n\n🔗 [Journal of Archaeological Science: Reports](https://doi.org/10.1016/j.jasrep.2026.106193)"
+      },
+      "image_urls": [],
+      "image_sources": [
+        "https://doi.org/10.1016/j.jasrep.2026.106193",
+        "https://turkinst.org/my_documents/my_files/PDF/Haberler/TEBE%20Bulten%2048_08052025-3%20%281%29_compressed.pdf#page=16"
+      ],
+      "image_note": "Иллюстрация черепов Тепеджик-Чифтлик: TEBE Bülten 48, PDF стр. 16; удалось прочитать PDF, но screenshot недоступен. Найти доступную авторскую фигуру или фото."
+    },
+    {
+      "id": "2027-01-02-arch-review-10",
+      "review_number": 10,
+      "event": "Volosovo culture Chernaya Gora bone awl metal tool traces",
+      "source": "https://sciup.org/tehniko-morfologicheskij-analiz-kostjanyh-prokolok-volosovskoj-kultury-s-143186468",
+      "scheduled_msk": "2027-01-02T15:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "<img src=\"https://sciup.org/file/image/143186468/706758.jpg\"/>\n\n<img src=\"https://sciup.org/file/image/143186468/706762.jpg\"/>\n\nКраткие сообщения Института археологии РАН.\n\n**Костяное орудие волосовской культуры сохранило следы обработки металлом**\n\nРоссийские археологи исследовали восемь костяных проколок с поселения Чёрная Гора в Рязанской области, относящегося к волосовской культуре IV–III тысячелетий до н. э.\n\nДля изготовления этих инструментов использовали кости зайцев, лосей и других животных. Особенно интересным оказалось изделие из бакулюма медведя — кости полового члена. На его поверхности сохранились как следы обработки кремнём, так и характерные царапины, оставленные металлическим инструментом.\n\nНа примере одного небольшого предмета можно проследить, как новые технологии проникали в традиционное хозяйство охотников и рыболовов, не вытесняя сразу привычные каменные орудия.\n\n🔗 [Краткие сообщения Института археологии РАН](https://sciup.org/tehniko-morfologicheskij-analiz-kostjanyh-prokolok-volosovskoj-kultury-s-143186468)"
+      },
+      "image_urls": [
+        "https://sciup.org/file/image/143186468/706758.jpg",
+        "https://sciup.org/file/image/143186468/706762.jpg"
+      ],
+      "image_sources": [
+        "https://sciup.org/tehniko-morfologicheskij-analiz-kostjanyh-prokolok-volosovskoj-kultury-s-143186468"
+      ]
+    },
+    {
+      "id": "2027-01-02-arch-review-11",
+      "review_number": 11,
+      "event": "Ancient DNA wood species in Iron Age Utrecht fishing traps",
+      "source": "https://doi.org/10.1016/j.jas.2026.106739",
+      "scheduled_msk": "2027-01-02T16:00:00+03:00",
+      "post": {
+        "format": "rich",
+        "text": "**Древняя ДНК помогла выяснить, из чего плели рыболовные ловушки железного века**\n\nАрхеологи исследовали остатки плетёных деревянных конструкций, обнаруженных при раскопках в Бельгии и Нидерландах. Среди них — две рыболовные ловушки железного века из Утрехта и средневековые рыболовные сооружения.\n\nС помощью анализа сохранившейся в древесине ДНК удалось установить, что для изготовления рыболовных ловушек применяли различные разновидности ивы. В других плетёных конструкциях использовали также орешник и ясень.\n\nДаже небольшие фрагменты прутьев позволяют сегодня изучать ремесленные традиции древних людей и выяснять, какие свойства древесины они ценили при изготовлении разных изделий.\n\n🔗 [Journal of Archaeological Science](https://doi.org/10.1016/j.jas.2026.106739)",
+        "photo_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002694-gr2.jpg",
+        "photo_caption": "Рыболовная конструкция XV века. Janssens et al., JAS."
+      },
+      "image_urls": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0305440326002694-gr2.jpg"
+      ],
+      "image_sources": [
+        "https://doi.org/10.1016/j.jas.2026.106739"
+      ]
+    }
+  ]
+}
