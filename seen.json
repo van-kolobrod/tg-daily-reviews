@@ -2366,7 +2366,9 @@
 "https://t.me/turboproject/5999",
 "https://t.me/turboproject/6000",
 "https://t.me/turboproject/6001",
-"https://t.me/turboproject/6002"
+"https://t.me/turboproject/6002",
+"https://t.me/turboproject/6003",
+"https://t.me/turboproject/6004"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3563,7 +3565,8 @@
 "https://simonwillison.net/2026/Dec/30/helen-toner/",
 "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
 "https://simonwillison.net/2027/Jan/1/ben-collins/",
-"https://simonwillison.net/2026/Dec/31/unkernel/"
+"https://simonwillison.net/2026/Dec/31/unkernel/",
+"https://simonwillison.net/2027/Jan/1/2026-in-llms/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -4423,7 +4426,8 @@
 "https://www.voxelmatters.com/nasa-opens-sbir-funding-call-for-large-aerospace-am-components/",
 "https://www.voxelmatters.com/bikeprint3d-turns-3d-printing-into-a-bicycle-maintenance-tool/",
 "https://www.voxelmatters.com/color-3d-printing-part-2-the-am-market-is-getting-even-more-colorful/",
-"https://www.voxelmatters.com/phase3d-names-rms-as-spanish-metal-am-inspection-partner/"
+"https://www.voxelmatters.com/phase3d-names-rms-as-spanish-metal-am-inspection-partner/",
+"https://www.voxelmatters.com/3d-systems-and-u-s-dept-of-veterans-affairs-partner-on-patient-specific-dental-devices/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4591,7 +4595,9 @@
 "https://3dtoday.ru/blogs/aleks/s-novym-godomm",
 "https://3dtoday.ru/blogs/administrator/s-novym-godom-druzya-spasibo-cto-sozdayote-etot-proekt-vmeste-s-nami",
 "https://3dtoday.ru/blogs/sarrtum/susilka-iz-polaris-pfd-2008sv-zlo-ili-da",
-"https://3dtoday.ru/we-print/vidis-derevo-i-ya-da-a-ego-net"
+"https://3dtoday.ru/we-print/vidis-derevo-i-ya-da-a-ego-net",
+"https://3dtoday.ru/blogs/danielplateretry/kak-razlozit-sest-detalei-na-dva-printera-esli-cerez-35-minut-nuzen-odin-iz-nix",
+"https://3dtoday.ru/blogs/zhizkov3d/kak-orientaciya-detali-menyaet-vremya-pecati-na-bambu-lab-p2s"
 ],
 "New Atlas": [
 "https://newatlas.com/brain/alzheimers-dementia/alzheimers-disease-aro-mapt-sc-human-trial/",
@@ -4722,7 +4728,8 @@
 "https://newatlas.com/consumer-tech/xteink-x3-x4pro-review-ereader/",
 "https://newatlas.com/automotive/review-2026-toyota-rav4-plug-in-hybrid-sport-vs-woodland/",
 "https://newatlas.com/space-systems/wood-based-satellites-iss/",
-"https://newatlas.com/environment/old-tires-steelmaking/"
+"https://newatlas.com/environment/old-tires-steelmaking/",
+"https://newatlas.com/architecture/wallmakers-bee-hive-kerala/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4878,7 +4885,9 @@
 "https://hackaday.com/2027/01/01/blendy-cad-for-android/",
 "https://hackaday.com/2026/12/31/diy-e-paper-clamshell-typer/",
 "https://hackaday.com/2027/01/01/usagi-electric-explains-how-scisat-1-does-spectroscopy-in-space/",
-"https://hackaday.com/2027/01/01/this-week-in-security-anacron-backdoor-ansible-galaxy-breach-german-root-shells-mrbeast-spies/"
+"https://hackaday.com/2027/01/01/this-week-in-security-anacron-backdoor-ansible-galaxy-breach-german-root-shells-mrbeast-spies/",
+"https://hackaday.com/2027/01/01/old-school-no-code-animated-led-sign/",
+"https://hackaday.com/2027/01/01/henon-a-cubesat-in-harms-way/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5234,7 +5243,10 @@
 "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
 "https://pandaily.com/ada-space-star-compute-group-04-nine-computing-satellites-rollout",
 "https://pandaily.com/galbot-rua-robodojo-agent-track-top-success-rate",
-"https://pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization"
+"https://pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization",
+"https://pandaily.com/wechat-harmonyos-app-installs-surpass-100-million",
+"https://pandaily.com/metax-open-source-strategic-choice-maca-annual-conference",
+"https://pandaily.com/alibaba-accio-skycua-dual-speed-real-time-computer-use-agent"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -8113,7 +8125,10 @@
 "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
 "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
 "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
-"https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/"
+"https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
+"https://news.ycombinator.com/item?id=51150413",
+"https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+"https://news.ycombinator.com/item?id=51146328"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",

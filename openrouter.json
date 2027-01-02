@@ -1,69 +1,69 @@
 {
  "latest": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "models_listed": 20,
   "top": [
    {
     "model": "deepseek/deepseek-v4.1-flash-20261214",
-    "tokens": 128408664561910,
-    "share": 51.2
+    "tokens": 127098289963298,
+    "share": 51.5
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20261017",
-    "tokens": 26214310886113,
+    "tokens": 25969420021680,
     "share": 10.5
    },
    {
     "model": "tencent/hy4.1-flash-20261224",
-    "tokens": 25675022912740,
-    "share": 10.2
+    "tokens": 24082873752002,
+    "share": 9.8
    },
    {
     "model": "deepseek/deepseek-v4.1-flash-20260910",
-    "tokens": 8919787870167,
-    "share": 3.6
+    "tokens": 8552274868405,
+    "share": 3.5
    },
    {
     "model": "openai/gpt-6-luna-20260922",
-    "tokens": 6991279786811,
-    "share": 2.8
+    "tokens": 6756306356274,
+    "share": 2.7
    },
    {
     "model": "z-ai/glm-5.3-flash-20260826",
-    "tokens": 6708074489779,
+    "tokens": 6624688053098,
     "share": 2.7
    },
    {
     "model": "moonshotai/kimi-k3.1-pro-20261023",
-    "tokens": 5698309930091,
+    "tokens": 5637455505467,
     "share": 2.3
    },
    {
-    "model": "meta/muse-ember-1.1-20261208",
-    "tokens": 5217432311253,
-    "share": 2.1
+    "model": "minimax/minimax-m4-20261203",
+    "tokens": 5317829469366,
+    "share": 2.2
    },
    {
-    "model": "minimax/minimax-m4-20261203",
-    "tokens": 4893268370328,
+    "model": "meta/muse-ember-1.1-20261208",
+    "tokens": 4892236796834,
     "share": 2.0
    },
    {
     "model": "anthropic/claude-opus-5.5-20260921",
-    "tokens": 4027023883474,
+    "tokens": 4055567809287,
     "share": 1.6
    }
   ],
   "vendors": {
-   "deepseek": 65.2,
-   "tencent": 10.2,
-   "moonshotai": 3.5,
-   "minimax": 3.0,
-   "openai": 2.8,
+   "deepseek": 65.4,
+   "tencent": 9.8,
+   "moonshotai": 3.8,
+   "minimax": 3.2,
+   "openai": 2.7,
    "anthropic": 2.7,
    "z-ai": 2.7,
-   "meta": 2.1,
-   "typesafe": 1.9,
+   "typesafe": 2.0,
+   "meta": 2.0,
    "mistralai": 1.5
   }
  },
