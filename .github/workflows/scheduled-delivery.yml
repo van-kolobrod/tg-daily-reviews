@@ -1,0 +1,35 @@
+name: Scheduled Telegram delivery
+on:
+  workflow_dispatch:
+    inputs:
+      route:
+        description: Approved channel queue
+        type: choice
+        options: [neolitica, science, vremelet, democracy, echo, temple, teni, editorial]
+        required: true
+permissions:
+  contents: read
+jobs:
+  deliver:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: telegram
+    concurrency:
+      # Same lock as the existing immediate publication workflow for that route.
+      group: ${{ inputs.route }}-publication
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Publish at most one due post
+        env:
+          ROUTE: ${{ inputs.route }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_scheduled.py deliver "$ROUTE"
