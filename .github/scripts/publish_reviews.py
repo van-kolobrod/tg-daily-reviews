@@ -262,6 +262,14 @@ def fetch_outbox(name, optional=False):
 FINAL_STATUSES = {"published", "partial", "unconfirmed", "failed"}
 
 
+def create_receipt(path, state, message="Claim delivery before send"):
+    """Atomic first write: never overwrite a receipt created by another worker."""
+    return github("PUT", path, {
+        "branch": "main", "message": message,
+        "content": base64.b64encode(json.dumps(state).encode("utf-8")).decode("ascii"),
+    })["content"]["sha"]
+
+
 def save_receipt(path, state, sha=None, message="Record editorial delivery status"):
     """Write a receipt to main, retrying transient GitHub errors with a fresh file SHA."""
     for attempt in range(4):
@@ -352,7 +360,7 @@ def deliver_outbox(*, channel, label, receipts, branch_pattern, input_path, plan
     message = f"Record {label} delivery status"
     state = {"status": "sending", "count": len(operations), "message_ids": [], "items": [],
              "run_id": os.environ["GITHUB_RUN_ID"]}
-    receipt = {"sha": save_receipt(path, state, message=message)}
+    receipt = {"sha": create_receipt(path, state, message=message)}
 
     def write(current):
         receipt["sha"] = save_receipt(path, current, receipt["sha"], message)
@@ -527,14 +535,21 @@ def next_planet_post():
         "git", "for-each-ref", "--sort=refname", "--format=%(objectname) %(refname:strip=3)",
         "refs/remotes/origin/planet-outbox-*",
     ], text=True).splitlines()
-    if not refs:
-        return None
-
     receipts = planet_queue_receipts()
     latest_by_rubric = {rubric: 0 for rubric in PLANET_PUBLICATION_TIMES}
     for issue, receipt in receipts.items():
         rubric = PLANET_ISSUE.fullmatch(issue)["rubric"]
         latest_by_rubric[rubric] = max(latest_by_rubric[rubric], planet_post_time(receipt, rubric))
+
+    # Explicit delayed posts share this worker and its channel gap, rather than
+    # competing with the automatic rubric queue for the same Telegram channel.
+    from publish_scheduled import selection as scheduled_selection, publish_once as scheduled_publish
+    last_automatic = max(latest_by_rubric.values())
+    try:
+        delayed = scheduled_selection("planet", external_last=last_automatic)
+    except (SystemExit, ValueError, OSError) as exc:
+        print(f"Delayed planet queue check failed: {exc}; existing rubric queue retained.", flush=True)
+        delayed = None
 
     candidates = []
     moscow = ZoneInfo("Europe/Moscow")
@@ -587,16 +602,22 @@ def next_planet_post():
         )
         candidates.append((due, issue_date, branch, rubric, commit, issue, state, posts))
 
-    if not candidates:
-        return None
-
-    due, _, branch, rubric, commit, issue, state, posts = min(
+    automatic = min(
         candidates, key=lambda item: (item[0], bool(item[6].get("message_ids")), item[1], item[2])
-    )
-    due = max(due, max(latest_by_rubric.values()) + PLANET_MIN_GAP_SECONDS)
+    ) if candidates else None
+    due = max(automatic[0], last_automatic + PLANET_MIN_GAP_SECONDS) if automatic else float("inf")
+    if delayed is not None:
+        due = max(due, delayed.gate, delayed.state.get("last_finished_at", 0) + PLANET_MIN_GAP_SECONDS)
+        if delayed.item is not None and delayed.due <= due:
+            if time.time() < delayed.due:
+                return delayed.due
+            return scheduled_publish("planet", external_last=last_automatic)
+    if automatic is None:
+        return None
     if time.time() < due:
         return due
 
+    _, _, branch, rubric, commit, issue, state, posts = automatic
     send_queued_planet_post(branch, rubric, commit, issue, state, posts)
     return time.time()
 
@@ -636,7 +657,8 @@ def send_queued_planet_post(branch, rubric, commit, issue, state, posts):
         "last_post_at": state.get("last_post_at", 0),
         "next_post_at": attempted_at + interval,
     }
-    receipt_sha = save_receipt(path, state, receipt_sha, "Record planet delivery status")
+    receipt_sha = (create_receipt(path, state, "Claim planet delivery")
+                   if receipt_sha is None else save_receipt(path, state, receipt_sha, "Record planet delivery status"))
     index = len(items) + 1
     method, params = posts[index - 1]
     try:
@@ -756,3 +778,4 @@ if __name__ == "__main__":
         "planet-queue": run_planet_queue,
         "fetch-outbox": lambda: fetch_outbox(sys.argv[2], optional="--optional" in sys.argv[3:]),
     }[sys.argv[1]]()
+
