@@ -2368,7 +2368,12 @@
 "https://t.me/turboproject/6001",
 "https://t.me/turboproject/6002",
 "https://t.me/turboproject/6003",
-"https://t.me/turboproject/6004"
+"https://t.me/turboproject/6004",
+"https://t.me/turboproject/6005",
+"https://t.me/turboproject/6006",
+"https://t.me/turboproject/6007",
+"https://t.me/turboproject/6008",
+"https://t.me/turboproject/6009"
 ],
 "Telegram data_secrets": [
 "https://t.me/data_secrets/10576",
@@ -3568,7 +3573,8 @@
 "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
 "https://simonwillison.net/2027/Jan/1/ben-collins/",
 "https://simonwillison.net/2026/Dec/31/unkernel/",
-"https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+"https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+"https://simonwillison.net/2027/Jan/2/trivial/"
 ],
 "Interconnects": [
 "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
@@ -3958,7 +3964,8 @@
 "https://insidebci.com/market/2026-12-28-siclink-rmb-100-million-flexible-invasive-bci-visual-cortex-shenzhen-capital/",
 "https://insidebci.com/policy/2026-12-28-china-nmpa-juzhi-action-three-year-plan-bci-medical-devices-huang-guo/",
 "https://insidebci.com/market/2027-01-02-cortigent-clearone-nasdaq-listing-approval-crgt-orion-visual-prosthesis/",
-"https://insidebci.com/research/2027-01-02-uc-davis-language-neuroprosthesis-meaning-decoding-aphasia-stavisky-brandman/"
+"https://insidebci.com/research/2027-01-02-uc-davis-language-neuroprosthesis-meaning-decoding-aphasia-stavisky-brandman/",
+"https://insidebci.com/policy/2027-01-02-hubei-bci-action-plan-2026-2030-30-million-yuan-wuhan/"
 ],
 "Paradromics": [
 "https://paradromics.com/insights/paradromics-siemens-healthineers-standardizing-bci-imaging/",
@@ -4381,7 +4388,10 @@
 "https://3dprintingindustry.com/news/northwestern-engineers-3d-print-self-sensing-artificial-muscles-in-one-step-290758/",
 "https://3dprintingindustry.com/news/anthropic-launches-claude-3d-builds-to-turn-text-prompts-into-3d-printable-models-290761/",
 "https://3dprintingindustry.com/news/rit-researchers-map-bioink-performance-to-pave-the-way-for-3d-bioprinted-skin-prosthetics-and-organs-290522/",
-"https://3dprintingindustry.com/news/airbus-atlantic-puts-first-3d-printed-pa-2241-fr-part-on-the-a320-290690/"
+"https://3dprintingindustry.com/news/airbus-atlantic-puts-first-3d-printed-pa-2241-fr-part-on-the-a320-290690/",
+"https://3dprintingindustry.com/news/divergent-wins-20-6m-army-contract-for-missile-airframe-development-290562/",
+"https://3dprintingindustry.com/news/seco-launches-updated-capto-turning-system-with-3d-printed-cassettes-290687/",
+"https://3dprintingindustry.com/news/edge-defence-and-hyperion-systems-plan-regional-supply-chain-for-3d-printed-usvs-290645/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4433,7 +4443,8 @@
 "https://www.voxelmatters.com/bikeprint3d-turns-3d-printing-into-a-bicycle-maintenance-tool/",
 "https://www.voxelmatters.com/color-3d-printing-part-2-the-am-market-is-getting-even-more-colorful/",
 "https://www.voxelmatters.com/phase3d-names-rms-as-spanish-metal-am-inspection-partner/",
-"https://www.voxelmatters.com/3d-systems-and-u-s-dept-of-veterans-affairs-partner-on-patient-specific-dental-devices/"
+"https://www.voxelmatters.com/3d-systems-and-u-s-dept-of-veterans-affairs-partner-on-patient-specific-dental-devices/",
+"https://www.voxelmatters.com/studio-gillis-replaces-life-casting-with-shining-3d-scanning-for-film-effects/"
 ],
 "3Dnatives": [
 "https://www.3dnatives.com/en/tripo-ai-3d-print-21122026/",
@@ -4515,7 +4526,8 @@
 "https://www.tomshardware.com/3d-printing/us-navy-highlights-benefits-of-shipboard-3d-printing-for-mission-readiness-onboard-workshops-can-make-critical-parts-in-hours-avoiding-weeks-long-waits-for-traditional-logistics-supply-chains",
 "https://www.tomshardware.com/tech-industry/drones/australian-engineer-takes-451-mph-drone-speed-world-record-with-3d-printed-bullet-shaped-quadcopter-acclaimed-drone-pilot-teamed-up-with-bambu-lab-to-secure-the-printers-and-funding-needed-to-realize-his-winning-design",
 "https://www.tomshardware.com/3d-printing/get-44-percent-off-an-anycubic-kobra-4-3d-printer-with-a-four-color-filament-unit-now-usd279-snap-up-this-entry-level-printer-deal-in-a-limited-time-new-year-sale",
-"https://www.tomshardware.com/desktops/pc-building/modder-builds-real-life-kfc-console-gaming-pc-inside-a-7-5l-air-fryer-rtx-5050-blower-mod-keeps-fried-chicken-at-44-6c-during-30-minutes-of-cyberpunk-2077"
+"https://www.tomshardware.com/desktops/pc-building/modder-builds-real-life-kfc-console-gaming-pc-inside-a-7-5l-air-fryer-rtx-5050-blower-mod-keeps-fried-chicken-at-44-6c-during-30-minutes-of-cyberpunk-2077",
+"https://www.tomshardware.com/3d-printing/classic-gta-trilogy-runs-on-a-3d-printers-built-in-screen-with-no-pc-streaming-involved-vice-city-hits-44-75-fps-on-the-snapmaker-u1s-arm-gpu"
 ],
 "3DToday": [
 "https://3dtoday.ru/blogs/planeta3d/kazanskie-onkologi-primenili-3d-pecatnyi-endoprotez-novogo-tipa",
@@ -4736,7 +4748,9 @@
 "https://newatlas.com/space-systems/wood-based-satellites-iss/",
 "https://newatlas.com/environment/old-tires-steelmaking/",
 "https://newatlas.com/architecture/wallmakers-bee-hive-kerala/",
-"https://newatlas.com/sports/smc2-fit-arena-transformable-gym/"
+"https://newatlas.com/sports/smc2-fit-arena-transformable-gym/",
+"https://newatlas.com/motorcycles/silence-s02-paddock/",
+"https://newatlas.com/photography/twogather-da1-screenless-camera-thermal-printer/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4897,7 +4911,10 @@
 "https://hackaday.com/2027/01/01/old-school-no-code-animated-led-sign/",
 "https://hackaday.com/2027/01/01/henon-a-cubesat-in-harms-way/",
 "https://hackaday.com/2027/01/01/eight-bits-eight-cpus-one-mini-mainframe/",
-"https://hackaday.com/2027/01/01/passively-detecting-airplanes-with-weather-radar/"
+"https://hackaday.com/2027/01/01/passively-detecting-airplanes-with-weather-radar/",
+"https://hackaday.com/2027/01/02/turbocharge-your-why-2025-badge-with-a-power-tool/",
+"https://hackaday.com/2027/01/02/click-companion-to-satisfy-the-mechanical-itch-on-the-go/",
+"https://hackaday.com/2027/01/02/open-source-diy-smart-candle/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5022,7 +5039,8 @@
 "https://spectrum.ieee.org/medical-mobile-app-ieee-verified",
 "https://spectrum.ieee.org/smartphone-grade-lidar",
 "https://spectrum.ieee.org/sign-language-interpreter",
-"https://spectrum.ieee.org/top-consumer-electronics-news-2026"
+"https://spectrum.ieee.org/top-consumer-electronics-news-2026",
+"https://spectrum.ieee.org/poetry-for-engineers-uncle-jacks-last-invention"
 ],
 "Liliputing": [
 "https://liliputing.com/juno-tab-4-linux-tablet-google-pixel-11a-and-m5stack-cardputer-for-uno-q-liliputing-news-roundup/",
@@ -5166,7 +5184,10 @@
 "https://humanoid.guide/welcome-aero-hand-open/",
 "https://humanoid.guide/welcome-human-1/",
 "https://humanoid.guide/phantom-mkii-humanoid-walks-san-franciscos-embarcadero/",
-"https://humanoid.guide/welcome-faber-s/"
+"https://humanoid.guide/welcome-faber-s/",
+"https://humanoid.guide/welcome-x1/",
+"https://humanoid.guide/torso-4-humanoid-adds-joint-tracking-in-hydraulic-redesign/",
+"https://humanoid.guide/welcome-talos-hand/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -5263,7 +5284,9 @@
 "https://pandaily.com/metastone-open-sources-meta-infer-long-context-pcie-gpu-inference",
 "https://pandaily.com/huawei-cloud-rsi-for-infra-ascend-multi-agent-operator-tuning",
 "https://pandaily.com/deepseek-harness-v0-4-1-alpha-2-image-search-session-deletion",
-"https://pandaily.com/huawei-ascend-deepep-v1-1-0-atlas-950-superpod-w4a8-w4a4-low-latency-moe"
+"https://pandaily.com/huawei-ascend-deepep-v1-1-0-atlas-950-superpod-w4a8-w4a4-low-latency-moe",
+"https://pandaily.com/china-unicom-yuanjing-computing-tencent-workbuddy-model-access",
+"https://pandaily.com/loongson-3b6600-desktop-cpu-first-public-showing"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -7629,7 +7652,13 @@
 "https://news.cgtn.com/news/2027-01-01/China-voices-opposition-to-US-vehicle-security-act-vows-response-1TlAyNxIxmo/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2027-01-01/Chinese-astronauts-welcome-2027-in-space-station-1TlqAXna45W/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
 "https://news.cgtn.com/news/2026-12-31/China-targets-over-75-intelligent-coal-mine-capacity-by-2030-1Tk4P8Be85a/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
-"https://news.cgtn.com/news/2026-12-31/CMG-unveils-top-10-AI-trends-for-2027-1Tk7SGnhtFS/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
+"https://news.cgtn.com/news/2026-12-31/CMG-unveils-top-10-AI-trends-for-2027-1Tk7SGnhtFS/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-02/news-1Tn4kVf9Ewo/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-01/China-unveils-landmark-AI-law-draft-1Tlp8sZKAcE/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-02/New-York-sets-72-hour-deadline-to-report-critical-AI-incidents-1TmVB2wTpfO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-02/A-closer-look-at-China-s-AI-cooperation-and-governance-push-1TmdQw9GS9W/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-01/China-s-2026-AI-didn-t-just-go-bigger-but-better-synced-to-the-grid-1TlOKeq5wOI/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
+"https://news.cgtn.com/news/2027-01-02/Chinese-vice-premier-urges-accuracy-in-national-agricultural-census-1TmWw0ftLz2/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci"
 ],
 "Robohub": [
 "https://robohub.org/human-stories-behind-the-robot-the-human-doubt-behind-intelligent-robots/",
@@ -7796,7 +7825,9 @@
 "https://t.me/singularityp0int/8776",
 "https://t.me/singularityp0int/8777",
 "https://t.me/singularityp0int/8780",
-"https://t.me/singularityp0int/8782"
+"https://t.me/singularityp0int/8782",
+"https://t.me/singularityp0int/8783",
+"https://t.me/singularityp0int/8784"
 ],
 "One Useful Thing": [
 "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
@@ -7941,7 +7972,13 @@
 "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
 "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
 "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
-"https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/"
+"https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+"https://the-decoder.com/letting-ai-suggest-research-topics-could-narrow-the-scope-of-science/",
+"https://the-decoder.com/new-us-limits-on-chinas-access-to-advanced-ai-chip-technology-take-effect/",
+"https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals/",
+"https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks/",
+"https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/",
+"https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher/"
 ],
 "IEEE Spectrum AI": [
 "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
@@ -8149,7 +8186,11 @@
 "https://news.ycombinator.com/item?id=51146328",
 "https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
 "https://timjansen.id/p/feed/post/21",
-"https://news.ycombinator.com/item?id=51147014"
+"https://news.ycombinator.com/item?id=51147014",
+"https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
+"https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+"https://spacexsi.com/legal/terms-of-service",
+"https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
