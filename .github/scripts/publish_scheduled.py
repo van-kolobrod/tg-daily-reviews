@@ -268,24 +268,27 @@ def selection(route, batches=None, cache=None, external_last=0, check_direct=Tru
             else:
                 items[item.id] = item
     candidates = []
+    digest_ids = {}
+    for item in items.values():
+        digest_ids.setdefault(item.digest, set()).add(item.id)
+    for ids in digest_ids.values():
+        if len(ids) > 1:
+            conflicted.update(ids)
     for ident, item in items.items():
         receipt = get_receipt(item, cache)
         receipts[ident] = receipt
         if receipt is not None or ident in conflicted:
             if ident in conflicted:
-                print(f"Conflicting scheduled ID {route}/{ident}; skipping", flush=True)
+                print(f"Conflicting or duplicate scheduled post {route}/{ident}; skipping", flush=True)
             continue
-        if check_direct:
-            direct = github("GET", f"git/ref/heads/{route}-outbox-{ident}", allow_missing=True)
-            if direct:
-                print(f"Direct outbox exists for {route}/{ident}; skipping", flush=True)
-                continue
         due = max(item.at, gate, state.get("last_finished_at", 0) + item.gap)
         candidates.append((due, item.at, item.id, item))
-    if not candidates:
-        return Selection(None, float("inf"), gate, state, sha, batches, receipts)
-    due, _, _, item = min(candidates, key=lambda x: x[:3])
-    return Selection(item, due, gate, state, sha, batches, receipts)
+    for due, _, ident, item in sorted(candidates, key=lambda x: x[:3]):
+        if check_direct and github("GET", f"git/ref/heads/{route}-outbox-{ident}", allow_missing=True):
+            print(f"Direct outbox exists for {route}/{ident}; skipping", flush=True)
+            continue
+        return Selection(item, due, gate, state, sha, batches, receipts)
+    return Selection(None, float("inf"), gate, state, sha, batches, receipts)
 
 
 def write_state(route, value, sha=None):
@@ -424,6 +427,7 @@ def dispatch_due():
     """
     deadline = time.monotonic() + WORKER_SECONDS
     recent = {}
+    announced = {}
     cache = {}
     manifest_cache = {}
     while True:
@@ -441,7 +445,7 @@ def dispatch_due():
         any_pending = False
         for route in routes:
             try:
-                plan = selection(route, batches, cache, check_direct=False)
+                plan = selection(route, batches, cache)
             except (SystemExit, ValueError) as exc:
                 print(f"Queue check for {route} temporarily failed: {exc}", flush=True)
                 any_pending = True
@@ -451,6 +455,10 @@ def dispatch_due():
             any_pending = True
             now = time.time()
             key = (route, plan.item.id)
+            notice = (plan.item.id, plan.due)
+            if announced.get(route) != notice:
+                print(f"Next {route}/{plan.item.id} due {datetime.fromtimestamp(plan.due).astimezone().isoformat()}", flush=True)
+                announced[route] = notice
             if plan.due <= now and now - recent.get(key, 0) >= DISPATCH_TIMEOUT:
                 if route == "planet":
                     # Existing planet worker owns this channel and integrates
