@@ -51,6 +51,9 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       startsWith(github.event.workflow_run.head_branch, 'editorial-outbox-')
     environment: telegram
+    concurrency:
+      group: editorial-publication
+      cancel-in-progress: false
     env:
       OUTBOX_BRANCH: ${{ github.event.workflow_run.head_branch }}
       OUTBOX_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -148,3 +151,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/publish_reviews.py planet-queue
+
