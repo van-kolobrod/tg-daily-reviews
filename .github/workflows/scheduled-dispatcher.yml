@@ -1,0 +1,77 @@
+name: Scheduled Telegram queue
+# Data-only branches start unprivileged intake. Coordinator has no Telegram token.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/publish_scheduled.py'
+      - '.github/scripts/test_publish_scheduled.py'
+      - '.github/workflows/scheduled-dispatcher.yml'
+      - '.github/workflows/scheduled-delivery.yml'
+  pull_request:
+    paths:
+      - '.github/scripts/publish_scheduled.py'
+      - '.github/scripts/test_publish_scheduled.py'
+      - '.github/scripts/publish_reviews.py'
+      - '.github/workflows/scheduled-dispatcher.yml'
+      - '.github/workflows/scheduled-delivery.yml'
+  workflow_run:
+    workflows: ['Outbox intake']
+    types: [completed]
+    branches: ['scheduled-outbox-*']
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Audit without publishing, or run the approved queue
+        type: choice
+        options: [audit, run]
+        default: audit
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.action == 'audit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/test_publish_scheduled.py
+      - run: python3 .github/scripts/publish_reviews.py selftest
+      - name: Inspect scheduled branches without delivery
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_scheduled.py audit
+
+  dispatch:
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && github.ref_name == 'main' && inputs.action == 'run') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'scheduled-outbox-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: scheduled-telegram-coordinator
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Dispatch only due approved posts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_scheduled.py dispatch
