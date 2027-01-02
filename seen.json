@@ -2969,7 +2969,8 @@
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
 "https://huggingface.co/nvidia/ADEPT",
 "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
-"https://huggingface.co/nvidia/ASTER"
+"https://huggingface.co/nvidia/ASTER",
+"https://huggingface.co/nvidia/gr00t2-robodojo"
 ],
 "Hugging Face microsoft": [
 "https://huggingface.co/microsoft/moge-2-vitb-normal",
@@ -3499,7 +3500,8 @@
 "https://openrouter.ai/deepseek/deepseek-v3.2:tee",
 "https://openrouter.ai/meta/muse-glimmer-1.5:tee",
 "https://openrouter.ai/z-ai/glm-5.4:tee",
-"https://openrouter.ai/river/river-1-base"
+"https://openrouter.ai/river/river-1-base",
+"https://openrouter.ai/upstage/solar-mini4"
 ],
 "George Hotz": [
 "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
@@ -3612,7 +3614,8 @@
 "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight",
 "https://magazine.sebastianraschka.com/p/categories-of-inference-time-scaling",
 "https://magazine.sebastianraschka.com/p/state-of-llms-2025",
-"https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
+"https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+"https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756"
 ],
 "Import AI": [
 "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/",
@@ -3953,7 +3956,9 @@
 "https://insidebci.com/market/2026-12-26-runyoung-tech-ranyuan-ant-group-rmb-300-million-brain-world-model-hangzhou/",
 "https://insidebci.com/news/2026-12-26-neuroxess-triple-full-motor-bci-exoskeleton-walking-10000-hours/",
 "https://insidebci.com/market/2026-12-28-siclink-rmb-100-million-flexible-invasive-bci-visual-cortex-shenzhen-capital/",
-"https://insidebci.com/policy/2026-12-28-china-nmpa-juzhi-action-three-year-plan-bci-medical-devices-huang-guo/"
+"https://insidebci.com/policy/2026-12-28-china-nmpa-juzhi-action-three-year-plan-bci-medical-devices-huang-guo/",
+"https://insidebci.com/market/2027-01-02-cortigent-clearone-nasdaq-listing-approval-crgt-orion-visual-prosthesis/",
+"https://insidebci.com/research/2027-01-02-uc-davis-language-neuroprosthesis-meaning-decoding-aphasia-stavisky-brandman/"
 ],
 "Paradromics": [
 "https://paradromics.com/insights/paradromics-siemens-healthineers-standardizing-bci-imaging/",
@@ -4375,7 +4380,8 @@
 "https://3dprintingindustry.com/news/titomic-to-supply-20-more-cold-spray-systems-for-repairs-in-ukraine-290700/",
 "https://3dprintingindustry.com/news/northwestern-engineers-3d-print-self-sensing-artificial-muscles-in-one-step-290758/",
 "https://3dprintingindustry.com/news/anthropic-launches-claude-3d-builds-to-turn-text-prompts-into-3d-printable-models-290761/",
-"https://3dprintingindustry.com/news/rit-researchers-map-bioink-performance-to-pave-the-way-for-3d-bioprinted-skin-prosthetics-and-organs-290522/"
+"https://3dprintingindustry.com/news/rit-researchers-map-bioink-performance-to-pave-the-way-for-3d-bioprinted-skin-prosthetics-and-organs-290522/",
+"https://3dprintingindustry.com/news/airbus-atlantic-puts-first-3d-printed-pa-2241-fr-part-on-the-a320-290690/"
 ],
 "VoxelMatters": [
 "https://www.voxelmatters.com/seco-releases-seco-capto-cassette-system-with-am-cassettes/",
@@ -4729,7 +4735,8 @@
 "https://newatlas.com/automotive/review-2026-toyota-rav4-plug-in-hybrid-sport-vs-woodland/",
 "https://newatlas.com/space-systems/wood-based-satellites-iss/",
 "https://newatlas.com/environment/old-tires-steelmaking/",
-"https://newatlas.com/architecture/wallmakers-bee-hive-kerala/"
+"https://newatlas.com/architecture/wallmakers-bee-hive-kerala/",
+"https://newatlas.com/sports/smc2-fit-arena-transformable-gym/"
 ],
 "CNX Software": [
 "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
@@ -4788,7 +4795,8 @@
 "https://www.cnx-software.com/2026/12/30/firefly-rockchip-rk3572-hardware-38x38-mm-som-with-carrier-board-and-compact-edge-ai-sbc/",
 "https://www.cnx-software.com/2026/12/31/camthink-ek410-a-fully-integrated-esp32-c61-based-7-09-inch-color-e-paper-display/",
 "https://www.cnx-software.com/2026/12/31/year-2026-in-review-cnx-software-stats-and-what-to-expect-in-2027/",
-"https://www.cnx-software.com/2026/12/31/compact-esp32-c5-1-channel-din-rail-relay-combines-dual-band-wi-fi-6-and-rs485/"
+"https://www.cnx-software.com/2026/12/31/compact-esp32-c5-1-channel-din-rail-relay-combines-dual-band-wi-fi-6-and-rs485/",
+"https://www.cnx-software.com/2027/01/02/nucode-nu-54v-dk-nrf54l15-board-is-supported-by-an-open-source-zephyr-based-arduino-core/"
 ],
 "Hackaday": [
 "https://hackaday.com/2026/12/22/bicycle-provides-power-for-thresher/",
@@ -4887,7 +4895,9 @@
 "https://hackaday.com/2027/01/01/usagi-electric-explains-how-scisat-1-does-spectroscopy-in-space/",
 "https://hackaday.com/2027/01/01/this-week-in-security-anacron-backdoor-ansible-galaxy-breach-german-root-shells-mrbeast-spies/",
 "https://hackaday.com/2027/01/01/old-school-no-code-animated-led-sign/",
-"https://hackaday.com/2027/01/01/henon-a-cubesat-in-harms-way/"
+"https://hackaday.com/2027/01/01/henon-a-cubesat-in-harms-way/",
+"https://hackaday.com/2027/01/01/eight-bits-eight-cpus-one-mini-mainframe/",
+"https://hackaday.com/2027/01/01/passively-detecting-airplanes-with-weather-radar/"
 ],
 "Make": [
 "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
@@ -5154,7 +5164,9 @@
 "https://humanoid.guide/welcome-theohand-eco12/",
 "https://humanoid.guide/welcome-agv-xiaowei/",
 "https://humanoid.guide/welcome-aero-hand-open/",
-"https://humanoid.guide/welcome-human-1/"
+"https://humanoid.guide/welcome-human-1/",
+"https://humanoid.guide/phantom-mkii-humanoid-walks-san-franciscos-embarcadero/",
+"https://humanoid.guide/welcome-faber-s/"
 ],
 "Pandaily": [
 "https://pandaily.com/kunlun-tech-mureka-v9-6-ai-music-model-artificial-analysis-vocal-chart",
@@ -5246,7 +5258,12 @@
 "https://pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization",
 "https://pandaily.com/wechat-harmonyos-app-installs-surpass-100-million",
 "https://pandaily.com/metax-open-source-strategic-choice-maca-annual-conference",
-"https://pandaily.com/alibaba-accio-skycua-dual-speed-real-time-computer-use-agent"
+"https://pandaily.com/alibaba-accio-skycua-dual-speed-real-time-computer-use-agent",
+"https://pandaily.com/ant-group-llada3-live-full-duplex-speech-model-open-source",
+"https://pandaily.com/metastone-open-sources-meta-infer-long-context-pcie-gpu-inference",
+"https://pandaily.com/huawei-cloud-rsi-for-infra-ascend-multi-agent-operator-tuning",
+"https://pandaily.com/deepseek-harness-v0-4-1-alpha-2-image-search-session-deletion",
+"https://pandaily.com/huawei-ascend-deepep-v1-1-0-atlas-950-superpod-w4a8-w4a4-low-latency-moe"
 ],
 "TechNode": [
 "https://technode.com/2026/12/22/former-xiaomi-executive-wang-tengs-sleep-tech-startup-isho-to-make-global-debut-at-ces-2027/",
@@ -7432,7 +7449,8 @@
 "https://www.scmp.com/tech/big-tech/article/3379653/capex-trend-will-chinese-tech-giants-keep-going-their-massive-ai-spending-2027",
 "https://www.scmp.com/tech/tech-trends/article/3379942/beyond-wukong-how-phantom-blade-zero-caps-record-year-chinese-game-exports",
 "https://www.scmp.com/opinion/china-opinion/article/3379798/us-ai-models-are-pulling-ahead-beijing-still-has-edge",
-"https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models"
+"https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models",
+"https://www.scmp.com/tech/tech-trends/article/3380030/chinas-robotics-industry-eyes-its-chatgpt-moment-2027-ai-breakthroughs-accelerate"
 ],
 "CGTN Sci-Tech": [
 "https://news.cgtn.com/news/2026-12-22/SpaceX-catches-Starship-booster-in-16th-flight-test-1T4UbD5UlXO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Tech&Sci",
@@ -8128,7 +8146,10 @@
 "https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/",
 "https://news.ycombinator.com/item?id=51150413",
 "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
-"https://news.ycombinator.com/item?id=51146328"
+"https://news.ycombinator.com/item?id=51146328",
+"https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
+"https://timjansen.id/p/feed/post/21",
+"https://news.ycombinator.com/item?id=51147014"
 ],
 "Anthropic Alignment": [
 "https://alignment.anthropic.com/2026/pretraining-misalignment",
